@@ -209,11 +209,10 @@ for (const d of CFG.site.copyDirs)
     if (!raw.includes(`${foxtermBase}/terms`))
       issues.push(`[外链] ${code}/index 缺少 FoxTerm 服务条款外链`);
     if (
-      !raw.includes(
-        "https://github.com/foxterm/UChat/releases/latest/download/UChat.dmg",
-      )
+      raw.includes("UChat.dmg") ||
+      raw.includes("Notarized Edition for macOS")
     )
-      issues.push(`[外链] ${code}/index 缺少 macOS 公证版 DMG 下载外链`);
+      issues.push(`[外链] ${code}/index 不应再出现公证版 DMG 下载`);
   }
 }
 

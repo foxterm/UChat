@@ -20,13 +20,24 @@ UChat AI is a native AI agent, not just a chat window. It connects to the model 
 
 ## Model Providers
 
-Seven provider options are built in:
+UChat AI is built on swift-ai-sdk, which ships native adapters for 28 model providers:
 
-- **OpenAI, Anthropic, Google Gemini, DeepSeek and OpenRouter** — bring your own API key.
-- **Ollama** — local, LAN or remote; no API key required.
-- **OpenAI-compatible endpoint** — custom base URL and optional context-window override; works with LM Studio, vLLM, llama.cpp server and other compatible services.
+- **Model labs:** OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, Cohere, Perplexity, DeepSeek, Moonshot, Alibaba, Sarvam.
+- **Cloud & inference:** Azure OpenAI, Google Vertex, Amazon Bedrock, Groq, Together AI, Fireworks, Cerebras, DeepInfra, Baseten, Hugging Face.
+- **Routers & gateways:** OpenRouter, Vercel, AI Gateway.
+- **Local & on-device:** Ollama, LM Studio, Apple Foundation Models.
+- **Any endpoint:** OpenAI-compatible providers with a custom base URL and optional context-window override.
 
 Each provider has its own client and authentication. API keys are stored in the Keychain and sent directly to the provider. There is no FoxTerm proxy.
+
+## Supported Models
+
+Representative model IDs from swift-ai-sdk's current adapters (any model the provider serves works):
+
+- **OpenAI:** `gpt-5.6-sol`; **Azure OpenAI:** `gpt-5.6` deployments; **Anthropic:** `claude-opus-4-8`; **Google Gemini:** `gemini-3.6-flash`; **Google Vertex:** `gemini-3.6-flash`; **Amazon Bedrock:** `anthropic.claude-sonnet-4-6-v1`.
+- **xAI:** `grok-4.5`; **Meta:** `muse-spark-1.2`; **Groq:** `llama-3.3-70b-versatile`; **DeepSeek:** `deepseek-reasoner`; **Mistral:** `mistral-medium-3.5`; **Perplexity:** `sonar-pro`; **Cohere:** `command-a-plus`.
+- **Apple Foundation Models:** on-device; **Together AI:** `MiniMaxAI/MiniMax-M3`; **Fireworks:** `accounts/fireworks/models/glm-5p2`; **Cerebras:** `gpt-oss-120b`; **OpenRouter:** `anthropic/claude-sonnet-5`; **DeepInfra:** `deepseek-ai/DeepSeek-V4-Pro`; **Baseten:** `zai-org/GLM-5.2`.
+- **Vercel:** `v0-1.5-lg`; **AI Gateway:** `openai/gpt-5.6-sol`; **Ollama:** `gemma4`; **LM Studio:** `openai/gpt-oss-20b`; **Sarvam:** `sarvam-105b`; **Moonshot:** `kimi-k2.7-code`; **Alibaba:** `qwen3-max`; **Hugging Face:** `meta-llama/Llama-3.3-70B-Instruct`.
 
 ## Agent & Tools
 
@@ -48,7 +59,7 @@ Workflow: up to 15 model steps per reply, with a final close-out when the budget
 
 ## Safety & Privacy
 
-- **Always sandboxed:** App Sandbox on every build. No shell, no terminal, no arbitrary process launch.
+- **100% sandboxed:** App Sandbox on every build. No shell, no terminal, no arbitrary process launch and no arbitrary file reads or writes outside the workspace.
 - **Workspace boundary:** add folders with the system picker; read-only is the default and read-write is per chat. Paths are canonicalized; symlinks and parent-path escapes are rejected. Revoking a folder takes effect immediately.
 - **Approvals:** writes and network egress go through approval gates. Public network hosts are confirmed once per session; private and local hosts always ask. "Allow all" resets every turn.
 - **Private chats:** an isolated empty workspace, no memory and read-only file access.
@@ -59,7 +70,7 @@ Workflow: up to 15 model steps per reply, with a final close-out when the budget
 
 - **Supported:** macOS 15.0 or later; iOS/iPadOS 18.0 or later (iPhone and iPad).
 - **Not supported:** Windows, Android, Linux desktop.
-- **Distribution:** App Store and a notarized, signed macOS disk image at https://github.com/foxterm/UChat/releases/latest/download/UChat.dmg.
+- **Distribution:** App Store only. The site no longer offers a notarized macOS disk image.
 
 ## Pricing
 
