@@ -1,67 +1,78 @@
 # UChat AI
 
-> UChat AI is a free, 100% native AI chat app for macOS, iPhone and iPad. Bring your own API key for OpenAI, Anthropic, Google Gemini and more — or run local models entirely offline. No account, no analytics, no wrappers.
+> UChat AI is a free, 100% native AI agent for macOS, iPhone and iPad. Bring your own model key, give it a workspace, and let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell. No account. No telemetry.
 
 > - Official Website (China): https://uchat.cn/
 > - Global product page: https://foxterm.app/uchat
 > - App Store: https://apps.apple.com/us/app/uchat-ai/id6503210454 (App ID 6503210454)
 > - Developer: FoxTerm — https://foxterm.app/
 > - Platforms: macOS 15.0+ and iOS/iPadOS 18.0+ only — no Windows, Android, or Linux desktop build
-> - Tech Stack: 100% native Swift; local GGUF inference runs in-process through llama.cpp with Metal acceleration. No Electron, no web wrappers
-> - Privacy: no account required, no analytics or tracking SDKs; the app runs inside Apple's App Sandbox, your API keys stay on-device in its own storage and SSH passwords in the system Keychain
-> - Licensing: free for now, all features unlocked, no subscription and no in-app purchases
+> - Tech Stack: 100% native Swift and SwiftUI; no Electron, no web wrapper
+> - Privacy: no account, no analytics or tracking SDKs; App Sandbox on every build; API keys in the Keychain; conversations, attachments and memory stay on-device
+> - Agent runtime: Hermes, a typed capability sandbox with no shell, no process launch and no module loading
+> - Licensing: free for now; all features unlocked; no subscription or in-app purchases
 > - Localization: 10 languages served from localized URL paths (e.g. /zh-hans/, /de/, /ja/)
 > - Related hubs: blog.foxterm.app (development blog), security.foxterm.app (advisories), github.com/foxterm (open source)
 
 ## Product Overview
 
-UChat AI puts every model behind one native chat window. Cloud providers are reached with your own key, aggregators give access to hundreds of models with a single key, and local providers run entirely on the device with no key at all. Reasoning effort, image input and image generation are tuned per model where the provider supports them.
+UChat AI is a native AI agent, not just a chat window. It connects to the model providers you already use, then gives the model real tools behind explicit approvals: a workspace, Git, the web, TLS inspection, PDF extraction, on-device Vision, Speech and NaturalLanguage, long-term memory and background jobs. Streaming answers, visible reasoning and tool calls keep the work inspectable. It runs on macOS, iPhone and iPad from a single Swift codebase.
 
 ## Model Providers
 
-Each provider is integrated with its own native adapter rather than funnelled through one generic OpenAI-compatible endpoint:
+Seven provider options are built in:
 
-- **Cloud:** OpenAI, Azure OpenAI (deployment-aware), Anthropic (Messages API), Google Gemini (generateContent), xAI Grok, Mistral AI, Groq, Kimi (Moonshot), MiniMax (separate international and China endpoints).
-- **Aggregators:** OpenRouter, Together AI, Replicate — each with its own credential scope and model IDs.
-- **Compatible endpoints:** any OpenAI-compatible or Anthropic-compatible server, including LAN and remote addresses.
-- **Local & self-hosted:** Ollama (/api/chat), LM Studio, the built-in GGUF engine (in-process llama.cpp, no HTTP), Core ML, Hugging Face GGUF downloads.
+- **OpenAI, Anthropic, Google Gemini, DeepSeek and OpenRouter** — bring your own API key.
+- **Ollama** — local, LAN or remote; no API key required.
+- **OpenAI-compatible endpoint** — custom base URL and optional context-window override; works with LM Studio, vLLM, llama.cpp server and other compatible services.
 
-Model lists, thinking and image-generation capabilities, and default parameters are detected per provider.
+Each provider has its own client and authentication. API keys are stored in the Keychain and sent directly to the provider. There is no FoxTerm proxy.
 
 ## Agent & Tools
 
-- **MCP servers:** add a streamable HTTP MCP server and UChat AI discovers its tools automatically, then hands them to the model alongside the built-in ones. Custom auth headers, per-tool switches, JSON import and automatic reconnect after network changes are included.
-- **12+ built-in tools, all opt-in:** web fetch, RDAP, weather, exchange rates, offline GeoLite2 IP lookup, system info, current time, key generation, Wake-on-LAN, AI image generation and more. Every tool stays inside the App Sandbox.
-- **SSH remote operations:** around 30 actions — run remote commands and capture output, manage files over SFTP, inspect server status, control Docker containers. Credentials stay in the local database, so the model never has to ask for a password.
-- **Work Mode (macOS only):** three workspace tools — directory listing, file read, file write — that reach only the folders you authorize in Settings → Work Mode. Every path is canonicalized and symlinks are resolved before it is checked against the authorized roots, so parent-directory tricks and symlink escapes are refused. Each chat carries its own workspace and defaults to none, and removing a folder revokes access immediately. Leave Work Mode off and the tools are never registered at all; iPhone and iPad have no Work Mode.
-- **Loop budget:** up to 8 model-to-tool-to-model rounds per reply.
+The model sees one Hermes entry plus native control tools. Hermes exposes eleven native capability namespaces:
 
-## Privacy & Security
+- **Workspace files:** read, write, edit, list, search, copy, move and archive.
+- **Git:** status, diff, log, blame, branch, commit, merge, fetch, pull and push via libgit2 — no git process.
+- **Network:** fetch and curl through a single egress policy.
+- **TLS:** handshake and certificate inspection.
+- **PDF:** text and metadata extraction with PDFKit.
+- **Vision:** OCR, classification, barcodes, faces, body and hand pose, aesthetics, saliency and image comparison with Apple Vision.
+- **Speech:** on-device audio transcription with Apple Speech.
+- **Text:** language, entities, keywords and sentiment with NaturalLanguage.
+- **Memory:** long-term, local, inspectable and editable memory.
+- **Session:** search and read the current conversation history.
+- **Jobs and results:** background Hermes scripts and recall of truncated results.
 
-- **App Sandbox:** every build — App Store and notarized alike — ships with the App Sandbox entitlement, so UChat AI works inside its own container, cannot read other apps' data, and touches no file outside the boundaries you set.
-- **Keys stay local:** your own API keys are stored only on your device, inside the app's own sandboxed storage, and sent directly to the provider you configure. They are never received, proxied or stored by the developer. SSH server passwords are the exception: those are kept in the system Keychain.
-- **No account:** UChat AI requires no sign-up. Prompts, conversations, model outputs and attachments stay on your device unless you send them to an AI provider you choose.
-- **Offline option:** local providers run in-process and send nothing off-device.
-- **No telemetry:** no analytics or tracking SDKs are embedded in the app.
-- **Third-party processing:** when you use a cloud provider, the content you send is processed by that third party under its own privacy policy.
+Workflow: up to 15 model steps per reply, with a final close-out when the budget runs out. Multi-step tasks can create a live task list; the Activity panel shows tasks and file changes.
+
+## Safety & Privacy
+
+- **Always sandboxed:** App Sandbox on every build. No shell, no terminal, no arbitrary process launch.
+- **Workspace boundary:** add folders with the system picker; read-only is the default and read-write is per chat. Paths are canonicalized; symlinks and parent-path escapes are rejected. Revoking a folder takes effect immediately.
+- **Approvals:** writes and network egress go through approval gates. Public network hosts are confirmed once per session; private and local hosts always ask. "Allow all" resets every turn.
+- **Private chats:** an isolated empty workspace, no memory and read-only file access.
+- **Keys and data:** API keys in the Keychain; conversations, attachments and memory stay on-device. No account and no telemetry.
+- **No proxy:** cloud requests go directly to the provider you configure.
 
 ## Platforms & Compatibility
 
-- **Supported:** macOS 15.0 (Sequoia) or later; iOS/iPadOS 18.0 or later (iPhone and iPad).
+- **Supported:** macOS 15.0 or later; iOS/iPadOS 18.0 or later (iPhone and iPad).
 - **Not supported:** Windows, Android, Linux desktop.
-- **Distribution:** Mac App Store and iOS App Store; Apple notarized and signed. A notarized macOS disk image is also published at https://github.com/foxterm/UChat/releases/latest/download/UChat.dmg.
+- **Distribution:** App Store and a notarized, signed macOS disk image at https://github.com/foxterm/UChat/releases/latest/download/UChat.dmg.
 
 ## Pricing
 
-- **Free, for now:** every feature unlocked, all cloud and local providers included, no subscription, no ads, no in-app purchases. Pricing may change in the future and any change would be announced before it takes effect.
+- **Free, for now:** every feature unlocked, all provider options included, no subscription, no ads, no in-app purchases. Pricing may change in the future; any change will be announced before it takes effect.
 
 ## Frequently Asked Questions
 
-- **What is UChat AI?** A 100% native AI chat app for macOS, iPhone and iPad that connects to cloud providers with your own API key and runs local models on your device.
+- **What is UChat AI?** A 100% native AI agent for macOS, iPhone and iPad that connects to your model provider with your own key and works inside a sandbox with real tools, explicit approvals and no shell.
 - **Does it cost anything?** No. It is currently free on the App Store with all features unlocked.
-- **Can I use it without an API key?** Yes — Ollama, LM Studio and the built-in GGUF engine run entirely in-process.
-- **Where do my API keys live?** Only on your device, and they are sent directly to the provider you configure.
-- **Is it a web wrapper?** No Electron and no web views: native Swift, instant launch, low memory footprint.
+- **Can I use it without an API key?** Yes — Ollama runs locally and needs no key. LM Studio, vLLM or a llama.cpp server can be used through an OpenAI-compatible endpoint.
+- **Can it read or change my files?** Only in a workspace you grant, with read-only by default and approval gates for writes. There is no shell or arbitrary command execution.
+- **Where do my API keys and conversations live?** On your device. Keys are in the Keychain and go directly to the provider you configure. Conversations, attachments and memory stay local; private chats skip memory.
+- **Is it a web wrapper?** No. 100% native Swift and SwiftUI — no Electron, no web view.
 
 ## Contact
 
@@ -72,7 +83,7 @@ Model lists, thinking and image-generation capabilities, and default parameters 
 
 - [Homepage](https://uchat.cn/) — the UChat AI product page: features, agent tools, providers, pricing, FAQ and download.
 - [简体中文](https://uchat.cn/zh-hans/) · [繁體中文](https://uchat.cn/zh-hant/) · [日本語](https://uchat.cn/ja/) · [Deutsch](https://uchat.cn/de/) · [Русский](https://uchat.cn/ru/) · [Français](https://uchat.cn/fr/) · [Español](https://uchat.cn/es/) · [한국어](https://uchat.cn/ko/) · [Português (Brasil)](https://uchat.cn/pt-br/)
-- [Privacy Policy](https://foxterm.app/privacy) — shared by FoxTerm and UChat AI, including UChat AI provisions for API keys, AI providers and local models.
+- [Privacy Policy](https://foxterm.app/privacy) — shared by FoxTerm and UChat AI, including UChat AI provisions for API keys, AI providers and local/self-hosted models.
 - [Terms of Service](https://foxterm.app/terms) — shared by FoxTerm and UChat AI, including provisions for third-party AI services and generated output.
 - [About](https://foxterm.app/about) — the story and engineering philosophy behind FoxTerm and UChat AI.
 - [Contact & Support](https://foxterm.app/contact) — bug reporting and dedicated support channels.
@@ -80,4 +91,4 @@ Model lists, thinking and image-generation capabilities, and default parameters 
 - [FoxTerm](https://foxterm.app/) — the sibling app: a native terminal and server management client for macOS and iOS.
 - [Tech Blog](https://blog.foxterm.app/) — development updates and system administration articles.
 - [Security Portal](https://security.foxterm.app/) — advisory releases and vulnerability disclosures.
-- [GitHub](https://github.com/foxterm) — open-source hub and issue tracking.
+- [GitHub](https://github.com/foxterm/) — open-source hub and issue tracking.
