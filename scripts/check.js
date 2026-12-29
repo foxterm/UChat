@@ -257,6 +257,27 @@ for (const d of CFG.site.copyDirs)
   for (const page of internalFooterPages)
     if (!CFG.footer.links.index.some((l) => l.href === page))
       issues.push(`[页脚] 缺少站内链接 ${page}`);
+  for (const [code] of LANGS) {
+    const prefix =
+      CFG.langs[code].dir === "/"
+        ? ""
+        : CFG.langs[code].dir.replace(/\/+$/, "");
+    for (const page of ["index", "models", "agents"]) {
+      const raw = fs.readFileSync(outPath(code, page), "utf8");
+      const footer = /<footer\b[^>]*>([\s\S]*?)<\/footer>/i.exec(raw);
+      if (!footer) {
+        issues.push(`[页脚] ${code}/${page} 缺少 footer`);
+        continue;
+      }
+      for (const target of ["models", "agents"]) {
+        const href = `href="${prefix}/${target}"`;
+        if (!footer[1].includes(href))
+          issues.push(
+            `[页脚] ${code}/${page} 缺少本地化链接 ${prefix}/${target}`,
+          );
+      }
+    }
+  }
   const deadPages = ["/about", "/contact", "/privacy", "/terms", "/uchat"];
   for (const [code] of LANGS) {
     const raw = fs.readFileSync(outPath(code, "index"), "utf8");
