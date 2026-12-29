@@ -55,7 +55,7 @@ The model sees one Hermes entry plus native control tools. `help(topic)` and `se
 
 Workflow: up to 15 model steps per reply, with a final close-out when the budget runs out. Multi-step tasks can create a live task list; the Activity panel shows tasks and file changes. MCP servers can add top-level tools, each confirmed on call and executed remotely.
 
-Agent Plaza: the five documentation agents (DeepWiki, Microsoft Learn, AWS Knowledge, Cloudflare Docs, Docker Docs) and 20 gateway tools are exposed through the UChat MCP gateway. They are off until you enable Official MCP and select UChat in Settings → MCP, then turn on Tool calling for the current model in Settings → Models. Every MCP call requires confirmation and runs remotely outside the local workspace sandbox. The gateway runs on Cloudflare Workers' free tier and may be affected by quotas, rate limits and platform availability; stable or unlimited service is not guaranteed.
+Agent Plaza: ten upstream agents — DeepWiki, Context7, Microsoft Learn, AWS Knowledge, Cloudflare Docs, Docker Docs, Wikipedia, arXiv, Hacker News and Keenable Web Search — plus 30 gateway tools, including web search, weather, site audit, email DNS, Wayback, GitHub, certificate transparency, JWT decode, regex, UUID and cron. They are off until you enable Official MCP and select UChat in Settings → MCP, then turn on Tool calling for the current model in Settings → Models. Every MCP call requires confirmation and runs remotely outside the local workspace sandbox. The gateway runs on Cloudflare Workers' free tier and may be affected by quotas, rate limits and platform availability; stable or unlimited service is not guaranteed.
 
 ## Safety & Privacy
 

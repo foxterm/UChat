@@ -48,12 +48,12 @@ GET https://mcp.uchat.cn/api/agents?lang=<locale>
 ## 同步 App
 
 - **模型供应商目录**以 App 的 `Modules/Sources/Settings/Models/ModelProviderCatalog.swift` 为准。改动时同步 `scripts/plaza/data/models.json` 与 `scripts/plaza/data/locales/<lang>.json` 中对应供应商描述（10 种语言），再重新构建官网。
-- **智能体与工具目录**以 Worker 的 `UPSTREAMS` 与 `LOCAL_TOOLS` 为准。改动时同步 `MCP/cloudflare-workers/src/Agents/AgentCatalog.ts` 与 10 种语言的 `AgentLocales.ts`，然后部署 Worker。官网无需重新构建，API 缓存过期后页面即使用新目录。
+- **智能体与工具目录**以 Worker 的 `UPSTREAMS` 与 `LOCAL_TOOLS` 为准。新增上游智能体时同步 `src/config.ts` 的 `UPSTREAMS`/`UPSTREAM_GROUPS`；新增内置工具时在 `src/Tools/` 实现并注册到 `src/Tools/index.ts`；两种改动都要同步 `src/Agents/AgentCatalog.ts` 与 10 种语言的 `AgentLocales.ts`，然后部署 Worker。官网无需重新构建，API 缓存过期后页面即使用新目录。
 
 ## 扩展
 
 - **新增模型供应商**：在 `scripts/plaza/data/models.json` 的 `providers` 增加条目，并在 10 个 `locales/<lang>.json` 的 `models.providers` 增加描述；需要图标时在 `ProviderIcons.js` 增加映射。
-- **新增智能体或工具**：在 Worker 的 `AgentCatalog.ts` 增加条目，并在 `AgentLocales.ts` 补齐 10 种语言文案；重新部署 Worker 即可。
+- **新增智能体或工具**：上游智能体在 `config.ts` 增加端点并加入 `UPSTREAM_GROUPS`；内置工具在 `src/Tools/` 实现并注册到 `Tools/index.ts`。两者都要在 `AgentCatalog.ts` 增加展示条目，并在 `AgentLocales.ts` 补齐 10 种语言文案；重新部署 Worker 即可。
 - **新增分类**：模型分类在 `models.json` 增加条目；智能体/工具分类在 Worker 的 `AgentCatalog.ts` 增加条目。两种情况都要补齐 10 种语言文案。
 - **新增语言**：添加 `i18n/<lang>.json`、`scripts/plaza/data/locales/<lang>.json`、`scripts/plaza/data/ui/<lang>.json`，加入 `config/site.json` 的 `langs`，然后运行 `node scripts/plaza/apply-i18n.js`；智能体广场还需要在 Worker 的 `AgentLocales.ts` 增加该语言文案。
 - **修改页面文案**：编辑 `scripts/plaza/data/ui/<lang>.json`，重新运行 `node scripts/plaza/apply-i18n.js`，再构建站点。
