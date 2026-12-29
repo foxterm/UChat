@@ -144,7 +144,9 @@
         },
         {
           "name": ["Local et sur l'appareil"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
+          "items": [
+            "Ollama · LM Studio · Apple Foundation Models · Llama (Local)"
+          ]
         }
       ],
       "native": {
@@ -269,6 +271,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["Model Plaza"],
+        ["Agent Plaza"],
         ["À propos"],
         ["Contact"],
         ["Confidentialité"],
@@ -567,6 +571,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["Model Plaza"],
+        ["Agent Plaza"],
         ["À propos"],
         ["Contact"],
         ["Confidentialité"],
@@ -646,6 +652,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["Model Plaza"],
+        ["Agent Plaza"],
         ["À propos"],
         ["Contact"],
         ["Confidentialité"],

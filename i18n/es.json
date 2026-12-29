@@ -142,7 +142,9 @@
         },
         {
           "name": ["Local y en el dispositivo"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
+          "items": [
+            "Ollama · LM Studio · Apple Foundation Models · Llama (Local)"
+          ]
         }
       ],
       "native": {
@@ -265,6 +267,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["Catálogo de modelos"],
+        ["Catálogo de agentes"],
         ["Acerca de"],
         ["Contacto"],
         ["Privacidad"],
@@ -568,6 +572,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["Catálogo de modelos"],
+        ["Catálogo de agentes"],
         ["Acerca de"],
         ["Contacto"],
         ["Privacidad"],
@@ -647,6 +653,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["Catálogo de modelos"],
+        ["Catálogo de agentes"],
         ["Acerca de"],
         ["Contacto"],
         ["Privacidad"],

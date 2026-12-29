@@ -142,7 +142,9 @@
         },
         {
           "name": ["本地与设备端"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
+          "items": [
+            "Ollama · LM Studio · Apple Foundation Models · Llama (Local)"
+          ]
         }
       ],
       "native": {
@@ -263,6 +265,8 @@
     "footer": {
       "copyright": [" FoxTerm (橙狐终端)."],
       "links": [
+        ["模型广场"],
+        ["智能体广场"],
         ["关于"],
         ["联系我们"],
         ["隐私政策"],
@@ -554,6 +558,8 @@
     "footer": {
       "copyright": [" FoxTerm (橙狐终端)."],
       "links": [
+        ["模型广场"],
+        ["智能体广场"],
         ["关于"],
         ["联系我们"],
         ["隐私政策"],
@@ -631,6 +637,8 @@
     "footer": {
       "copyright": [" FoxTerm (橙狐终端)."],
       "links": [
+        ["模型广场"],
+        ["智能体广场"],
         ["关于"],
         ["联系我们"],
         ["隐私政策"],

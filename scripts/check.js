@@ -244,13 +244,19 @@ for (const d of CFG.site.copyDirs)
   }
 }
 
-// 6) 外链约定：本仓库只有 index/404，协议·关于·联系等一律外链 FoxTerm 官网，
+// 6) 外链约定：本站只存在 index/models/agents/404；协议·关于·联系等一律外链 FoxTerm 官网，
 //    产物里不允许出现指向本站不存在页面的死链
 {
   const foxtermBase = "https://foxterm.app";
+  const internalFooterPages = ["/models", "/agents"];
   for (const l of CFG.footer.links.index)
-    if (!/^https:\/\//i.test(l.href))
-      issues.push(`[外链] 页脚 ${l.key} 应为 https 外链，实际 ${l.href}`);
+    if (!internalFooterPages.includes(l.href) && !/^https:\/\//i.test(l.href))
+      issues.push(
+        `[外链] 页脚 ${l.key} 应为站内 /models、/agents 或 https 外链，实际 ${l.href}`,
+      );
+  for (const page of internalFooterPages)
+    if (!CFG.footer.links.index.some((l) => l.href === page))
+      issues.push(`[页脚] 缺少站内链接 ${page}`);
   const deadPages = ["/about", "/contact", "/privacy", "/terms", "/uchat"];
   for (const [code] of LANGS) {
     const raw = fs.readFileSync(outPath(code, "index"), "utf8");

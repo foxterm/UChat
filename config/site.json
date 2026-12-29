@@ -252,50 +252,60 @@
     "links": {
       "index": [
         {
-          "href": "https://foxterm.app/about",
+          "href": "/models",
           "key": "footer.links.0.0",
-          "rel": "noopener noreferrer",
-          "sep": true,
-          "target": true
+          "sep": true
         },
         {
-          "href": "https://foxterm.app/contact",
+          "href": "/agents",
           "key": "footer.links.1.0",
-          "rel": "noopener noreferrer",
-          "sep": true,
-          "target": true
+          "sep": true
         },
         {
-          "href": "https://foxterm.app/privacy",
+          "href": "https://foxterm.app/about",
           "key": "footer.links.2.0",
           "rel": "noopener noreferrer",
           "sep": true,
           "target": true
         },
         {
-          "href": "https://foxterm.app/terms",
+          "href": "https://foxterm.app/contact",
           "key": "footer.links.3.0",
           "rel": "noopener noreferrer",
           "sep": true,
           "target": true
         },
         {
-          "href": "https://github.com/foxterm",
+          "href": "https://foxterm.app/privacy",
           "key": "footer.links.4.0",
           "rel": "noopener noreferrer",
           "sep": true,
           "target": true
         },
         {
-          "href": "https://blog.foxterm.app/",
+          "href": "https://foxterm.app/terms",
           "key": "footer.links.5.0",
           "rel": "noopener noreferrer",
           "sep": true,
           "target": true
         },
         {
-          "href": "https://security.foxterm.app/",
+          "href": "https://github.com/foxterm",
           "key": "footer.links.6.0",
+          "rel": "noopener noreferrer",
+          "sep": true,
+          "target": true
+        },
+        {
+          "href": "https://blog.foxterm.app/",
+          "key": "footer.links.7.0",
+          "rel": "noopener noreferrer",
+          "sep": true,
+          "target": true
+        },
+        {
+          "href": "https://security.foxterm.app/",
+          "key": "footer.links.8.0",
           "rel": "noopener noreferrer",
           "sep": false,
           "target": true

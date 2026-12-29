@@ -147,7 +147,9 @@
         },
         {
           "name": ["ローカルとオンデバイス"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
+          "items": [
+            "Ollama · LM Studio · Apple Foundation Models · Llama (Local)"
+          ]
         }
       ],
       "native": {
@@ -270,6 +272,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["モデルプラザ"],
+        ["エージェントプラザ"],
         ["概要"],
         ["お問い合わせ"],
         ["プライバシーポリシー"],
@@ -564,6 +568,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["モデルプラザ"],
+        ["エージェントプラザ"],
         ["概要"],
         ["お問い合わせ"],
         ["プライバシーポリシー"],
@@ -643,6 +649,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["モデルプラザ"],
+        ["エージェントプラザ"],
         ["概要"],
         ["お問い合わせ"],
         ["プライバシーポリシー"],

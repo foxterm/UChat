@@ -142,7 +142,9 @@
         },
         {
           "name": ["로컬 및 온디바이스"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
+          "items": [
+            "Ollama · LM Studio · Apple Foundation Models · Llama (Local)"
+          ]
         }
       ],
       "native": {
@@ -263,6 +265,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["모델 플라자"],
+        ["에이전트 플라자"],
         ["소개"],
         ["문의하기"],
         ["개인정보 처리방침"],
@@ -559,6 +563,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["모델 플라자"],
+        ["에이전트 플라자"],
         ["소개"],
         ["문의하기"],
         ["개인정보 처리방침"],
@@ -638,6 +644,8 @@
     "footer": {
       "copyright": [" FoxTerm."],
       "links": [
+        ["모델 플라자"],
+        ["에이전트 플라자"],
         ["소개"],
         ["문의하기"],
         ["개인정보 처리방침"],
