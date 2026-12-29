@@ -1,8 +1,10 @@
+  <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="<%= seo.viewport || 'width=device-width, initial-scale=1' %>"
     />
+    <meta name="theme-color" content="<%= meta.themeColor || '#09090b' %>" />
 
     <!-- SEO Primary Meta Tags -->
     <title><%= seo.title %></title>
@@ -24,12 +26,17 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="<%= seo['og:type'] %>" />
     <meta property="og:locale" content="<%= seo['og:locale'] %>" />
-    <meta property="og:locale:alternate" content="<%= ogLocales %>" />
+    <% for (const l of langs) { if (l.code !== lang.code) { %>
+    <meta property="og:locale:alternate" content="<%= l.locale %>" />
+    <% } } %>
     <meta property="og:title" content="<%= seo['og:title'] %>" />
     <meta property="og:description" content="<%= seo['og:description'] %>" />
     <meta property="og:url" content="<%= canonicalUrl %>" />
     <meta property="og:site_name" content="<%= seo['og:site_name'] %>" />
     <meta property="og:image" content="<%= seo['og:image'] %>" />
+    <% if (seo['og:image:type']) { %>
+    <meta property="og:image:type" content="<%= seo['og:image:type'] %>" />
+    <% } %>
     <meta property="og:image:width" content="<%= seo['og:image:width'] %>" />
     <meta property="og:image:height" content="<%= seo['og:image:height'] %>" />
     <meta property="og:image:alt" content="<%= seo['og:image:alt'] %>" />
@@ -47,8 +54,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <% if (pageName === 'index') { %>
+    <link rel="preload" as="image" href="/assets/ai_avatar.webp" fetchpriority="high" />
+    <% } %>
     <link rel="stylesheet" href="/assets/tailwind.min.css" />
     <link rel="stylesheet" href="/assets/style.css" />
 
     <!-- Structured Data (Schema.org JSON-LD) -->
     <script type="application/ld+json"><%- seo.jsonld %></script>
+  </head>

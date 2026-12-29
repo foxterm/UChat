@@ -58,6 +58,7 @@ flowchart LR
 | `i18n/<lang>.json`     | `_meta`, `_shared`, `index`, `models`, `agents`, `_seo` for one language                       |
 | `scripts/plaza/`       | model catalog metadata, per-locale model copy, page UI merge tooling                           |
 | `scripts/build.js`     | render → minify HTML → terser inline JS → Tailwind → sitemap/robots                            |
+| `scripts/seo.js`       | SEO helpers: absolute social-image URLs, JSON-LD `@graph`, per-page sitemap `lastmod`          |
 | `scripts/check.js`     | post-build invariants; run it after every content change                                       |
 | `public/`              | favicon set, images, `style.css`, `script.js`, `llms.txt`                                      |
 | `edge-functions/geo/`  | returns visitor country to the browser, CORS allow-list                                        |
@@ -97,6 +98,25 @@ steps.
   `uchat.cn`. All UChat pages live on `uchat.cn`; FoxTerm no longer hosts a separate
   `/uchat` page.
 - The language banner only suggests switching to another language on `uchat.cn`.
+
+## SEO
+
+- `config/site.json` `meta` owns the shared social image (`ogImage` / `twitterImage`,
+  1200×630), its dimensions/type, `appIcon`, `appScreenshots` and `themeColor`. Per-language
+  titles, descriptions and image alt text stay in `i18n/<lang>.json` `_seo`; social image URLs
+  are made absolute at build time. `public/assets/og-image.png` is the share card and
+  `public/assets/uchat-ai-96.webp` is the small nav/footer logo.
+- `templates/partials/head.ejs` renders an explicit `<head>`, canonical, hreflang +
+  `x-default`, one `og:locale:alternate` per other locale, and JSON-LD.
+- `scripts/seo.js` builds one `@graph` per page: `WebSite`, `Organization`, the page's
+  `SoftwareApplication` / `CollectionPage` (with absolute `image`, `screenshot`, `featureList`,
+  `inLanguage`, `dateModified`), plus `FAQPage` on the landing page and `BreadcrumbList` on the
+  plazas.
+- `sitemap.xml` `lastmod` comes from the latest git commit touching that page's sources
+  (templates, partials, locale pack, config, plaza data). Without git it falls back to the build
+  date; set `site.lastmod` to a fixed date to override.
+- `npm run check` validates head, canonical, hreflang, meta description length (≤160),
+  absolute social images, JSON-LD entity types and `noindex` on 404.
 
 ## Deploy
 

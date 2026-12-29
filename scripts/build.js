@@ -10,6 +10,7 @@ const { minify } = require("html-minifier-terser");
 const { minify: terserMinify } = require("terser");
 const CleanCSS = require("clean-css");
 const { ROOT, readConfig } = require("./lib");
+const { resolveSeo, buildJsonLd, gitLastModified } = require("./seo");
 const plaza = require("./plaza");
 
 const CFG = readConfig();
@@ -39,10 +40,41 @@ for (const [code] of LANGS)
     fs.readFileSync(path.join(ROOT, "i18n", code + ".json"), "utf8"),
   );
 
-const LAST_MOD =
+const BUILD_DATE =
   CFG.site.lastmod === "auto"
     ? new Date().toISOString().slice(0, 10)
     : CFG.site.lastmod;
+
+// sitemap lastmod：auto 时取页面相关源文件最近一次 git 提交日期（保证不会每次构建都
+// 把全部页面标成“今天”）；无 git 历史时退回构建当天日期。
+const lastModCache = new Map();
+function lastModFor(pageName, langCode) {
+  if (CFG.site.lastmod !== "auto") return CFG.site.lastmod;
+  const key = `${pageName}:${langCode}`;
+  if (lastModCache.has(key)) return lastModCache.get(key);
+  const paths = [
+    "config/site.json",
+    "templates/partials",
+    `templates/${pageName}.ejs`,
+    `i18n/${langCode}.json`,
+    "scripts/build.js",
+    "scripts/seo.js",
+  ];
+  if (pageName === "models") {
+    paths.push(
+      "scripts/plaza/data/models.json",
+      `scripts/plaza/data/locales/${langCode}.json`,
+      `scripts/plaza/data/ui/${langCode}.json`,
+      "scripts/plaza/index.js",
+    );
+  }
+  if (pageName === "agents") {
+    paths.push(`scripts/plaza/data/ui/${langCode}.json`);
+  }
+  const value = gitLastModified(ROOT, paths) || BUILD_DATE;
+  lastModCache.set(key, value);
+  return value;
+}
 
 function flatten(obj, prefix = "", out = {}) {
   if (Array.isArray(obj)) {
@@ -93,9 +125,24 @@ function renderPage(langCode, pageName) {
   const pageRel = pageName === "index" ? "" : cfg.path;
   const baseUrl = CFG.site.baseUrl.replace(/\/$/, "");
   const canonicalUrl = baseUrl + urlPath(lang.dir, pageRel);
-  const ogLocales = LANGS.filter(([c]) => c !== langCode)
-    .map(([, l]) => l.locale)
-    .join(", ");
+  const seo = resolveSeo(
+    pack._seo[pageName] || {},
+    CFG.meta,
+    baseUrl,
+    canonicalUrl,
+  );
+  seo.jsonld = buildJsonLd({
+    seo,
+    pageName,
+    lang,
+    t,
+    site: CFG.site,
+    meta: CFG.meta,
+    organization: CFG.organization,
+    languages: LANGS.map(([, l]) => l.htmlLang),
+    canonicalUrl,
+    lastmod: lastModFor(pageName, langCode),
+  });
 
   // 站内链接语言化：/404 → /zh-hans/404，/ → /zh-hans/；外链/锚点/协议相对链接不变
   const localizeHref = (h) => {
@@ -133,8 +180,8 @@ function renderPage(langCode, pageName) {
     pageRel,
     urlPath,
     canonicalUrl,
-    ogLocales,
-    seo: pack._seo[pageName] || {},
+    pageName,
+    seo,
     meta: CFG.meta,
     navCfg,
     footerLinks,
@@ -288,7 +335,7 @@ function buildSitemap() {
       );
       urls.push(`  <url>
     <loc>${loc}</loc>
-    <lastmod>${LAST_MOD}</lastmod>
+    <lastmod>${lastModFor(pageName, code)}</lastmod>
     <changefreq>${cfg.changefreq}</changefreq>
     <priority>${(code === CFG.site.defaultLang && cfg.enPriority) || cfg.priority}</priority>
 ${alternates.join("\n")}
@@ -307,6 +354,7 @@ ${urls.join("\n")}
 function buildRobots() {
   return `User-agent: *
 Allow: /
+Disallow: /404
 
 Sitemap: ${CFG.site.baseUrl.replace(/\/$/, "")}/sitemap.xml
 `;
@@ -367,7 +415,7 @@ async function main() {
   console.log(
     `- sitemap.xml（${LANGS.length * PAGES.filter(([, c]) => c.sitemap).length} 条 URL）、robots.txt`,
   );
-  console.log(`- lastmod: ${LAST_MOD}`);
+  console.log(`- lastmod: 按源文件 git 提交日期（构建日期回退 ${BUILD_DATE}）`);
 }
 
 main().catch((e) => {

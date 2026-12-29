@@ -8,6 +8,7 @@ const { ROOT, readConfig } = require("../lib");
 const CFG = readConfig();
 const UI_DIR = path.join(__dirname, "data", "ui");
 const PAGES = ["models", "agents"];
+const HOME_NAV_HREFS = CFG.nav.index.links.map((link) => link.href);
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -38,8 +39,19 @@ for (const [code, lang] of Object.entries(CFG.langs)) {
 
   for (const page of PAGES) {
     const copy = ui[page];
+    // 广场页顶部导航按 href 与首页标签对齐（广场没有首页的 Preview 锚点）。
+    const nav = clone(pack.index.nav);
+    nav.links = CFG.nav.plaza.links.map((link) => {
+      const homeHref = link.href.startsWith("/#")
+        ? link.href.slice(1)
+        : link.href;
+      const index = HOME_NAV_HREFS.indexOf(homeHref);
+      return index >= 0 && pack.index.nav.links[index]
+        ? clone(pack.index.nav.links[index])
+        : [homeHref];
+    });
     pack[page] = {
-      nav: clone(pack.index.nav),
+      nav,
       footer: clone(pack.index.footer),
       ...wrapStrings(copy),
     };

@@ -56,6 +56,7 @@ flowchart LR
 | `i18n/<lang>.json`     | 单语言的 `_meta`、`_shared`、`index`、`models`、`agents`、`_seo`    |
 | `scripts/plaza/`       | 模型目录元数据、各语言模型文案、页面文案合并脚本                    |
 | `scripts/build.js`     | 渲染 → HTML 压缩 → 内联 JS terser → Tailwind → sitemap/robots       |
+| `scripts/seo.js`       | SEO 辅助：社交图绝对化、JSON-LD `@graph`、按页计算 sitemap lastmod   |
 | `scripts/check.js`     | 构建后不变量校验，改完文案必须跑                                    |
 | `public/`              | favicon 全套、图片、`style.css`、`script.js`、`llms.txt`            |
 | `edge-functions/geo/`  | 给浏览器返回访客国家，含 CORS 白名单                                |
@@ -86,6 +87,22 @@ Tailwind 主题）。模型广场由 `scripts/plaza/data/models.json` 与各语�
 - hreflang 与 `x-default` 由 `config/langs` 生成，全部指向 `uchat.cn` 自己。
   UChat 的全部页面都托管在 `uchat.cn`，FoxTerm 不再提供单独的 `/uchat` 页面。
 - 提示条只建议切换到 `uchat.cn` 上的对应语言版本。
+
+## SEO
+
+- `config/site.json` 的 `meta` 统一维护社交分享图（`ogImage` / `twitterImage`，1200×630）、
+  图片尺寸与类型、`appIcon`、`appScreenshots` 与 `themeColor`；各语言的标题、描述和图片 alt
+  仍放在 `i18n/<lang>.json` 的 `_seo` 中。社交图地址在构建时转为绝对 URL。
+  `public/assets/og-image.png` 是分享图，`public/assets/uchat-ai-96.webp` 是导航/页脚的轻量 logo。
+- `templates/partials/head.ejs` 输出显式 `<head>`、canonical、hreflang + `x-default`、
+  每种其他语言一个 `og:locale:alternate`，以及 JSON-LD。
+- `scripts/seo.js` 为每个页面生成一个 `@graph`：`WebSite`、`Organization`、页面主实体
+  `SoftwareApplication` / `CollectionPage`（补齐绝对地址的 `image`、`screenshot`、`featureList`、
+  `inLanguage`、`dateModified`），落地页额外有 `FAQPage`，广场页有 `BreadcrumbList`。
+- `sitemap.xml` 的 `lastmod` 取该页面相关源文件（模板、partials、语言包、配置、广场数据）
+  最近一次 git 提交日期；没有 git 时回退到构建日期。把 `site.lastmod` 设为固定日期可覆盖。
+- `npm run check` 会校验 head、canonical、hreflang、meta description 长度（≤160）、
+  社交图绝对地址、JSON-LD 实体类型，以及 404 的 `noindex`。
 
 ## 部署
 

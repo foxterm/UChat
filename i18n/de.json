@@ -20,10 +20,7 @@
         ["Tools"],
         ["Anbieter"],
         ["Preise"],
-        ["FAQ"],
-        ["Modelle"],
-        ["Agenten"],
-        ["FoxTerm"]
+        ["FAQ"]
       ],
       "langAria": "Sprache",
       "langCurrent": ["Deutsch"],
@@ -93,7 +90,7 @@
         },
         {
           "value": ["$0"],
-          "body": ["Derzeit komplett kostenlos, kein Abo"]
+          "body": ["Komplett kostenlos, kein Abo"]
         },
         {
           "value": ["100%"],
@@ -192,9 +189,9 @@
     },
     "pricing": {
       "badge": ["Preise"],
-      "title": ["Derzeit kostenlos"],
+      "title": ["Komplett kostenlos"],
       "lede": [
-        "Während der kostenlosen Phase sind alle Funktionen freigeschaltet. Kein Abo, keine Werbung, keine In-App-Käufe."
+        "Alle Funktionen sind freigeschaltet. Kein Abo, keine Werbung, keine In-App-Käufe."
       ],
       "free": {
         "price": ["$0"],
@@ -207,10 +204,7 @@
           ["Kein Abo, keine Werbung"]
         ],
         "button": ["Kostenlos laden"]
-      },
-      "note": [
-        "Die Preisgestaltung kann sich künftig ändern — UChat AI ist im App Store derzeit kostenlos."
-      ]
+      }
     },
     "faq": {
       "badge": ["FAQ"],
@@ -232,7 +226,7 @@
         {
           "q": ["Kostet es etwas?"],
           "a": [
-            "Nein. UChat AI ist im App Store derzeit kostenlos. Die Preisgestaltung kann sich künftig ändern; Änderungen würden vorher angekündigt."
+            "Nein. UChat AI ist im App Store kostenlos. Alle Funktionen sind freigeschaltet – kein Abo, keine Werbung, keine In-App-Käufe."
           ]
         },
         {
@@ -505,7 +499,7 @@
     "index": {
       "viewport": "width=device-width, initial-scale=1",
       "title": "UChat AI 2.0 — Nativer AI-Agent für macOS, iPhone & iPad | Kostenlos",
-      "description": "UChat AI ist ein kostenloser, zu 100 % nativer AI-Agent für Mac, iPhone und iPad. Bring deinen eigenen Key mit und lass ihn Dateien, Git, Web, PDFs, Bilder, Audio und Gedächtnis bearbeiten – in einer Sandbox, in der Zustimmung zuerst kommt. Keine Shell, kein Konto, keine Telemetrie. 28+ Modell-Provider mit nativen Adaptern.",
+      "description": "UChat AI 2.0 – kostenloser nativer AI-Agent für Mac, iPhone und iPad. Eigener Key, Dateien, Git und Web in einer Approval-Sandbox. 28+ Provider.",
       "keywords": "UChat AI, nativer AI-Agent, macOS AI-App, iOS AI-Agent, OpenAI-Client, Anthropic-Client, Gemini, DeepSeek, OpenRouter, Ollama, lokales LLM, eigener API-Key, AI-Agent, Workspace-Agent, On-Device-Vision, Spracherkennung, AI-Chat-App, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
       "author": "FoxTerm",
       "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
@@ -519,16 +513,12 @@
       "og:description": "Jedes Modell. Echte Werkzeuge. Ein nativer Agent. Kostenlos im App Store.",
       "og:url": "https://uchat.cn/de/",
       "og:site_name": "UChat AI",
-      "og:image": "/assets/uchat-ai.png",
-      "og:image:width": "512",
-      "og:image:height": "512",
-      "og:image:alt": "UChat AI App-Symbol",
+      "og:image:alt": "UChat AI — Nativer AI-Agent für macOS, iPhone und iPad",
       "twitter:card": "summary_large_image",
       "twitter:title": "UChat AI 2.0 — Nativer AI-Agent für macOS & iOS",
       "twitter:description": "Jedes Modell. Echte Werkzeuge. Ein nativer Agent. Kostenlos im App Store.",
-      "twitter:image": "/assets/uchat-ai.png",
-      "twitter:image:alt": "UChat AI App-Symbol",
-      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI ist ein kostenloser, zu 100 % nativer AI-Agent für Mac, iPhone und iPad. Bring deinen eigenen Key mit und lass ihn Dateien, Git, Web, PDFs, Bilder, Audio und Gedächtnis bearbeiten – in einer Sandbox, in der Zustimmung zuerst kommt. Keine Shell, kein Konto, keine Telemetrie. 28+ Modell-Provider mit nativen Adaptern.\",\"downloadUrl\":\"https://apps.apple.com/de/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/de/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
+      "twitter:image:alt": "UChat AI — Nativer AI-Agent für macOS, iPhone und iPad",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free. All features unlocked.\"},\"description\":\"UChat AI ist ein kostenloser, zu 100 % nativer AI-Agent für Mac, iPhone und iPad. Bring deinen eigenen Key mit und lass ihn Dateien, Git, Web, PDFs, Bilder, Audio und Gedächtnis bearbeiten – in einer Sandbox, in der Zustimmung zuerst kommt. Keine Shell, kein Konto, keine Telemetrie. 28+ Modell-Provider mit nativen Adaptern.\",\"downloadUrl\":\"https://apps.apple.com/de/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/de/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
     },
     "models": {
       "viewport": "width=device-width, initial-scale=1",
@@ -547,15 +537,11 @@
       "og:description": "Alle Modell-Provider, die UChat AI nativ unterstützt – mit Standard-Endpunkten, Protokollen und API-Key-Variablen.",
       "og:url": "https://uchat.cn/de/models",
       "og:site_name": "UChat AI",
-      "og:image": "/assets/uchat-ai.png",
-      "og:image:width": "512",
-      "og:image:height": "512",
-      "og:image:alt": "UChat AI App-Symbol",
+      "og:image:alt": "UChat AI — Nativer AI-Agent für macOS, iPhone und iPad",
       "twitter:card": "summary_large_image",
       "twitter:title": "Modell-Plaza · UChat AI",
       "twitter:description": "Alle Modell-Provider, die UChat AI nativ unterstützt – mit Standard-Endpunkten, Protokollen und API-Key-Variablen.",
-      "twitter:image": "/assets/uchat-ai.png",
-      "twitter:image:alt": "UChat AI App-Symbol",
+      "twitter:image:alt": "UChat AI — Nativer AI-Agent für macOS, iPhone und iPad",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Modell-Plaza · UChat AI\",\"description\":\"Alle Modell-Provider, die UChat AI nativ unterstützt – mit Standard-Endpunkten, Protokollen und API-Key-Variablen.\",\"url\":\"https://uchat.cn/de/models\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     },
     "agents": {
@@ -575,31 +561,18 @@
       "og:description": "Entdecke die Agenten und integrierten Tools in UChat AI, nach Kategorie sortiert.",
       "og:url": "https://uchat.cn/de/agents",
       "og:site_name": "UChat AI",
-      "og:image": "/assets/uchat-ai.png",
-      "og:image:width": "512",
-      "og:image:height": "512",
-      "og:image:alt": "UChat AI App-Symbol",
+      "og:image:alt": "UChat AI — Nativer AI-Agent für macOS, iPhone und iPad",
       "twitter:card": "summary_large_image",
       "twitter:title": "Agenten-Plaza · UChat AI",
       "twitter:description": "Entdecke die Agenten und integrierten Tools in UChat AI, nach Kategorie sortiert.",
-      "twitter:image": "/assets/uchat-ai.png",
-      "twitter:image:alt": "UChat AI App-Symbol",
+      "twitter:image:alt": "UChat AI — Nativer AI-Agent für macOS, iPhone und iPad",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Agenten-Plaza · UChat AI\",\"description\":\"Entdecke die Agenten und integrierten Tools in UChat AI, nach Kategorie sortiert.\",\"url\":\"https://uchat.cn/de/agents\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     }
   },
   "models": {
     "nav": {
       "logo": ["UChat AI"],
-      "links": [
-        ["Funktionen"],
-        ["Tools"],
-        ["Anbieter"],
-        ["Preise"],
-        ["FAQ"],
-        ["Modelle"],
-        ["Agenten"],
-        ["FoxTerm"]
-      ],
+      "links": [["Funktionen"], ["Tools"], ["Anbieter"], ["Preise"], ["FAQ"]],
       "langAria": "Sprache",
       "langCurrent": ["Deutsch"],
       "getApp": ["App laden"]
@@ -671,16 +644,7 @@
   "agents": {
     "nav": {
       "logo": ["UChat AI"],
-      "links": [
-        ["Funktionen"],
-        ["Tools"],
-        ["Anbieter"],
-        ["Preise"],
-        ["FAQ"],
-        ["Modelle"],
-        ["Agenten"],
-        ["FoxTerm"]
-      ],
+      "links": [["Funktionen"], ["Tools"], ["Anbieter"], ["Preise"], ["FAQ"]],
       "langAria": "Sprache",
       "langCurrent": ["Deutsch"],
       "getApp": ["App laden"]

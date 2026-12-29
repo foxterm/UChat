@@ -37,6 +37,10 @@
             <img
               src="/assets/ai_avatar.webp"
               alt="<%= t["hero.logoAlt.0"] %>"
+              width="120"
+              height="120"
+              fetchpriority="high"
+              decoding="async"
               class="w-[85%] h-[85%] object-contain rounded-full transition-transform duration-300 ease-out group-hover:scale-105 transform-gpu"
             />
           </div>
@@ -186,6 +190,13 @@
               alt: "iPhone Duo (" + t["preview.outer.0"] + ")",
             },
           ];
+          const previewDefault = { platform: "mac", feature: 4 };
+          const defaultPlatform =
+            previewPlatforms.find(function (p) {
+              return p.key === previewDefault.platform;
+            }) || previewPlatforms[0];
+          const defaultFeature =
+            previewFeatures[previewDefault.feature] || previewFeatures[0];
           const previewData = {};
           for (const p of previewPlatforms) {
             previewData[p.key] = previewFeatures.map(function (f) {
@@ -237,7 +248,7 @@
             type="button"
             data-preview-platform="<%= p.key %>"
             data-alt="<%= p.alt %>"
-            aria-pressed="<%= p.key === 'iphone' ? 'true' : 'false' %>"
+            aria-pressed="<%= p.key === previewDefault.platform ? 'true' : 'false' %>"
             aria-controls="preview-panel"
             class="preview-platform inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-800/80 bg-zinc-900/40 text-xs font-medium text-zinc-400 hover:border-sky-500/40 hover:text-zinc-200 transition-all duration-200"
           >
@@ -257,8 +268,8 @@
             role="tab"
             id="preview-tab-<%= i %>"
             aria-controls="preview-panel"
-            aria-selected="<%= i === 0 ? 'true' : 'false' %>"
-            tabindex="<%= i === 0 ? '0' : '-1' %>"
+            aria-selected="<%= i === previewDefault.feature ? 'true' : 'false' %>"
+            tabindex="<%= i === previewDefault.feature ? '0' : '-1' %>"
             data-preview-tab="<%= i %>"
             class="preview-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-800/80 bg-zinc-900/40 text-xs font-medium text-zinc-400 hover:border-sky-500/40 hover:text-zinc-200 transition-all duration-200"
           >
@@ -276,8 +287,8 @@
           <div
             id="preview-panel"
             role="tabpanel"
-            aria-labelledby="preview-tab-0"
-            data-platform="iphone"
+            aria-labelledby="preview-tab-<%= previewDefault.feature %>"
+            data-platform="<%= previewDefault.platform %>"
             class="preview-stage relative w-full rounded-[26px] border border-white/10 bg-zinc-950 overflow-hidden shadow-2xl shadow-black/50"
           >
             <div
@@ -286,12 +297,12 @@
             ></div>
             <img
               id="preview-image"
-              src="/assets/screenshots/iphone/01-hero-dark-960.webp"
-              srcset="/assets/screenshots/iphone/01-hero-dark-480.webp 480w, /assets/screenshots/iphone/01-hero-dark-960.webp 960w"
-              sizes="(min-width: 1024px) 560px, 90vw"
-              width="1206"
-              height="2622"
-              alt="<%= t['preview.items.0.label.0'] %> — UChat AI 2.0 · iPhone"
+              src="/assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp"
+              srcset="/assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-480.webp 480w, /assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp 960w"
+              sizes="<%= defaultPlatform.key === 'mac' ? '(min-width: 1024px) 900px, 90vw' : '(min-width: 1024px) 560px, 90vw' %>"
+              width="<%= defaultPlatform.width %>"
+              height="<%= defaultPlatform.height %>"
+              alt="<%= t['preview.items.' + previewDefault.feature + '.label.0'] %> — UChat AI 2.0 · <%= defaultPlatform.alt %>"
               class="relative z-10 block w-full h-auto transition-opacity duration-200"
               loading="lazy"
               decoding="async"
@@ -633,7 +644,7 @@
             href="<%= urlPath(lang.dir, '/agents') %>"
             class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors"
           >
-            <%= t["nav.links.7.0"] %>
+            <%= t["footer.links.1.0"] %>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -806,7 +817,7 @@
             href="<%= urlPath(lang.dir, '/models') %>"
             class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors"
           >
-            <%= t["nav.links.6.0"] %>
+            <%= t["footer.links.0.0"] %>
             <span aria-hidden="true">→</span>
           </a>
         </div>
@@ -888,11 +899,6 @@
           </a>
         </div>
 
-        <p
-          class="text-center text-xs text-zinc-500 mt-6 max-w-xl mx-auto"
-        >
-          <%= t["pricing.note.0"] %>
-        </p>
       </section>
 
       <!-- FAQ Section -->

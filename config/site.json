@@ -19,11 +19,19 @@
   "meta": {
     "ogType": "website",
     "ogSiteName": "UChat AI",
-    "ogImage": "/assets/uchat-ai.png",
-    "ogImageWidth": "512",
-    "ogImageHeight": "512",
+    "ogImage": "/assets/og-image.png",
+    "ogImageWidth": "1200",
+    "ogImageHeight": "630",
+    "ogImageType": "image/png",
     "twitterCard": "summary_large_image",
-    "twitterImage": "/assets/uchat-ai.png",
+    "twitterImage": "/assets/og-image.png",
+    "appIcon": "/assets/uchat-ai.png",
+    "appScreenshots": [
+      "/assets/screenshots/mac/01-hero-dark-960.webp",
+      "/assets/screenshots/ipad/01-hero-dark-960.webp",
+      "/assets/screenshots/iphone/01-hero-dark-960.webp"
+    ],
+    "themeColor": "#09090b",
     "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
     "googlebot": "index, follow",
     "revisitAfter": "7 days",
@@ -31,6 +39,16 @@
     "favicon": "/favicon.ico",
     "css": ["/assets/tailwind.min.css", "/assets/style.css"],
     "script": "/assets/script.js"
+  },
+  "organization": {
+    "name": "FoxTerm",
+    "url": "https://foxterm.app/",
+    "logo": "/assets/FoxTerm.png",
+    "sameAs": [
+      "https://github.com/foxterm",
+      "https://blog.foxterm.app/",
+      "https://security.foxterm.app/"
+    ]
   },
   "langs": {
     "en": {
@@ -155,7 +173,7 @@
     "index": {
       "container": "max-w-5xl",
       "logoSize": "text-2xl",
-      "logoImage": "/assets/uchat-ai.png",
+      "logoImage": "/assets/uchat-ai-96.webp",
       "links": [
         {
           "href": "#preview"
@@ -174,15 +192,6 @@
         },
         {
           "href": "#faq"
-        },
-        {
-          "href": "/models"
-        },
-        {
-          "href": "/agents"
-        },
-        {
-          "href": "https://foxterm.app/"
         }
       ],
       "cta": {
@@ -194,7 +203,7 @@
     "plaza": {
       "container": "max-w-5xl",
       "logoSize": "text-2xl",
-      "logoImage": "/assets/uchat-ai.png",
+      "logoImage": "/assets/uchat-ai-96.webp",
       "links": [
         {
           "href": "/#features"
@@ -210,15 +219,6 @@
         },
         {
           "href": "/#faq"
-        },
-        {
-          "href": "/models"
-        },
-        {
-          "href": "/agents"
-        },
-        {
-          "href": "https://foxterm.app/"
         }
       ],
       "cta": {
@@ -230,7 +230,7 @@
     "home": {
       "container": "max-w-4xl",
       "logoSize": "text-xl",
-      "logoImage": "/assets/uchat-ai.png",
+      "logoImage": "/assets/uchat-ai-96.webp",
       "links": [],
       "cta": {
         "href": "/",
@@ -247,7 +247,7 @@
     },
     {
       "href": "/",
-      "logo": "/assets/uchat-ai.png",
+      "logo": "/assets/uchat-ai-96.webp",
       "key": "brand.uchatAI.0"
     }
   ],

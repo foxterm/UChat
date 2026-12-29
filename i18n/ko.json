@@ -20,10 +20,7 @@
         ["도구"],
         ["프로바이더"],
         ["가격"],
-        ["FAQ"],
-        ["모델"],
-        ["에이전트"],
-        ["FoxTerm"]
+        ["FAQ"]
       ],
       "langAria": "언어",
       "langCurrent": ["한국어"],
@@ -93,7 +90,7 @@
         },
         {
           "value": ["$0"],
-          "body": ["현재 완전 무료, 구독 불필요"]
+          "body": ["완전 무료, 구독 불필요"]
         },
         {
           "value": ["100%"],
@@ -190,9 +187,9 @@
     },
     "pricing": {
       "badge": ["가격"],
-      "title": ["당분간 무료"],
+      "title": ["전부 무료"],
       "lede": [
-        "무료 기간 동안 모든 기능이 잠금 해제됩니다. 구독도, 광고도, 인앱 결제도 없습니다."
+        "모든 기능이 잠금 해제됩니다. 구독도, 광고도, 인앱 결제도 없습니다."
       ],
       "free": {
         "price": ["$0"],
@@ -205,10 +202,7 @@
           ["구독·광고 없음"]
         ],
         "button": ["무료로 다운로드"]
-      },
-      "note": [
-        "가격은 추후 변경될 수 있습니다. 현재 UChat AI는 App Store에서 무료입니다."
-      ]
+      }
     },
     "faq": {
       "badge": ["FAQ"],
@@ -230,7 +224,7 @@
         {
           "q": ["요금이 드나요?"],
           "a": [
-            "아니요. 현재 UChat AI는 App Store에서 무료입니다. 가격은 추후 변경될 수 있으며, 변경 시 사전에 공지됩니다."
+            "아니요. UChat AI는 App Store에서 무료입니다. 모든 기능이 잠금 해제되며 구독, 광고, 인앱 결제가 없습니다."
           ]
         },
         {
@@ -498,7 +492,7 @@
     "index": {
       "viewport": "width=device-width, initial-scale=1",
       "title": "UChat AI 2.0 — macOS·iPhone·iPad용 네이티브 AI 에이전트 | 무료",
-      "description": "UChat AI는 Mac, iPhone, iPad를 위한 무료 100% 네이티브 AI 에이전트입니다. 자기 키로 연결해 파일, Git, 웹, PDF, 이미지, 오디오, 메모리를 '승인이 먼저'인 샌드박스에서 다룹니다. 셸 없음, 계정 없음, 텔레메트리 없음. 28+ 모델 프로바이더를 네이티브로 지원합니다.",
+      "description": "UChat AI 2.0은 Mac·iPhone·iPad용 무료 네이티브 AI 에이전트. 자기 키로 파일, Git, 웹을 승인 기반 샌드박스에서 처리.",
       "keywords": "UChat AI, 네이티브 AI 에이전트, macOS AI 앱, iOS AI 에이전트, OpenAI 클라이언트, Anthropic 클라이언트, Gemini, DeepSeek, OpenRouter, Ollama, 로컬 LLM, 내 API 키, AI 에이전트, 워크스페이스, 오프라인 OCR, 음성 받아쓰기, AI 채팅 앱, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
       "author": "FoxTerm",
       "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
@@ -512,16 +506,12 @@
       "og:description": "어떤 모델이든, 진짜 도구까지, 하나의 네이티브 에이전트. App Store에서 무료.",
       "og:url": "https://uchat.cn/ko/",
       "og:site_name": "UChat AI",
-      "og:image": "/assets/uchat-ai.png",
-      "og:image:width": "512",
-      "og:image:height": "512",
-      "og:image:alt": "UChat AI 앱 아이콘",
+      "og:image:alt": "UChat AI — macOS·iPhone·iPad용 네이티브 AI 에이전트",
       "twitter:card": "summary_large_image",
       "twitter:title": "UChat AI 2.0 — macOS·iOS용 네이티브 AI 에이전트",
       "twitter:description": "어떤 모델이든. 진짜 도구까지. 하나의 네이티브 에이전트. App Store에서 무료.",
-      "twitter:image": "/assets/uchat-ai.png",
-      "twitter:image:alt": "UChat AI 앱 아이콘",
-      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI는 Mac, iPhone, iPad를 위한 무료 100% 네이티브 AI 에이전트입니다. 자기 키로 연결해 파일, Git, 웹, PDF, 이미지, 오디오, 메모리를 '승인이 먼저'인 샌드박스에서 다룹니다. 셸 없음, 계정 없음, 텔레메트리 없음. 28+ 모델 프로바이더를 네이티브로 지원합니다.\",\"downloadUrl\":\"https://apps.apple.com/kr/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/ko/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
+      "twitter:image:alt": "UChat AI — macOS·iPhone·iPad용 네이티브 AI 에이전트",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free. All features unlocked.\"},\"description\":\"UChat AI는 Mac, iPhone, iPad를 위한 무료 100% 네이티브 AI 에이전트입니다. 자기 키로 연결해 파일, Git, 웹, PDF, 이미지, 오디오, 메모리를 '승인이 먼저'인 샌드박스에서 다룹니다. 셸 없음, 계정 없음, 텔레메트리 없음. 28+ 모델 프로바이더를 네이티브로 지원합니다.\",\"downloadUrl\":\"https://apps.apple.com/kr/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/ko/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
     },
     "models": {
       "viewport": "width=device-width, initial-scale=1",
@@ -540,15 +530,11 @@
       "og:description": "UChat AI가 네이티브로 지원하는 모든 모델 프로바이더를 기본 엔드포인트, 프로토콜, API 키 환경 변수와 함께 확인하세요.",
       "og:url": "https://uchat.cn/ko/models",
       "og:site_name": "UChat AI",
-      "og:image": "/assets/uchat-ai.png",
-      "og:image:width": "512",
-      "og:image:height": "512",
-      "og:image:alt": "UChat AI 앱 아이콘",
+      "og:image:alt": "UChat AI — macOS·iPhone·iPad용 네이티브 AI 에이전트",
       "twitter:card": "summary_large_image",
       "twitter:title": "모델 플라자 · UChat AI",
       "twitter:description": "UChat AI가 네이티브로 지원하는 모든 모델 프로바이더를 기본 엔드포인트, 프로토콜, API 키 환경 변수와 함께 확인하세요.",
-      "twitter:image": "/assets/uchat-ai.png",
-      "twitter:image:alt": "UChat AI 앱 아이콘",
+      "twitter:image:alt": "UChat AI — macOS·iPhone·iPad용 네이티브 AI 에이전트",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"모델 플라자 · UChat AI\",\"description\":\"UChat AI가 네이티브로 지원하는 모든 모델 프로바이더를 기본 엔드포인트, 프로토콜, API 키 환경 변수와 함께 확인하세요.\",\"url\":\"https://uchat.cn/ko/models\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     },
     "agents": {
@@ -568,31 +554,18 @@
       "og:description": "UChat AI에서 사용할 수 있는 에이전트와 내장 도구를 카테고리별로 살펴보세요.",
       "og:url": "https://uchat.cn/ko/agents",
       "og:site_name": "UChat AI",
-      "og:image": "/assets/uchat-ai.png",
-      "og:image:width": "512",
-      "og:image:height": "512",
-      "og:image:alt": "UChat AI 앱 아이콘",
+      "og:image:alt": "UChat AI — macOS·iPhone·iPad용 네이티브 AI 에이전트",
       "twitter:card": "summary_large_image",
       "twitter:title": "에이전트 플라자 · UChat AI",
       "twitter:description": "UChat AI에서 사용할 수 있는 에이전트와 내장 도구를 카테고리별로 살펴보세요.",
-      "twitter:image": "/assets/uchat-ai.png",
-      "twitter:image:alt": "UChat AI 앱 아이콘",
+      "twitter:image:alt": "UChat AI — macOS·iPhone·iPad용 네이티브 AI 에이전트",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"에이전트 플라자 · UChat AI\",\"description\":\"UChat AI에서 사용할 수 있는 에이전트와 내장 도구를 카테고리별로 살펴보세요.\",\"url\":\"https://uchat.cn/ko/agents\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     }
   },
   "models": {
     "nav": {
       "logo": ["UChat AI"],
-      "links": [
-        ["기능"],
-        ["도구"],
-        ["프로바이더"],
-        ["가격"],
-        ["FAQ"],
-        ["모델"],
-        ["에이전트"],
-        ["FoxTerm"]
-      ],
+      "links": [["기능"], ["도구"], ["프로바이더"], ["가격"], ["FAQ"]],
       "langAria": "언어",
       "langCurrent": ["한국어"],
       "getApp": ["다운로드"]
@@ -664,16 +637,7 @@
   "agents": {
     "nav": {
       "logo": ["UChat AI"],
-      "links": [
-        ["기능"],
-        ["도구"],
-        ["프로바이더"],
-        ["가격"],
-        ["FAQ"],
-        ["모델"],
-        ["에이전트"],
-        ["FoxTerm"]
-      ],
+      "links": [["기능"], ["도구"], ["프로바이더"], ["가격"], ["FAQ"]],
       "langAria": "언어",
       "langCurrent": ["한국어"],
       "getApp": ["다운로드"]

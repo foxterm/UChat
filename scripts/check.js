@@ -130,6 +130,9 @@ else {
     issues.push(`[sitemap] 期望 ${sitemapExpected} 条 URL，实际 ${urlCount}`);
   if (!sm.includes(CFG.site.baseUrl)) issues.push("[sitemap] 缺少站点域名");
   if (/https?:\/\/[^/]+\/\//.test(sm)) issues.push("[sitemap] 存在双斜杠 URL");
+  for (const m of sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g))
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1]))
+      issues.push(`[sitemap] lastmod 不是 YYYY-MM-DD：${m[1]}`);
   for (const [pageName, cfg] of PAGES) {
     if (!cfg.sitemap) continue;
     for (const [code] of LANGS) {
@@ -304,13 +307,123 @@ for (const d of CFG.site.copyDirs)
   }
 }
 
+// 7) SEO 断言：显式 head、canonical、hreflang、绝对社交图、结构化数据
+{
+  const base = CFG.site.baseUrl.replace(/\/$/, "");
+  const expectedOgImage = base + CFG.meta.ogImage;
+  const expectedTwitterImage = base + CFG.meta.twitterImage;
+  const expectedTypesByPage = {
+    index: ["WebSite", "Organization", "SoftwareApplication", "FAQPage"],
+    models: ["WebSite", "Organization", "CollectionPage", "BreadcrumbList"],
+    agents: ["WebSite", "Organization", "CollectionPage", "BreadcrumbList"],
+  };
+
+  for (const [code] of LANGS) {
+    for (const page of ["index", "models", "agents"]) {
+      const raw = fs.readFileSync(outPath(code, page), "utf8");
+      const label = `${code}/${page}`;
+      const head = /<head[\s>][\s\S]*?<\/head>/i.exec(raw);
+      if (!head) {
+        issues.push(`[SEO] ${label} 缺少 <head>…</head>`);
+        continue;
+      }
+      const h = head[0];
+
+      const prefix =
+        CFG.langs[code].dir === "/"
+          ? ""
+          : CFG.langs[code].dir.replace(/\/+$/, "");
+      const pageRel = page === "index" ? "" : CFG.pages[page].path;
+      const canonical = base + prefix + pageRel + (pageRel ? "" : "/");
+
+      const canonicalTag = /<link rel="canonical" href="([^"]*)"/.exec(h);
+      if (!canonicalTag || canonicalTag[1] !== canonical)
+        issues.push(
+          `[SEO] ${label} canonical=${canonicalTag && canonicalTag[1]} 期望 ${canonical}`,
+        );
+
+      const alts = [
+        ...h.matchAll(
+          /<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g,
+        ),
+      ];
+      if (alts.length !== LANGS.length + 1)
+        issues.push(
+          `[SEO] ${label} hreflang 数量 ${alts.length}，期望 ${LANGS.length + 1}`,
+        );
+      for (const [, lang, href] of alts)
+        if (!/^https:\/\//i.test(href))
+          issues.push(`[SEO] ${label} hreflang=${lang} 不是绝对地址：${href}`);
+
+      if ((raw.match(/<h1[\s>]/gi) || []).length !== 1)
+        issues.push(`[SEO] ${label} <h1> 数量不是 1`);
+
+      const desc = /<meta name="description" content="([^"]*)"/.exec(h);
+      if (!desc || !desc[1].trim())
+        issues.push(`[SEO] ${label} 缺少 meta description`);
+      else if (desc[1].length > 160)
+        issues.push(
+          `[SEO] ${label} meta description 过长：${desc[1].length} > 160`,
+        );
+
+      const ogImage = /<meta property="og:image" content="([^"]*)"/.exec(h);
+      if (!ogImage || ogImage[1] !== expectedOgImage)
+        issues.push(
+          `[SEO] ${label} og:image=${ogImage && ogImage[1]} 期望 ${expectedOgImage}`,
+        );
+      const twImage = /<meta name="twitter:image" content="([^"]*)"/.exec(h);
+      if (!twImage || twImage[1] !== expectedTwitterImage)
+        issues.push(
+          `[SEO] ${label} twitter:image=${twImage && twImage[1]} 期望 ${expectedTwitterImage}`,
+        );
+      const altCount = (h.match(/property="og:locale:alternate"/g) || [])
+        .length;
+      if (altCount !== LANGS.length - 1)
+        issues.push(
+          `[SEO] ${label} og:locale:alternate 数量 ${altCount}，期望 ${LANGS.length - 1}`,
+        );
+
+      const ld =
+        /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i.exec(h);
+      if (!ld) issues.push(`[SEO] ${label} 缺少 JSON-LD`);
+      else {
+        try {
+          const data = JSON.parse(ld[1]);
+          const nodes = Array.isArray(data["@graph"]) ? data["@graph"] : [data];
+          const types = nodes.map((n) => n && n["@type"]);
+          for (const type of expectedTypesByPage[page])
+            if (!types.includes(type))
+              issues.push(`[SEO] ${label} JSON-LD 缺少 ${type}`);
+          if (page === "index") {
+            const faq = nodes.find((n) => n && n["@type"] === "FAQPage");
+            if (
+              !faq ||
+              !Array.isArray(faq.mainEntity) ||
+              !faq.mainEntity.length
+            )
+              issues.push(`[SEO] ${label} FAQPage 无问答条目`);
+          }
+        } catch (e) {
+          issues.push(`[SEO] ${label} JSON-LD 无法解析：${e.message}`);
+        }
+      }
+    }
+  }
+
+  const notFound = fs.readFileSync(path.join(OUT, "404.html"), "utf8");
+  if (!/<meta name="robots" content="noindex, nofollow">/.test(notFound))
+    issues.push("[SEO] 404 缺少 noindex");
+  if (!notFound.includes(`property="og:image" content="${expectedOgImage}"`))
+    issues.push("[SEO] 404 og:image 不是绝对地址");
+}
+
 if (issues.length) {
   console.log(`check 未通过：${issues.length} 处差异`);
   issues.forEach((i) => console.log("  " + i));
   process.exit(1);
 } else {
   console.log(
-    `check 通过：${htmlCount} 个页面内容完整（${LANGS.length} 语言 × ${sitemapPages} 页 sitemap、静态资源、minify、语言包压缩、外链约定），无泄漏/缺失`,
+    `check 通过：${htmlCount} 个页面内容完整（${LANGS.length} 语言 × ${sitemapPages} 页 sitemap、静态资源、minify、语言包压缩、外链约定、SEO 元数据/结构化数据），无泄漏/缺失`,
   );
   process.exit(0);
 }

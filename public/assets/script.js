@@ -309,7 +309,17 @@
   } catch (error) {
     return;
   }
-  var state = { platform: "iphone", feature: 0 };
+  // 初始状态读取模板里已标记的选中项（默认 Mac + 轨迹），避免与静态 HTML 不一致
+  var initialPlatform = stage ? stage.getAttribute("data-platform") : "";
+  var initialTab = featureTabs.filter(function (tab) {
+    return tab.getAttribute("aria-selected") === "true";
+  })[0];
+  var state = {
+    platform: initialPlatform || "mac",
+    feature: initialTab
+      ? Number(initialTab.getAttribute("data-preview-tab")) || 0
+      : 4,
+  };
 
   function platformButton() {
     return platformButtons.filter(function (button) {
