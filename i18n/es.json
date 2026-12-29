@@ -15,6 +15,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
+        ["Vista previa"],
         ["Funciones"],
         ["Herramientas"],
         ["Proveedores"],
@@ -52,6 +53,37 @@
         }
       ],
       "secondaryCta": ["Ver las novedades de la 2.0"]
+    },
+    "preview": {
+      "badge": ["Vista previa del producto"],
+      "title": ["Míralo en acción"],
+      "lede": [
+        "Las mismas seis pantallas de funciones del App Store, ahora en Mac, iPhone, iPad e iPhone Duo. Cambia de plataforma o de vista para ver cómo planifica, pregunta, aprueba y edita archivos."
+      ],
+      "tablist": ["Pantallas de vista previa del producto"],
+      "items": [
+        {
+          "label": ["Agente"]
+        },
+        {
+          "label": ["Planes de tareas"]
+        },
+        {
+          "label": ["Aprobaciones"]
+        },
+        {
+          "label": ["Tu elección"]
+        },
+        {
+          "label": ["Trayectoria"]
+        },
+        {
+          "label": ["Archivos"]
+        }
+      ],
+      "platformsLabel": ["Plataformas"],
+      "inner": ["Interior"],
+      "outer": ["Exterior"]
     },
     "trust": {
       "items": [

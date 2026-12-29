@@ -153,6 +153,155 @@
         </div>
       </section>
 
+      <!-- Product Preview -->
+      <section
+        id="preview"
+        class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10 scroll-mt-20"
+      >
+        <%
+          const previewFeatures = [
+            "01-hero-dark",
+            "02-tasks",
+            "03-approval",
+            "04-choice",
+            "05-trajectory",
+            "06-files",
+          ];
+          const previewPlatforms = [
+            { key: "mac", dir: "mac", width: 2880, height: 1800, alt: "Mac" },
+            { key: "iphone", dir: "iphone", width: 1206, height: 2622, alt: "iPhone" },
+            { key: "ipad", dir: "ipad", width: 2064, height: 2752, alt: "iPad" },
+            {
+              key: "duo-inner",
+              dir: "iphone-duo-inner",
+              width: 2007,
+              height: 2853,
+              alt: "iPhone Duo (" + t["preview.inner.0"] + ")",
+            },
+            {
+              key: "duo-outer",
+              dir: "iphone-duo-outer",
+              width: 1398,
+              height: 2034,
+              alt: "iPhone Duo (" + t["preview.outer.0"] + ")",
+            },
+          ];
+          const previewData = {};
+          for (const p of previewPlatforms) {
+            previewData[p.key] = previewFeatures.map(function (f) {
+              return {
+                src: "/assets/screenshots/" + p.dir + "/" + f + "-960.webp",
+                srcset:
+                  "/assets/screenshots/" +
+                  p.dir +
+                  "/" +
+                  f +
+                  "-480.webp 480w, /assets/screenshots/" +
+                  p.dir +
+                  "/" +
+                  f +
+                  "-960.webp 960w",
+                width: p.width,
+                height: p.height,
+                sizes:
+                  p.key === "mac"
+                    ? "(min-width: 1024px) 900px, 90vw"
+                    : "(min-width: 1024px) 560px, 90vw",
+              };
+            });
+          }
+        %>
+        <div class="text-center mb-8 sm:mb-10">
+          <div
+            class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono font-medium mb-4"
+          >
+            <%= t["preview.badge.0"] %>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-bold mb-4">
+            <%= t["preview.title.0"] %>
+          </h2>
+          <p
+            class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+          >
+            <%= t["preview.lede.0"] %>
+          </p>
+        </div>
+
+        <div
+          class="flex flex-wrap justify-center gap-2 mb-3"
+          role="group"
+          aria-label="<%= t['preview.platformsLabel.0'] %>"
+        >
+          <% for (const p of previewPlatforms) { %>
+          <button
+            type="button"
+            data-preview-platform="<%= p.key %>"
+            data-alt="<%= p.alt %>"
+            aria-pressed="<%= p.key === 'iphone' ? 'true' : 'false' %>"
+            aria-controls="preview-panel"
+            class="preview-platform inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-800/80 bg-zinc-900/40 text-xs font-medium text-zinc-400 hover:border-sky-500/40 hover:text-zinc-200 transition-all duration-200"
+          >
+            <span><%= p.alt %></span>
+          </button>
+          <% } %>
+        </div>
+
+        <div
+          class="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10"
+          role="tablist"
+          aria-label="<%= t['preview.tablist.0'] %>"
+        >
+          <% for (let i = 0; i < 6; i++) { %>
+          <button
+            type="button"
+            role="tab"
+            id="preview-tab-<%= i %>"
+            aria-controls="preview-panel"
+            aria-selected="<%= i === 0 ? 'true' : 'false' %>"
+            tabindex="<%= i === 0 ? '0' : '-1' %>"
+            data-preview-tab="<%= i %>"
+            class="preview-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-800/80 bg-zinc-900/40 text-xs font-medium text-zinc-400 hover:border-sky-500/40 hover:text-zinc-200 transition-all duration-200"
+          >
+            <span class="font-mono text-[10px] text-sky-400/80" aria-hidden="true"
+              >0<%= i + 1 %></span
+            >
+            <span class="preview-tab-label"
+              ><%= t["preview.items." + i + ".label.0"] %></span
+            >
+          </button>
+          <% } %>
+        </div>
+
+        <div class="flex justify-center">
+          <div
+            id="preview-panel"
+            role="tabpanel"
+            aria-labelledby="preview-tab-0"
+            data-platform="iphone"
+            class="preview-stage relative w-full rounded-[26px] border border-white/10 bg-zinc-950 overflow-hidden shadow-2xl shadow-black/50"
+          >
+            <div
+              class="absolute -inset-8 bg-sky-500/10 blur-3xl rounded-full pointer-events-none"
+              aria-hidden="true"
+            ></div>
+            <img
+              id="preview-image"
+              src="/assets/screenshots/iphone/01-hero-dark-960.webp"
+              srcset="/assets/screenshots/iphone/01-hero-dark-480.webp 480w, /assets/screenshots/iphone/01-hero-dark-960.webp 960w"
+              sizes="(min-width: 1024px) 560px, 90vw"
+              width="1206"
+              height="2622"
+              alt="<%= t['preview.items.0.label.0'] %> — UChat AI 2.0 · iPhone"
+              class="relative z-10 block w-full h-auto transition-opacity duration-200"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+        <script type="application/json" id="preview-data"><%- JSON.stringify(previewData) %></script>
+      </section>
+
       <!-- What's New in 2.0 -->
       <section
         id="whats-new"

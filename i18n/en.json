@@ -62,6 +62,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
+        ["Preview"],
         ["Features"],
         ["Tools"],
         ["Providers"],
@@ -99,6 +100,37 @@
         }
       ],
       "secondaryCta": ["See what's new in 2.0"]
+    },
+    "preview": {
+      "badge": ["Product preview"],
+      "title": ["See it in action"],
+      "lede": [
+        "The same six feature screens from the App Store, now on Mac, iPhone, iPad and iPhone Duo. Switch platform or view to see how it plans, asks, approves and edits files."
+      ],
+      "tablist": ["Product preview screens"],
+      "items": [
+        {
+          "label": ["Agent"]
+        },
+        {
+          "label": ["Task plans"]
+        },
+        {
+          "label": ["Approvals"]
+        },
+        {
+          "label": ["Your choice"]
+        },
+        {
+          "label": ["Trajectory"]
+        },
+        {
+          "label": ["Files"]
+        }
+      ],
+      "platformsLabel": ["Platforms"],
+      "inner": ["Inner"],
+      "outer": ["Outer"]
     },
     "trust": {
       "items": [

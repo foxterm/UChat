@@ -158,6 +158,9 @@
       "logoImage": "/assets/uchat-ai.png",
       "links": [
         {
+          "href": "#preview"
+        },
+        {
           "href": "#features"
         },
         {

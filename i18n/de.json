@@ -15,6 +15,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
+        ["Vorschau"],
         ["Funktionen"],
         ["Tools"],
         ["Anbieter"],
@@ -52,6 +53,37 @@
         }
       ],
       "secondaryCta": ["Neu in 2.0 ansehen"]
+    },
+    "preview": {
+      "badge": ["Produktvorschau"],
+      "title": ["In Aktion sehen"],
+      "lede": [
+        "Dieselben sechs Ansichten aus dem App Store — jetzt auf Mac, iPhone, iPad und iPhone Duo. Wechseln Sie Plattform oder Ansicht und sehen Sie, wie sie plant, fragt, genehmigt und Dateien bearbeitet."
+      ],
+      "tablist": ["Produktvorschau-Bildschirme"],
+      "items": [
+        {
+          "label": ["Agent"]
+        },
+        {
+          "label": ["Aufgabenplan"]
+        },
+        {
+          "label": ["Freigaben"]
+        },
+        {
+          "label": ["Deine Wahl"]
+        },
+        {
+          "label": ["Verlauf"]
+        },
+        {
+          "label": ["Dateien"]
+        }
+      ],
+      "platformsLabel": ["Plattformen"],
+      "inner": ["Innen"],
+      "outer": ["Außen"]
     },
     "trust": {
       "items": [

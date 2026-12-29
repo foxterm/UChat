@@ -15,6 +15,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
+        ["Prévia"],
         ["Recursos"],
         ["Ferramentas"],
         ["Provedores"],
@@ -55,6 +56,37 @@
         }
       ],
       "secondaryCta": ["Ver as novidades da versão 2.0"]
+    },
+    "preview": {
+      "badge": ["Prévia do produto"],
+      "title": ["Veja em ação"],
+      "lede": [
+        "As mesmas seis telas de recursos da App Store, agora em Mac, iPhone, iPad e iPhone Duo. Alterne entre plataformas ou visualizações para ver como ele planeja, pergunta, aprova e edita arquivos."
+      ],
+      "tablist": ["Telas de prévia do produto"],
+      "items": [
+        {
+          "label": ["Agente"]
+        },
+        {
+          "label": ["Planos de tarefas"]
+        },
+        {
+          "label": ["Aprovações"]
+        },
+        {
+          "label": ["Sua escolha"]
+        },
+        {
+          "label": ["Trajetória"]
+        },
+        {
+          "label": ["Arquivos"]
+        }
+      ],
+      "platformsLabel": ["Plataformas"],
+      "inner": ["Interno"],
+      "outer": ["Externo"]
     },
     "trust": {
       "items": [

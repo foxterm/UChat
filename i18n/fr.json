@@ -15,6 +15,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
+        ["Aperçu"],
         ["Fonctionnalités"],
         ["Outils"],
         ["Fournisseurs"],
@@ -52,6 +53,37 @@
         }
       ],
       "secondaryCta": ["Voir les nouveautés de la version 2.0"]
+    },
+    "preview": {
+      "badge": ["Aperçu du produit"],
+      "title": ["Voir en action"],
+      "lede": [
+        "Les mêmes six écrans de fonctionnalités que sur l'App Store, désormais sur Mac, iPhone, iPad et iPhone Duo. Changez de plateforme ou de vue pour voir comment elle planifie, demande, approuve et modifie des fichiers."
+      ],
+      "tablist": ["Écrans d'aperçu du produit"],
+      "items": [
+        {
+          "label": ["Agent"]
+        },
+        {
+          "label": ["Plans de tâches"]
+        },
+        {
+          "label": ["Approbations"]
+        },
+        {
+          "label": ["Votre choix"]
+        },
+        {
+          "label": ["Trajectoire"]
+        },
+        {
+          "label": ["Fichiers"]
+        }
+      ],
+      "platformsLabel": ["Plateformes"],
+      "inner": ["Intérieur"],
+      "outer": ["Extérieur"]
     },
     "trust": {
       "items": [

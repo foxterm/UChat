@@ -15,6 +15,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
+        ["預覽"],
         ["功能"],
         ["工具"],
         ["模型供應商"],
@@ -52,6 +53,37 @@
         }
       ],
       "secondaryCta": ["看看 2.0 新特性"]
+    },
+    "preview": {
+      "badge": ["產品預覽"],
+      "title": ["直接看真實介面"],
+      "lede": [
+        "與 App Store 上架截圖同一套六張功能介面，涵蓋 Mac、iPhone、iPad 和 iPhone Duo。切換平台或功能，看它如何規劃、詢問、審批和修改檔案。"
+      ],
+      "tablist": ["產品預覽介面"],
+      "items": [
+        {
+          "label": ["智慧體"]
+        },
+        {
+          "label": ["任務計畫"]
+        },
+        {
+          "label": ["審批"]
+        },
+        {
+          "label": ["你的選擇"]
+        },
+        {
+          "label": ["軌跡"]
+        },
+        {
+          "label": ["檔案"]
+        }
+      ],
+      "platformsLabel": ["平台"],
+      "inner": ["內螢幕"],
+      "outer": ["外螢幕"]
     },
     "trust": {
       "items": [
