@@ -9,9 +9,11 @@
 | 路径          | 说明                                                                                                   |
 | ------------- | ------------------------------------------------------------------------------------------------------ |
 | `GET /models` | 28 个模型供应商，按接入类型分类；显示默认端点、协议、API Key 环境变量与模型 ID。目录在构建时静态渲染。 |
-| `GET /agents` | 5 个智能体、20 个内置工具，按分类展示；可按参数名搜索。目录由页面 `fetch` Worker API 后渲染。          |
+| `GET /agents` | 当前 10 个智能体、36 个内置工具，按分类展示；可按参数名搜索。目录由页面 `fetch` Worker API 后渲染。          |
 
 两个页面都随站点语言本地化（English、简体中文、繁體中文、日本語、Deutsch、Русский、Français、Español、한국어、Português (Brasil)），使用站点原有的导航、页脚、深色主题与 Tailwind 样式。搜索和分类筛选由 `public/assets/plaza.js` 在浏览器端完成。
+
+当前内置工具包含第二批新增的 `html_query`（HTMLRewriter）、`domain_intel`、`dns_compare`、`json_query`、`graphql_introspect` 与 `screenshot`；其中 `screenshot` 使用 image.thum.io 公共渲染服务，不依赖 Browser Rendering 绑定。
 
 ## 智能体目录 API
 
