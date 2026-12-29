@@ -3,8 +3,10 @@
 // per-locale copy in data/locales/<locale>.json.
 const fs = require("fs");
 const path = require("path");
+const { readConfig } = require("../lib");
 const { PROVIDER_ICONS } = require("./ProviderIcons");
 
+const CFG = readConfig();
 const DATA_DIR = path.join(__dirname, "data");
 const modelsMeta = JSON.parse(
   fs.readFileSync(path.join(DATA_DIR, "models.json"), "utf8"),
@@ -56,6 +58,8 @@ function searchText(parts) {
 
 function buildModels(locale) {
   const loc = localeData(locale);
+  const storefront =
+    (CFG.langs[locale] && CFG.langs[locale].storefront) || "us";
   const categoryById = new Map(
     modelsMeta.categories.map((category) => [category.id, category]),
   );
@@ -116,7 +120,11 @@ function buildModels(locale) {
       local: providers.filter((provider) => provider.category === "local")
         .length,
     },
-    officialAppUrl: modelsMeta.officialApp.url,
+    // models.json keeps the canonical /us/ URL; expose this locale's storefront.
+    officialAppUrl: modelsMeta.officialApp.url.replace(
+      /\/[a-z]{2}(?=\/app\/)/i,
+      `/${storefront}`,
+    ),
   };
 }
 

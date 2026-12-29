@@ -74,8 +74,10 @@ Tailwind 主题）。目录文案在 `scripts/plaza/data/locales/<lang>.json`，
 - 新增文案要覆盖全部 10 个语言包（或接受英文回退），然后跑 `npm run check`——它会报出任何从未被渲染的值。
 - 站内链接自动加语言前缀（`/zh-hans/…`）；以 `http(s):`、`//`、`#` 开头的链接原样保留。
   因此跨产品与协议链接在 `config/site.json` 里写成绝对地址 `https://foxterm.app/…`。
-- 下载入口写死在 `templates/index.ejs` 的 `#download` 区块：只保留 App Store。站点不再提供
-  macOS 公证版 DMG；`npm run check` 会在 App Store 链接缺失、或已移除的 DMG 链接重新出现时失败。
+- 下载入口只保留 App Store。`lang.storefront` 同时驱动 `templates/index.ejs` 的 `#download`
+  区块和各语言的 JSON-LD `downloadUrl`；`script.js` 还会根据 `/geo` 返回的访客国家
+  改写 App Store 商店。站点不再提供 macOS 公证版 DMG；`npm run check` 会在某语言的
+  App Store 链接缺失/未本地化、或已移除的 DMG 链接重新出现时失败。
 - 版权年份不写死：`script.js` 会把 `[data-copyright-year]` 改成 `2026–<当前年>`。
 - hreflang 与 `x-default` 由 `config/langs` 生成，全部指向 `uchat.cn` 自己。
   UChat 的全部页面都托管在 `uchat.cn`，FoxTerm 不再提供单独的 `/uchat` 页面。

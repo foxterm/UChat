@@ -81,9 +81,11 @@ nav/footer strings and `_seo` into `i18n/<lang>.json`. See
 - Internal links are localized automatically (`/zh-hans/…`); anything starting with `http(s):`,
   `//` or `#` is left untouched. Cross-product and legal links therefore go in `config/site.json`
   as absolute `https://foxterm.app/…` URLs.
-- Downloads are hardcoded in the `#download` block of `templates/index.ejs`: the App Store
-  listing only. The site does not offer the notarized macOS disk image; `npm run check` fails
-  if the App Store link is missing or if the removed DMG link reappears.
+- Downloads use the App Store listing only. `lang.storefront` drives the `#download` block
+  in `templates/index.ejs` and each locale's JSON-LD `downloadUrl`; `script.js` also
+  rewrites App Store links to the visitor's own storefront from `/geo`. The site does not
+  offer the notarized macOS disk image; `npm run check` fails if a locale's App Store link
+  is missing or if the removed DMG link reappears.
 - Copyright years are never hardcoded: `script.js` rewrites `[data-copyright-year]` to
   `2026–<current year>`.
 - hreflang alternates and `x-default` are generated from `config/langs` and stay inside

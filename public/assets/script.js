@@ -1,4 +1,4 @@
-/* uchat.cn 站点行为：区域显隐、动态版权年份、语言切换提示 */
+/* uchat.cn 站点行为：区域显隐、动态版权年份、语言切换提示、App Store 区域适配 */
 
 (function () {
   const isCnDomain = window.location.hostname.endsWith(".cn");
@@ -31,7 +31,6 @@
   } catch (e) {
     /* 隐私模式下 storage 不可用 */
   }
-  if (dismissed) return;
 
   const COUNTRY_LANG = {
     CN: "/zh-hans/",
@@ -217,6 +216,31 @@
     return targetPath + rest + search;
   }
 
+  // 把 App Store 链接指向访客所在区域的商店。Apple 的 /us/ 链接会把中国用户
+  // 重定向到 CN 商店首页，带本地化中文名的 App 页面会因此无法从该链接到达。
+  function applyStorefront(cc) {
+    const storefront = String(cc || "").toLowerCase();
+    if (!/^[a-z]{2}$/.test(storefront)) return;
+    document
+      .querySelectorAll('a[href*="apps.apple.com"]')
+      .forEach(function (a) {
+        try {
+          const url = new URL(a.getAttribute("href"), window.location.href);
+          if (!/\/id\d+/.test(url.pathname)) return;
+          const path = url.pathname.replace(
+            /^\/[a-z]{2}(?=\/|$)/i,
+            "/" + storefront,
+          );
+          if (!/^\/[a-z]{2}(?=\/|$)/i.test(path))
+            url.pathname = "/" + storefront + path;
+          else url.pathname = path;
+          a.setAttribute("href", url.origin + url.pathname + url.search);
+        } catch (e) {
+          /* ignore malformed links */
+        }
+      });
+  }
+
   async function init() {
     let cc = null;
     try {
@@ -237,6 +261,10 @@
     }
 
     if (!cc) return;
+
+    // 语言提示条是否关闭都要执行，确保 App Store 链接按地区适配。
+    applyStorefront(cc);
+    if (dismissed) return;
 
     const targetPath = COUNTRY_LANG[cc] || "/";
 

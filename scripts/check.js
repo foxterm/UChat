@@ -247,6 +247,14 @@ for (const d of CFG.site.copyDirs)
       raw.includes("Notarized Edition for macOS")
     )
       issues.push(`[外链] ${code}/index 不应再出现公证版 DMG 下载`);
+    if (
+      !raw.includes(
+        `href="https://apps.apple.com/${CFG.langs[code].storefront}/app/uchat-ai/id6503210454"`,
+      )
+    )
+      issues.push(
+        `[外链] ${code}/index 缺少本地化 App Store 链接（${CFG.langs[code].storefront}）`,
+      );
   }
 }
 
