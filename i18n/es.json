@@ -20,9 +20,9 @@
         ["Proveedores"],
         ["Precios"],
         ["FAQ"],
-        ["FoxTerm"],
         ["Modelos"],
-        ["Agentes"]
+        ["Agentes"],
+        ["FoxTerm"]
       ],
       "langAria": "Idioma",
       "langCurrent": ["Español"],
@@ -557,9 +557,9 @@
         ["Proveedores"],
         ["Precios"],
         ["FAQ"],
-        ["FoxTerm"],
         ["Modelos"],
-        ["Agentes"]
+        ["Agentes"],
+        ["FoxTerm"]
       ],
       "langAria": "Idioma",
       "langCurrent": ["Español"],
@@ -636,9 +636,9 @@
         ["Proveedores"],
         ["Precios"],
         ["FAQ"],
-        ["FoxTerm"],
         ["Modelos"],
-        ["Agentes"]
+        ["Agentes"],
+        ["FoxTerm"]
       ],
       "langAria": "Idioma",
       "langCurrent": ["Español"],

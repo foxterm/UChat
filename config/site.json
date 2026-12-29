@@ -163,13 +163,13 @@
           "href": "#faq"
         },
         {
-          "href": "https://foxterm.app/"
-        },
-        {
           "href": "/models"
         },
         {
           "href": "/agents"
+        },
+        {
+          "href": "https://foxterm.app/"
         }
       ],
       "cta": {
@@ -199,13 +199,13 @@
           "href": "/#faq"
         },
         {
-          "href": "https://foxterm.app/"
-        },
-        {
           "href": "/models"
         },
         {
           "href": "/agents"
+        },
+        {
+          "href": "https://foxterm.app/"
         }
       ],
       "cta": {
