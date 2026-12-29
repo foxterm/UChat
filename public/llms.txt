@@ -1,6 +1,6 @@
 # UChat AI
 
-> UChat AI is a free, 100% native AI agent for macOS, iPhone and iPad. Bring your own model key, give it a workspace, and let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell. No account. No telemetry.
+> UChat AI 2.0 is a free, 100% native AI agent for macOS, iPhone and iPad. Bring your own model key, give it a workspace, and let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell. No account. No telemetry.
 
 > - Official Website: https://uchat.cn/
 > - App Store: https://apps.apple.com/us/app/uchat-ai/id6503210454 (App ID 6503210454)
@@ -15,7 +15,15 @@
 
 ## Product Overview
 
-UChat AI is a native AI agent, not just a chat window. It connects to the model providers you already use, then gives the model real tools behind explicit approvals: a workspace, Git, the web, TLS inspection, PDF extraction, on-device Vision, Speech and NaturalLanguage, long-term memory and background jobs. Streaming answers, visible reasoning and tool calls keep the work inspectable. It runs on macOS, iPhone and iPad from a single Swift codebase.
+UChat AI is a native AI agent, not just a chat window. It connects to the model providers you already use, then gives the model real tools behind explicit approvals: a workspace, Git, the web, TLS inspection, PDF extraction, on-device Vision, Speech and NaturalLanguage, long-term memory and background jobs. Streaming answers, visible reasoning and tool calls keep the work inspectable. It runs on macOS, iPhone and iPad from a single Swift codebase. Version 2.0 rebuilds the runtime around task plans, context compaction, tool search and approval-gated network access, and adds MCP support.
+
+## What's New in 2.0
+
+- **Agent runtime:** multi-step tasks get a live task list and an activity panel that tracks tasks, edited files and progress cards. When the 15-step budget runs out, a forced final model call closes with a clear answer instead of stopping on a tool result.
+- **Context:** three-layer compaction at 50% before generation, 85% forced before a request and 70% inside the tool loop, with CJK characters counted as one token each. If the request still does not fit, the app says so instead of silently dropping history.
+- **Tool search:** `help(topic)` provides progressive disclosure and `search_tools` retrieves the most relevant tool definitions by intent, so the prompt only carries what the current task needs.
+- **MCP:** official FoxTerm and UChat MCP servers plus custom MCP servers. Every MCP tool call requires confirmation. MCP tools execute remotely and are not restricted by the local workspace sandbox — leave MCP off if you do not want that boundary.
+- **Network egress:** one NetworkEgressPolicy for every network tool. Public hosts are approved once per session, private and local addresses always ask, and Allow All resets every turn.
 
 ## Model Providers
 
@@ -31,7 +39,7 @@ Each provider has its own client and authentication. API keys are stored in the 
 
 ## Agent & Tools
 
-The model sees one Hermes entry plus native control tools. Hermes exposes eleven native capability namespaces:
+The model sees one Hermes entry plus native control tools. `help(topic)` and `search_tools` keep the tool surface small, and Hermes exposes eleven native capability namespaces:
 
 - **Workspace files:** read, write, edit, list, search, copy, move and archive.
 - **Git:** status, diff, log, blame, branch, commit, merge, fetch, pull and push via libgit2 — no git process.
@@ -45,7 +53,9 @@ The model sees one Hermes entry plus native control tools. Hermes exposes eleven
 - **Session:** search and read the current conversation history.
 - **Jobs and results:** background Hermes scripts and recall of truncated results.
 
-Workflow: up to 15 model steps per reply, with a final close-out when the budget runs out. Multi-step tasks can create a live task list; the Activity panel shows tasks and file changes.
+Workflow: up to 15 model steps per reply, with a final close-out when the budget runs out. Multi-step tasks can create a live task list; the Activity panel shows tasks and file changes. MCP servers can add top-level tools, each confirmed on call and executed remotely.
+
+Agent Plaza: the five documentation agents (DeepWiki, Microsoft Learn, AWS Knowledge, Cloudflare Docs, Docker Docs) and 20 gateway tools are exposed through the UChat MCP gateway. They are off until you enable Official MCP and select UChat in Settings → MCP, then turn on Tool calling for the current model in Settings → Models. Every MCP call requires confirmation and runs remotely outside the local workspace sandbox.
 
 ## Safety & Privacy
 
@@ -68,12 +78,15 @@ Workflow: up to 15 model steps per reply, with a final close-out when the budget
 
 ## Frequently Asked Questions
 
-- **What is UChat AI?** A 100% native AI agent for macOS, iPhone and iPad that connects to your model provider with your own key and works inside a sandbox with real tools, explicit approvals and no shell.
+- **What is UChat AI 2.0?** It is a 100% native AI agent for macOS, iPhone and iPad that connects to your model provider with your own key and works inside a sandbox with real tools, explicit approvals and no shell.
+- **What's new in 2.0?** A rewritten agent runtime with task plans, a live activity panel, three-layer context compaction, tool search, a forced close-out at the 15-step limit, MCP support (every call confirmed; remote execution outside the local workspace sandbox) and a network egress policy with per-session and per-turn approvals.
 - **Does it cost anything?** No. It is currently free on the App Store with all features unlocked.
 - **Can I use it without an API key?** Yes — Ollama runs locally and needs no key. LM Studio, vLLM or a llama.cpp server can be used through an OpenAI-compatible endpoint.
 - **Can it read or change my files?** Only in a workspace you grant, with read-only by default and approval gates for writes. There is no shell or arbitrary command execution.
 - **Where do my API keys and conversations live?** On your device. Keys are in the Keychain and go directly to the provider you configure. Conversations, attachments and memory stay local; private chats skip memory.
+- **What is MCP and does it bypass the sandbox?** MCP connects UChat AI to official or custom Model Context Protocol servers and their tools. Every call requires confirmation unless Allow All is on. MCP tools run on the remote server and are not restricted by the local workspace sandbox; that boundary is shown in the app, and MCP can stay off.
 - **Is it a web wrapper?** No. 100% native Swift and SwiftUI — no Electron, no web view.
+- **Which platforms are supported?** macOS 15 or later, and iOS/iPadOS 18 or later on iPhone and iPad. There is no Windows, Android or Linux desktop build.
 
 ## Contact
 
@@ -84,7 +97,7 @@ Workflow: up to 15 model steps per reply, with a final close-out when the budget
 
 - [Homepage](https://uchat.cn/) — the UChat AI product page: features, agent tools, providers, pricing, FAQ and download.
 - [Model Plaza](https://uchat.cn/models) — the full directory of natively supported model providers, with endpoints, protocols and API key variables.
-- [Agent Plaza](https://uchat.cn/agents) — the agents and built-in tools available in UChat AI, organized by category.
+- [Agent Plaza](https://uchat.cn/agents) — the agents and built-in tools available in UChat AI, organized by category. Enable Official MCP (UChat) in Settings → MCP and Tool calling for the current model before use.
 - [简体中文](https://uchat.cn/zh-hans/) · [繁體中文](https://uchat.cn/zh-hant/) · [日本語](https://uchat.cn/ja/) · [Deutsch](https://uchat.cn/de/) · [Русский](https://uchat.cn/ru/) · [Français](https://uchat.cn/fr/) · [Español](https://uchat.cn/es/) · [한국어](https://uchat.cn/ko/) · [Português (Brasil)](https://uchat.cn/pt-br/)
 - [Privacy Policy](https://foxterm.app/privacy) — shared by FoxTerm and UChat AI, including UChat AI provisions for API keys, AI providers and local/self-hosted models.
 - [Terms of Service](https://foxterm.app/terms) — shared by FoxTerm and UChat AI, including provisions for third-party AI services and generated output.

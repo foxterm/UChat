@@ -42,6 +42,11 @@
       "noParams": "Sin parámetros",
       "upstream": "Upstream"
     },
-    "empty": "Ningún agente o herramienta coincide. Prueba con otra palabra clave o categoría."
+    "empty": "Ningún agente o herramienta coincide. Prueba con otra palabra clave o categoría.",
+    "enableNote": {
+      "title": "Actívalo primero en Ajustes",
+      "body": "El MCP oficial está desactivado por defecto. Abre Ajustes → MCP, activa «Activar MCP oficial» y elige UChat; después activa Llamada a herramientas para el modelo actual en Ajustes → Modelos. Así los agentes y herramientas de abajo estarán disponibles.",
+      "footnote": "Las herramientas MCP se ejecutan en remoto, fuera de la sandbox local del espacio de trabajo, y cada llamada requiere confirmación."
+    }
   }
 }

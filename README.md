@@ -7,7 +7,7 @@ the landing page and the model / agent plazas, split out of the FoxTerm marketin
 Everything is generated: EJS templates × per-language JSON packs → minified multilingual
 HTML in `out/`.
 
-UChat AI is a 100% native AI chat app for macOS, iPhone and iPad. This repo hosts the
+UChat AI is a 100% native AI agent for macOS, iPhone and iPad. This repo hosts the
 landing page, `/models` and `/agents`. Privacy Policy, Terms of Service, About and Contact stay on
 <https://foxterm.app> (joint FoxTerm + UChat documents) and are linked externally —
 there are no legal pages in this repo, and `npm run check` fails if a dead internal
@@ -49,7 +49,7 @@ flowchart LR
 | Path                  | Purpose                                                                     |
 | --------------------- | --------------------------------------------------------------------------- |
 | `config/site.json`    | baseUrl, languages, page/nav/footer/product tables, SEO meta defaults       |
-| `templates/index.ejs` | the landing page (hero, features, tools, providers, pricing, FAQ, download) |
+| `templates/index.ejs` | the landing page (hero, 2.0 release notes, features, tools, providers, pricing, FAQ, download) |
 | `templates/models.ejs` | the model provider directory (`/models`)                            |
 | `templates/agents.ejs` | the agent & tool directory (`/agents`)                              |
 | `templates/404.ejs`   | English-only 404 (not localized, so no hreflang alternates)                 |

@@ -6,7 +6,7 @@
 包含落地页与模型广场、智能体广场。全站由生成器产出：EJS 模板 × 各语言 JSON 文案包
 → 压缩后的多语言 HTML 输出到 `out/`。
 
-UChat AI 是一款 100% 原生的 macOS / iPhone / iPad AI 聊天应用。本仓库承载落地页、
+UChat AI 是一款 100% 原生的 macOS / iPhone / iPad AI 智能体。本仓库承载落地页、
 `/models` 与 `/agents`：
 隐私政策、服务条款、关于我们、联系方式仍放在 <https://foxterm.app>（FoxTerm 与 UChat 的联合文档），
 站内一律外链过去。仓库里没有协议页面，一旦出现指向本站不存在的协议页面死链，`npm run check` 会直接失败。
@@ -47,7 +47,7 @@ flowchart LR
 | 路径                  | 作用                                                          |
 | --------------------- | ------------------------------------------------------------- |
 | `config/site.json`    | baseUrl、语言表、页面/导航/页脚/产品表、SEO 默认 meta         |
-| `templates/index.ejs` | 落地页正文（首屏、特性、工具、供应商、定价、FAQ、下载）       |
+| `templates/index.ejs` | 落地页正文（首屏、2.0 新特性、特性、工具、供应商、定价、FAQ、下载） |
 | `templates/models.ejs` | 模型供应商目录（`/models`）                                   |
 | `templates/agents.ejs` | 智能体与工具目录（`/agents`）                                 |
 | `templates/404.ejs`   | 仅英文的 404（不做语言化，因此不输出 hreflang）               |

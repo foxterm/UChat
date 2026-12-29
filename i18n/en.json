@@ -49,7 +49,7 @@
   "_meta": {
     "lang": "en",
     "label": "English",
-    "updated": "2026-11-14"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -76,7 +76,7 @@
       "getApp": ["Download"]
     },
     "hero": {
-      "badge": ["100% Native AI Agent · 100% Sandboxed · Free"],
+      "badge": ["UChat AI 2.0 · All AI, One Chat"],
       "logoAlt": ["UChat AI app icon"],
       "title": ["Any model. Real tools.", "One native agent."],
       "tags": [
@@ -88,7 +88,7 @@
         ["Agent + Workspace"]
       ],
       "subtitle": [
-        "UChat AI is a 100% native AI agent for Mac, iPhone and iPad with native adapters for 28+ model providers. Bring your own key for OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Ollama and more, then let it work through your files, Git, the web, PDFs, images and audio. No shell, no account, no telemetry."
+        "UChat AI 2.0 is a 100% native AI agent for Mac, iPhone and iPad. Bring your own key for 28+ model providers and let it read files, work with Git, browse the web, extract PDFs, see images, transcribe audio and finish long tasks — inside one approval-first sandbox. No shell, no account, no telemetry."
       ],
       "cta": [
         {
@@ -96,25 +96,32 @@
           "caption": ["App Store"],
           "label": ["Download UChat AI"]
         }
-      ]
+      ],
+      "secondaryCta": ["See what's new in 2.0"]
     },
     "trust": {
       "items": [
         {
           "value": ["28+"],
-          "body": ["Model providers with native adapters."]
+          "body": [
+            "model providers with native adapters — not a generic compatibility layer."
+          ]
         },
         {
           "value": ["$0"],
-          "body": ["Free for now — no subscription required"]
+          "body": [
+            "free right now — all features unlocked, no subscription, no stripped-down edition."
+          ]
         },
         {
           "value": ["100%"],
-          "body": ["Sandboxed on every platform. No shell. No escape."]
+          "body": [
+            "in the App Sandbox on every platform. There is no shell to escape."
+          ]
         },
         {
           "value": ["1"],
-          "body": ["One app for macOS, iPhone and iPad"]
+          "body": ["native app for Mac, iPhone and iPad."]
         }
       ]
     },
@@ -122,43 +129,43 @@
       "badge": ["Why UChat AI"],
       "title": ["Every Model. One Native App."],
       "lede": [
-        "Bring your own keys and talk to virtually any model — in the cloud or on your machine."
+        "28+ model providers, 11 tool namespaces and a 100% sandbox — all inside one native Swift app."
       ],
       "cards": [
         {
-          "title": ["100% Native"],
+          "title": ["Swift native. Zero web wrapper."],
           "body": [
-            "Built in Swift for Apple platforms. No Electron, no web views — instant launch and a low memory footprint."
+            "Built for macOS, iPhone and iPad with Swift and SwiftUI — no Electron, no web view. Fast launch, low memory, and native appearance, keyboard shortcuts and accessibility."
           ]
         },
         {
-          "title": ["Your models, your keys"],
+          "title": ["Your models. Your keys."],
           "body": [
-            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama and 20 more — 28+ model providers with native adapters, plus any OpenAI-compatible endpoint. API keys live in the Keychain and go straight to the provider."
+            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama and more: 28+ providers with native adapters, plus any OpenAI-compatible endpoint. Keys live in the Keychain and go straight to the provider. No FoxTerm proxy in the middle."
           ]
         },
         {
           "title": ["An agent with real hands"],
           "body": [
-            "Hermes runs model-written JavaScript inside a typed capability sandbox: files, Git, network, PDF, Vision, Speech, Text and memory. No shell. No process launch."
+            "Hermes executes model-written JavaScript inside a typed permission sandbox: files, Git, network, PDFs, Vision, Speech, Text, memory and background jobs. Version 2.0 adds task plans, three-layer context compaction, tool search and a forced close-out when the step budget runs out."
           ]
         },
         {
-          "title": ["On-device senses"],
+          "title": ["Senses that stay on-device"],
           "body": [
-            "Apple Vision reads images, Speech transcribes audio, NaturalLanguage extracts entities and sentiment, PDFKit pulls document text. The files stay on your device."
+            "Apple Vision for images and OCR, Speech for audio transcription, NaturalLanguage for entities and sentiment, PDFKit for documents. Files stay on your device unless you allow network access."
           ]
         },
         {
-          "title": ["Memory that stays yours"],
+          "title": ["Memory that belongs to you"],
           "body": [
-            "Long-term memory across chats, stored locally on your device. Inspect, edit, pin or disable every item; automatic extraction is opt-in, and private chats never touch memory."
+            "Long-term memory lives on your device. Every memory can be viewed, edited, pinned or disabled; automatic extraction is off by default and private chats never read or write memory."
           ]
         },
         {
-          "title": ["Workspaces and tabs"],
+          "title": ["Workspaces, tabs and an activity panel"],
           "body": [
-            "Add any folder as a workspace, keep several open, run parallel chats in tabs, search history and archive threads. Read-only by default; writes require your permission."
+            "Turn any folder into a workspace; run multiple workspaces and tabs, search and archive chats. The activity panel tracks live tasks and edited files. Read-only is the default, and every write needs your approval."
           ]
         }
       ]
@@ -167,7 +174,7 @@
       "badge": ["Providers"],
       "title": ["Works with the Models You Already Use"],
       "lede": [
-        "28+ model providers, from first-party labs to local runtimes — plus any OpenAI-compatible endpoint."
+        "28+ model providers, from frontier labs to local runtimes — plus any OpenAI-compatible endpoint."
       ],
       "groups": [
         {
@@ -192,74 +199,98 @@
         }
       ],
       "native": {
-        "badge": ["NATIVE INTEGRATIONS, NOT ONE GENERIC ENDPOINT"],
-        "title": ["Each provider gets its own adapter"],
+        "badge": ["NATIVE INTEGRATIONS · NOT ONE GENERIC ENDPOINT"],
+        "title": ["Every provider gets its own adapter"],
         "body": [
-          "UChat AI ships a native adapter for each of its 28+ providers — Anthropic Messages, Google Gemini, xAI Responses, Bedrock Converse, Ollama, LM Studio, Together, OpenRouter, Alibaba, Hugging Face and more. Every model can override its base URL and context window; keys stay in the Keychain and go straight to the provider. There is no FoxTerm proxy in the middle."
+          "UChat AI ships a native adapter for each of its 28+ providers — Anthropic Messages, Google Gemini, xAI Responses, Bedrock Converse, Ollama, LM Studio, Together, OpenRouter, Alibaba, Hugging Face and more. Every model gets a base-URL override and a context-window override; keys live in the Keychain and go straight to the provider. No FoxTerm proxy in between."
         ]
       }
     },
     "pricing": {
       "badge": ["Pricing"],
-      "title": ["Free, For Now"],
+      "title": ["Free. All of it."],
       "lede": [
-        "Every feature is unlocked while UChat AI is in its free period. No subscription, no ads, no in-app purchases."
+        "Every feature is unlocked while UChat AI is free: 28+ providers, every tool, MCP, task plans and future updates. No subscription, no ads, no in-app purchases and no Pro paywall."
       ],
       "free": {
         "price": ["$0"],
         "name": ["UChat AI"],
         "tag": ["Free"],
-        "lede": ["Full app, all providers, all updates."],
+        "lede": ["The full app, every provider, ongoing updates."],
         "items": [
-          ["All features unlocked"],
+          ["Every feature unlocked, including 2.0"],
           ["All cloud and local providers"],
-          ["No subscription or ads"]
+          ["No subscription, ads or in-app purchases"]
         ],
         "button": ["Download Free"]
       },
       "note": [
-        "Pricing may change in the future — UChat AI is currently free on the App Store."
+        "Pricing may change in the future — UChat AI is currently free on the App Store. Any change will be announced in advance."
       ]
     },
     "faq": {
       "badge": ["FAQ"],
-      "title": ["Frequently Asked Questions"],
-      "lede": ["Everything you need to know about UChat AI."],
+      "title": ["Frequently asked questions"],
+      "lede": ["Everything you need to know about UChat AI 2.0."],
       "items": [
         {
-          "q": ["What is UChat AI?"],
+          "q": ["What is UChat AI 2.0?"],
           "a": [
-            "UChat AI is a 100% native AI agent for macOS, iPhone and iPad. Bring your own model provider or run Ollama locally, then let it work with your files, Git, web pages, PDFs, images, audio and memory — inside a sandbox with explicit approvals."
+            "UChat AI 2.0 is a 100% native AI agent for macOS, iPhone and iPad. Bring your own model key or run a local model, then let it read files, operate Git, browse the web, parse PDFs, understand images, transcribe audio and handle memory — all inside a sandbox with explicit approvals."
+          ]
+        },
+        {
+          "q": ["What's new in 2.0?"],
+          "a": [
+            "A rewritten agent runtime: task plans, a live activity panel, three-layer context compaction, tool search, and a forced close-out when the 15-step budget runs out. It also adds MCP support (official and custom servers, every call confirmed; MCP tools run remotely outside the local workspace sandbox) and a network egress policy with per-session and per-turn approvals."
           ]
         },
         {
           "q": ["Does it cost anything?"],
           "a": [
-            "No. UChat AI is currently free on the App Store. Pricing may change in the future, and any change would be announced before it takes effect."
+            "No. UChat AI 2.0 is currently free on the App Store with every feature unlocked. Pricing may change in the future, and any change will be announced in advance."
           ]
         },
         {
-          "q": ["Which providers are supported?"],
+          "q": ["Which providers are supported? Can I use local models?"],
           "a": [
-            "28+ providers with native adapters — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi and Hugging Face — plus any OpenAI-compatible endpoint. Bring your own key; local Ollama and LM Studio need none."
+            "28+ providers with native adapters — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi and Hugging Face — plus any OpenAI-compatible endpoint. Ollama, LM Studio and Apple Foundation Models run locally without an API key."
           ]
         },
         {
           "q": ["Can the agent read or change my files?"],
           "a": [
-            "Only inside the workspace you grant. Add folders with the system picker; read-only is the default. Writes go through permission checks and confirmations, symlink and parent-path escapes are rejected, and private chats get an isolated empty workspace. There is no shell or arbitrary command execution."
+            "Only inside the workspace you grant. Add folders with the system picker; read-only is the default. Writes pass through permission checks and confirmations, symlinks and parent-path escapes are rejected, and private chats get an isolated empty workspace. There is no shell and no arbitrary command execution."
           ]
         },
         {
-          "q": ["Where do my API keys and conversations live?"],
+          "q": ["Where do my API keys, chats and memory live?"],
           "a": [
-            "On your device. API keys are stored in the Keychain and sent directly to the provider you configure. Conversations, attachments and memory stay local; private chats skip memory entirely. There is no account, no telemetry and no FoxTerm server in the middle."
+            "On your device. API keys live in the Keychain and go directly to the provider you configure. Conversations, attachments and memory stay local; private chats skip memory entirely. There is no account, no telemetry and no FoxTerm server in the middle."
+          ]
+        },
+        {
+          "q": ["What is MCP, and does it bypass the sandbox?"],
+          "a": [
+            "MCP lets UChat AI connect to official or custom Model Context Protocol servers and use their tools. Every MCP call requires confirmation, unless you choose Allow All. MCP tools execute on the remote server and are not restricted by the local workspace sandbox — that boundary is shown in the app, and you can leave MCP off if you don't want it."
+          ]
+        },
+        {
+          "q": ["Is it a web wrapper? Why not just use a chat website?"],
+          "a": [
+            "No wrapper. UChat AI is 100% Swift and SwiftUI on macOS, iPhone and iPad — no Electron, no embedded browser. It also has capabilities a chat site can't match: local workspaces, libgit2 Git, Apple Vision, Speech, PDFKit and NaturalLanguage, on-device memory, Keychain-backed keys and a sandboxed agent runtime with approvals."
+          ]
+        },
+        {
+          "q": ["Which platforms are supported?"],
+          "a": [
+            "macOS 15 or later, and iOS/iPadOS 18 or later on iPhone and iPad. There is no Windows, Android or Linux desktop build. UChat AI is distributed through the App Store only."
           ]
         }
       ]
     },
     "download": {
-      "title": ["Get UChat AI"],
+      "title": ["Get UChat AI 2.0"],
       "subtitle": ["Free on the App Store for Mac, iPhone and iPad."],
       "buttons": [
         {
@@ -318,15 +349,15 @@
     },
     "tools": {
       "badge": ["AGENT & TOOLS"],
-      "title": ["Not Just Chat. An Agent That Gets Things Done."],
+      "title": ["More than chat. It finishes the job."],
       "lede": [
-        "UChat AI gives the model real hands: a workspace, Git, the web, PDFs, images, audio, memory and background jobs — behind one approval-first sandbox. No shell. No arbitrary processes. You see the move before it lands."
+        "UChat AI 2.0 gives the model real hands: workspace, Git, network, PDFs, images, audio, memory and background jobs — all inside an approval-first sandbox. No shell, no arbitrary processes, and every action is visible before it lands."
       ],
       "pillars": [
         {
           "title": ["One sandbox, eleven capabilities"],
           "body": [
-            "Files, Git, TLS, PDF, Vision, Speech, Text, memory, session search, background jobs and result recall sit behind one Hermes entry. The model asks help(topic) for detail, so context stays lean and every call is permission-checked."
+            "Files, Git, network, TLS, PDF, Vision, Speech, Text, memory, session search, background jobs and result recall all sit behind one Hermes entry. The model reads details on demand with help(topic) and search_tools, keeping context lean while every call still passes permission checks."
           ]
         },
         {
@@ -359,7 +390,7 @@
         },
         {
           "body": [
-            "Model steps per reply, with a clean close-out when the budget runs out."
+            "model steps per reply. When the budget runs out, it closes with a final answer instead of stopping silently."
           ]
         }
       ]
@@ -368,7 +399,7 @@
       "badge": ["100% SANDBOXED · NO ESCAPE"],
       "title": ["Locked in the Sandbox,", "Open Only Where You Allow."],
       "lede": [
-        "UChat AI is 100% sandboxed on macOS, iPhone and iPad. There is no shell to escape, no process to launch, and no arbitrary file reads or writes — only the workspace you grant, read-only by default, with every write and network host behind an approval."
+        "UChat AI runs 100% sandboxed on macOS, iPhone and iPad. There is no shell to escape, no process to launch and no arbitrary file access — only the workspaces you grant, read-only by default, with writes and network requests gated by approval."
       ],
       "pillars": [
         {
@@ -386,10 +417,10 @@
           ]
         },
         {
-          "tag": ["Containment"],
-          "title": ["No path escapes the folder"],
+          "tag": ["Network egress"],
+          "title": ["Going online takes your approval"],
           "body": [
-            "Before every read or write, the path is canonicalized against the roots you authorized, so parent-directory tricks and symlink escapes are refused outright. Each chat keeps its own workspace and permission; remove a folder and access ends immediately."
+            "Every network tool passes through one egress policy. Public hosts are approved once per session; private and local addresses always ask. Allow All resets every turn. A read-only workspace does not mean files can silently leave."
           ]
         }
       ],
@@ -409,20 +440,77 @@
       ],
       "guarantees": [
         ["Authorized folders only"],
-        ["Symlink and parent-path checks"],
-        ["Workspace per chat"],
-        ["Revocation takes effect at once"]
+        ["Symlink and path-traversal checks"],
+        ["Network egress approvals"],
+        ["Revoking access is immediate"]
       ],
       "note": [
-        "The agent has no terminal, no shell and no process launch. Its only execution path is Hermes, and Hermes never leaves the sandbox — no reads or writes outside the workspace you grant."
+        "The agent has no terminal, no shell and no process launch. Its only local execution path is Hermes, which never leaves the sandbox — and network requests still pass through an egress policy. MCP tools run on a remote server outside the local workspace sandbox, and every call still requires your confirmation."
+      ]
+    },
+    "whatsNew": {
+      "badge": ["WHAT'S NEW · 2.0"],
+      "title": [
+        "2.0 is not a point release.",
+        "It's an agent that finishes the job."
+      ],
+      "lede": [
+        "A rewritten agent runtime, MCP, task plans, three-layer context compaction and a network egress policy. This update takes it from 'it can chat' to 'I'd hand it the work.'"
+      ],
+      "cards": [
+        {
+          "tag": ["RUNTIME"],
+          "title": ["An agent that closes the loop"],
+          "body": [
+            "Up to 15 model steps per reply. When the budget runs out, it no longer leaves half-finished tool output on screen; it forces one final model call with a clear conclusion and a list of what remains."
+          ]
+        },
+        {
+          "tag": ["TASK PLANS"],
+          "title": ["Plan first. Then act."],
+          "body": [
+            "Multi-step work gets a live task list, while the activity panel tracks tasks, edited files and progress cards. Writes, uploads, network requests and MCP calls all pass through your approval."
+          ]
+        },
+        {
+          "tag": ["CONTEXT"],
+          "title": ["Long chats don't lose the thread"],
+          "body": [
+            "Compaction runs at 50% before generation, a forced 85% before a request and 70% through the tool loop, with CJK characters counted as one token each. If the budget still doesn't fit, it says so — it doesn't quietly drop history."
+          ]
+        },
+        {
+          "tag": ["MCP"],
+          "title": ["Plug in your MCP stack"],
+          "body": [
+            "Official and custom MCP servers are supported, and every MCP tool call requires confirmation. MCP tools run remotely and are not restricted by the local workspace sandbox — and we say so plainly."
+          ]
+        },
+        {
+          "tag": ["NETWORK"],
+          "title": ["Network access with a boundary"],
+          "body": [
+            "All egress goes through one NetworkEgressPolicy: public hosts are approved once per session, private and local addresses always ask, and Allow All resets every turn."
+          ]
+        },
+        {
+          "tag": ["TOOL SEARCH"],
+          "title": ["Load tools on demand"],
+          "body": [
+            "Tool definitions no longer flood the prompt. Progressive help(topic) plus intent-based search_tools hand the model only what this task needs, leaving context for the problem at hand."
+          ]
+        }
+      ],
+      "note": [
+        "And of course: 28+ native providers, 11 tool namespaces, a 100% sandbox and on-device memory — all in 2.0."
       ]
     }
   },
   "_seo": {
     "index": {
       "viewport": "width=device-width, initial-scale=1",
-      "title": "UChat AI — Native AI Agent for macOS, iPhone & iPad | Free",
-      "description": "UChat AI is a free, 100% native AI agent for Mac, iPhone and iPad. Bring your own key, then let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell, no account, no telemetry. 28+ model providers with native adapters.",
+      "title": "UChat AI 2.0 — Native AI Agent for macOS, iPhone & iPad | Free",
+      "description": "UChat AI 2.0 is a free, 100% native AI agent for Mac, iPhone and iPad. Bring your own key, then let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. 2.0 adds task plans, context compaction, MCP and network approvals. No shell, no account, no telemetry. 28+ model providers with native adapters.",
       "keywords": "UChat AI, native AI agent, macOS AI app, iOS AI agent, OpenAI client, Anthropic client, Gemini client, DeepSeek, OpenRouter, Ollama, local LLM, bring your own key, AI agent, workspace agent, on-device vision, speech transcription, AI chat app, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
       "author": "FoxTerm",
       "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
@@ -432,8 +520,8 @@
       "og:type": "website",
       "og:locale": "en_US",
       "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
-      "og:title": "UChat AI — Native AI Agent for macOS, iPhone & iPad",
-      "og:description": "Any model. Real tools. One native agent. Free on the App Store.",
+      "og:title": "UChat AI 2.0 — Native AI Agent for macOS, iPhone & iPad",
+      "og:description": "Any model. Real tools. One native agent. Now 2.0 — task plans, MCP, context compaction and network approvals. Free on the App Store.",
       "og:url": "https://uchat.cn/",
       "og:site_name": "UChat AI",
       "og:image": "/assets/uchat-ai.png",
@@ -441,11 +529,11 @@
       "og:image:height": "512",
       "og:image:alt": "UChat AI app icon",
       "twitter:card": "summary_large_image",
-      "twitter:title": "UChat AI — Native AI Agent for macOS & iOS",
-      "twitter:description": "Any model. Real tools. One native agent. Free on the App Store.",
+      "twitter:title": "UChat AI 2.0 — Native AI Agent for macOS & iOS",
+      "twitter:description": "Any model. Real tools. One native agent. Now 2.0 — task plans, MCP, context compaction and network approvals. Free on the App Store.",
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "UChat AI app icon",
-      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI is a free, 100% native AI agent for Mac, iPhone and iPad. Bring your own key, then let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell, no account, no telemetry. 28+ model providers with native adapters.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI is a free, 100% native AI agent for Mac, iPhone and iPad. Bring your own key, then let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell, no account, no telemetry. 28+ model providers with native adapters.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
     },
     "models": {
       "viewport": "width=device-width, initial-scale=1",
@@ -655,6 +743,15 @@
       "noParams": ["No parameters"],
       "upstream": ["Upstream"]
     },
-    "empty": ["No agents or tools match. Try another keyword or category."]
+    "empty": ["No agents or tools match. Try another keyword or category."],
+    "enableNote": {
+      "title": ["Turn it on in Settings first"],
+      "body": [
+        "Official MCP is off by default. Open Settings → MCP, turn on Enable official MCP and choose UChat, then turn on Tool calling for the current model in Settings → Models. That makes the agents and tools below available."
+      ],
+      "footnote": [
+        "MCP tools run remotely, outside the local workspace sandbox, and every call requires your confirmation."
+      ]
+    }
   }
 }

@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "ja",
     "label": "日本語",
-    "updated": "2026-11-14"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -29,7 +29,7 @@
       "getApp": ["ダウンロード"]
     },
     "hero": {
-      "badge": ["100% ネイティブ AI Agent · 100% サンドボックス · 無料"],
+      "badge": ["UChat AI 2.0 · すべての AI、ひとつのチャット"],
       "logoAlt": ["UChat AI アプリアイコン"],
       "title": [
         "どんなモデルも。本物のツールも。",
@@ -52,7 +52,8 @@
           "caption": ["App Store"],
           "label": ["UChat AI をダウンロード"]
         }
-      ]
+      ],
+      "secondaryCta": ["2.0 の新機能を見る"]
     },
     "trust": {
       "items": [
@@ -193,6 +194,12 @@
           ]
         },
         {
+          "q": ["2.0 の新機能は？"],
+          "a": [
+            "エージェントランタイムを再構築し、タスク計画、ライブのアクティビティパネル、3段階のコンテキスト圧縮、ツール検索、15 ステップの予算を使い切った際の強制クローズアウトを追加しました。さらに MCP 対応（公式・カスタムサーバー、呼び出しごとに確認、MCP ツールはリモート実行でローカルワークスペースのサンドボックス対象外）と、セッション単位・ターン単位の承認を備えたネットワーク送信ポリシーも追加しています。"
+          ]
+        },
+        {
           "q": ["料金はかかりますか？"],
           "a": [
             "いいえ。現在 UChat AI は App Store で無料です。料金体系は今後変更される可能性があり、その場合は事前にお知らせします。"
@@ -215,11 +222,29 @@
           "a": [
             "デバイスの上です。API キーはキーチェーンに保存され、設定したプロバイダーへ直接送信されます。会話、添付ファイル、メモリはローカルに残り、プライベートチャットはメモリを完全にスキップします。アカウントもテレメトリもなく、間に FoxTerm のサーバーもありません。"
           ]
+        },
+        {
+          "q": ["MCP とは？サンドボックスを回避しますか？"],
+          "a": [
+            "MCP は、公式またはカスタムの Model Context Protocol サーバーに接続してそのツールを使うための仕組みです。MCP 呼び出しは『すべて許可』を選ばない限り、毎回確認が必要です。MCP ツールはリモートサーバー上で実行され、ローカルワークスペースのサンドボックス制限を受けません——その境界はアプリに明示されており、必要なければ MCP をオフにできます。"
+          ]
+        },
+        {
+          "q": ["Web ラッパーですか？チャットサイトと何が違う？"],
+          "a": [
+            "ラッパーではありません。UChat AI は macOS、iPhone、iPad 向けに 100% Swift と SwiftUI で構築されており、Electron も埋め込みブラウザーもありません。さらに、ローカルワークスペース、libgit2 による Git、Apple Vision、Speech、PDFKit、NaturalLanguage、オンデバイスメモリ、Keychain に保存されたキー、承認付きのサンドボックス型エージェントランタイムなど、チャットサイトにはない機能があります。"
+          ]
+        },
+        {
+          "q": ["対応プラットフォームは？"],
+          "a": [
+            "macOS 15 以降、iPhone と iPad では iOS/iPadOS 18 以降です。Windows、Android、Linux デスクトップ版はありません。UChat AI は App Store でのみ配信されています。"
+          ]
         }
       ]
     },
     "download": {
-      "title": ["UChat AI を入手"],
+      "title": ["UChat AI を入手 2.0"],
       "subtitle": ["App Store で無料。Mac・iPhone・iPad に対応。"],
       "buttons": [
         {
@@ -374,12 +399,69 @@
       "note": [
         "Agent には端末もシェルもなく、プロセスも起動しません。実行経路は Hermes だけで、Hermes はサンドボックスの外に出ません——許可したワークスペースの外で読み書きすることはありません。"
       ]
+    },
+    "whatsNew": {
+      "badge": ["WHAT'S NEW · 2.0"],
+      "title": [
+        "2.0 は小さな更新ではない。",
+        "仕事を終わらせるエージェントへ。"
+      ],
+      "lede": [
+        "エージェントランタイムの再構築、MCP、タスク計画、3段階のコンテキスト圧縮、ネットワーク送信ポリシー。今回のアップデートで、『会話できる』から『仕事を任せられる』へ進みます。"
+      ],
+      "cards": [
+        {
+          "tag": ["RUNTIME"],
+          "title": ["最後まで締めくくるエージェント"],
+          "body": [
+            "1回の返信で最大 15 のモデルステップ。予算を使い切っても、途中のツール結果を放置せず、ツールなしの最終呼び出しで明確な結論と未完了項目を返します。"
+          ]
+        },
+        {
+          "tag": ["TASK PLANS"],
+          "title": ["まず計画、それから実行。"],
+          "body": [
+            "複数ステップの作業にはライブのタスクリストを生成し、アクティビティパネルでタスク、編集ファイル、進捗カードを追跡できます。書き込み、アップロード、ネットワーク、MCP 呼び出しはすべて承認を通ります。"
+          ]
+        },
+        {
+          "tag": ["CONTEXT"],
+          "title": ["長い会話でも記憶を失わない"],
+          "body": [
+            "生成前に 50%、リクエスト前に 85% で強制、ツールループでは 70% で圧縮。トークン推定は CJK 文字を 1 文字 1 トークンで数えます。収まらない場合は明示し、履歴を黙って捨てることはありません。"
+          ]
+        },
+        {
+          "tag": ["MCP"],
+          "title": ["MCP ツールスタックに接続"],
+          "body": [
+            "公式 MCP とカスタム MCP サーバーに対応し、MCP ツールの呼び出しはすべて確認が必要です。MCP ツールはリモートで実行され、ローカルワークスペースのサンドボックスの制限を受けません——その境界も明記しています。"
+          ]
+        },
+        {
+          "tag": ["NETWORK"],
+          "title": ["境界のあるネットワークアクセス"],
+          "body": [
+            "すべての送信は単一の NetworkEgressPolicy を通ります。公開ホストはセッション内で1回確認、プライベートとローカルアドレスは毎回確認、『すべて許可』は毎ターンリセットされます。"
+          ]
+        },
+        {
+          "tag": ["TOOL SEARCH"],
+          "title": ["必要なツールだけ読み込む"],
+          "body": [
+            "ツール定義をすべてプロンプトに詰め込むことはなくなりました。help(topic) の段階的な開示と、意図に基づく search_tools が、このタスクに必要なものだけをモデルに渡し、コンテキストを本来の問題に残します。"
+          ]
+        }
+      ],
+      "note": [
+        "もちろん、28+ のネイティブプロバイダー、11 のツール名前空間、100% サンドボックス、オンデバイスメモリも——すべて 2.0 に。"
+      ]
     }
   },
   "_seo": {
     "index": {
       "viewport": "width=device-width, initial-scale=1",
-      "title": "UChat AI — macOS・iPhone・iPad のネイティブ AI Agent | 無料",
+      "title": "UChat AI 2.0 — macOS・iPhone・iPad のネイティブ AI Agent | 無料",
       "description": "UChat AI は Mac、iPhone、iPad 向けの無料・100% ネイティブな AI Agent。自分のキーで接続し、ファイル、Git、Web、PDF、画像、音声、メモリを「承認が先」のサンドボックスで扱います。シェルなし、アカウントなし、テレメトリなし。 28+ モデルプロバイダーにネイティブ対応。",
       "keywords": "UChat AI, ネイティブ AI Agent, macOS AI アプリ, iOS AI Agent, OpenAI クライアント, Anthropic クライアント, Gemini, DeepSeek, OpenRouter, Ollama, ローカル LLM, 自分の API キー, AI エージェント, ワークスペース, オフライン OCR, 音声文字起こし, AI チャットアプリ, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
       "author": "FoxTerm",
@@ -390,7 +472,7 @@
       "og:type": "website",
       "og:locale": "ja_JP",
       "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
-      "og:title": "UChat AI — macOS・iPhone・iPad のネイティブ AI Agent",
+      "og:title": "UChat AI 2.0 — macOS・iPhone・iPad のネイティブ AI Agent",
       "og:description": "どんなモデルも、本物のツールも、ひとつのネイティブ Agent。App Store で無料。",
       "og:url": "https://uchat.cn/ja/",
       "og:site_name": "UChat AI",
@@ -399,11 +481,11 @@
       "og:image:height": "512",
       "og:image:alt": "UChat AI アプリアイコン",
       "twitter:card": "summary_large_image",
-      "twitter:title": "UChat AI — macOS・iOS のネイティブ AI Agent",
+      "twitter:title": "UChat AI 2.0 — macOS・iOS のネイティブ AI Agent",
       "twitter:description": "どんなモデルも。本物のツールも。ひとつのネイティブ Agent。App Store で無料。",
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "UChat AI アプリアイコン",
-      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI は Mac、iPhone、iPad 向けの無料・100% ネイティブな AI Agent。自分のキーで接続し、ファイル、Git、Web、PDF、画像、音声、メモリを「承認が先」のサンドボックスで扱います。シェルなし、アカウントなし、テレメトリなし。 28+ モデルプロバイダーにネイティブ対応。\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/ja/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI は Mac、iPhone、iPad 向けの無料・100% ネイティブな AI Agent。自分のキーで接続し、ファイル、Git、Web、PDF、画像、音声、メモリを「承認が先」のサンドボックスで扱います。シェルなし、アカウントなし、テレメトリなし。 28+ モデルプロバイダーにネイティブ対応。\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/ja/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
     },
     "models": {
       "viewport": "width=device-width, initial-scale=1",
@@ -617,6 +699,15 @@
     },
     "empty": [
       "一致するエージェントやツールがありません。別のキーワードやカテゴリでお試しください。"
-    ]
+    ],
+    "enableNote": {
+      "title": ["使う前に設定で有効化"],
+      "body": [
+        "公式 MCP は既定でオフです。設定 → MCP を開き、「公式 MCP を有効にする」をオンにして UChat を選択し、次に 設定 → モデル で現在のモデルの「ツール呼び出し」をオンにすると、下の Agent とツールが使えます。"
+      ],
+      "footnote": [
+        "MCP ツールはリモートで実行され、ローカルワークスペースのサンドボックス制限を受けません。呼び出しごとに確認が必要です。"
+      ]
+    }
   }
 }

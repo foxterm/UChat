@@ -92,7 +92,9 @@
         </p>
 
         <!-- CTA Button -->
-        <div class="flex items-center justify-center mb-10 sm:mb-16">
+        <div
+          class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 mb-10 sm:mb-16"
+        >
           <a
             href="#download"
             rel="noopener noreferrer"
@@ -111,6 +113,17 @@
               </div>
               <div class="font-bold"><%= t["hero.cta.0.label.0"] %></div>
             </div>
+          </a>
+          <a
+            href="#whats-new"
+            class="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-sky-400 hover:text-sky-300 transition-colors"
+          >
+            <span><%= t["hero.secondaryCta.0"] %></span>
+            <span
+              aria-hidden="true"
+              class="group-hover:translate-x-0.5 transition-transform"
+              >→</span
+            >
           </a>
         </div>
 
@@ -132,6 +145,83 @@
             </div>
           </div>
           <% } %>
+        </div>
+      </section>
+
+      <!-- What's New in 2.0 -->
+      <section
+        id="whats-new"
+        class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10"
+      >
+        <%
+          const whatsNewStyles = [
+            "bg-sky-500/10 border-sky-500/25 text-sky-300",
+            "bg-violet-500/10 border-violet-500/25 text-violet-300",
+            "bg-emerald-500/10 border-emerald-500/25 text-emerald-300",
+          ];
+        %>
+        <div
+          class="relative overflow-hidden rounded-3xl bg-zinc-900/40 border border-sky-500/20 backdrop-blur-xl p-5 sm:p-10"
+        >
+          <div
+            class="absolute -right-16 -top-24 w-64 h-64 bg-sky-500/10 blur-3xl rounded-full pointer-events-none"
+          ></div>
+          <div
+            class="absolute -left-16 -bottom-24 w-64 h-64 bg-violet-500/10 blur-3xl rounded-full pointer-events-none"
+          ></div>
+          <div
+            class="absolute -right-2 top-0 text-[9rem] sm:text-[12rem] font-black leading-none text-white/[0.03] select-none pointer-events-none"
+            aria-hidden="true"
+          >
+            2.0
+          </div>
+
+          <div class="relative z-10 text-center mb-8 sm:mb-12">
+            <div
+              class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono font-medium mb-4"
+            >
+              <%= t["whatsNew.badge.0"] %>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold mb-4">
+              <%= t["whatsNew.title.0"] %><br />
+              <span class="ai-gradient-text"><%= t["whatsNew.title.1"] %></span>
+            </h2>
+            <p
+              class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+            >
+              <%= t["whatsNew.lede.0"] %>
+            </p>
+          </div>
+
+          <div
+            class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
+          >
+            <% for (let i = 0; i < 6; i++) { %>
+            <div
+              class="p-5 rounded-2xl bg-zinc-950/70 border border-zinc-800/80 hover:border-sky-500/40 hover:bg-zinc-950/90 transition-all duration-300"
+            >
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span
+                  class="px-2 py-0.5 rounded-md border text-[9px] font-mono font-bold tracking-wider <%= whatsNewStyles[i % 3] %>"
+                  ><%= t["whatsNew.cards." + i + ".tag.0"] %></span
+                >
+                <span class="text-[10px] font-mono text-zinc-600">2.0</span>
+              </div>
+              <h3 class="font-bold text-white text-sm mb-2">
+                <%= t["whatsNew.cards." + i + ".title.0"] %>
+              </h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                <%= t["whatsNew.cards." + i + ".body.0"] %>
+              </p>
+            </div>
+            <% } %>
+          </div>
+
+          <p
+            class="relative z-10 text-center text-[11px] sm:text-xs text-zinc-500 mt-6 leading-relaxed"
+          >
+            <%= t["whatsNew.note.0"] %>
+          </p>
         </div>
       </section>
 
@@ -673,7 +763,8 @@
         </div>
 
         <div class="space-y-3">
-          <% for (let i = 0; i < 5; i++) { %>
+          <% let faqCount = 0; while (t["faq.items." + faqCount + ".q.0"] !== undefined) faqCount++; %>
+          <% for (let i = 0; i < faqCount; i++) { %>
           <details
             class="group rounded-2xl bg-zinc-900/40 border border-zinc-800/70 backdrop-blur-xl open:border-sky-500/30 transition-colors"
           >

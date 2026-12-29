@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "zh-hant",
     "label": "繁體中文",
-    "updated": "2026-11-14"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -29,7 +29,7 @@
       "getApp": ["下載 App"]
     },
     "hero": {
-      "badge": ["100% 原生 AI Agent · 100% 沙盒 · 免費"],
+      "badge": ["UChat AI 2.0 · 一問眾智作答"],
       "logoAlt": ["UChat AI App 圖示"],
       "title": ["任意模型，真實工具。", "一個原生 Agent。"],
       "tags": [
@@ -41,7 +41,7 @@
         ["Agent + 工作區"]
       ],
       "subtitle": [
-        "UChat AI 是一款為 Mac、iPhone 與 iPad 打造的 100% 原生 AI Agent，原生適配 28+ 模型供應商。用你自己的 Key 接入 OpenAI、Anthropic、Google、xAI、Meta、Mistral、DeepSeek、Ollama 等，再讓它動手處理你的檔案、Git、網路、PDF、影像與音訊。沒有 Shell、沒有帳號、沒有遙測。"
+        "UChat AI 2.0 是一款為 Mac、iPhone 與 iPad 打造的 100% 原生 AI Agent。用你自己的 Key 接上 28+ 模型供應商，讓它在帶審批的沙盒裡讀取檔案、操作 Git、查閱網路、解析 PDF、辨識影像、轉寫音訊，並把長任務一路做完。沒有 Shell、沒有帳號、沒有遙測。"
       ],
       "cta": [
         {
@@ -49,7 +49,8 @@
           "caption": ["App Store"],
           "label": ["下載 UChat AI"]
         }
-      ]
+      ],
+      "secondaryCta": ["看看 2.0 新特性"]
     },
     "trust": {
       "items": [
@@ -170,13 +171,19 @@
     },
     "faq": {
       "badge": ["常見問題"],
-      "title": ["關於 UChat AI 的常見問題"],
+      "title": ["關於 UChat AI 2.0 的常見問題"],
       "lede": ["你想了解的，都在這裡。"],
       "items": [
         {
           "q": ["什麼是 UChat AI？"],
           "a": [
             "UChat AI 是一款為 macOS、iPhone 與 iPad 打造的 100% 原生 AI Agent。接入你自己的模型供應商或在本機執行 Ollama，然後讓它處理你的檔案、Git、網頁、PDF、影像、音訊與記憶——全部在一個需要明確審批的沙盒裡完成。"
+          ]
+        },
+        {
+          "q": ["2.0 新增了什麼？"],
+          "a": [
+            "Agent 執行時重寫：任務計畫、即時活動面板、三層上下文壓縮、工具搜尋，以及 15 步預算用盡後的強制收尾。還新增 MCP 支援（官方與自訂伺服器，每次呼叫都需要確認；MCP 工具在遠端執行，不受本地工作區沙盒限制）與帶工作階段/回合層級審批的網路外發策略。"
           ]
         },
         {
@@ -202,11 +209,29 @@
           "a": [
             "都在你的裝置上。API Key 存在鑰匙圈中，直接送往你設定的供應商。對話、附件與記憶保存在本地；隱私對話完全跳過記憶。沒有帳號、沒有遙測，中間沒有 FoxTerm 伺服器。"
           ]
+        },
+        {
+          "q": ["MCP 是什麼？會繞過沙盒嗎？"],
+          "a": [
+            "MCP 讓 UChat AI 連接官方或自訂的 Model Context Protocol 伺服器並使用其工具。除非選擇「全部允許」，每次 MCP 呼叫都需要確認。MCP 工具在遠端伺服器執行，不受本地工作區沙盒限制——這個邊界會在 App 中明示，不想用時可以把 MCP 關掉。"
+          ]
+        },
+        {
+          "q": ["它是網頁套殼嗎？跟直接用聊天網站有什麼不同？"],
+          "a": [
+            "不是套殼。UChat AI 以 100% Swift 與 SwiftUI 為 macOS、iPhone 與 iPad 打造，沒有 Electron，也沒有內嵌瀏覽器。它還有聊天網站做不到的能力：本地工作區、libgit2 Git、Apple Vision、Speech、PDFKit 與 NaturalLanguage、本機記憶、Keychain 金鑰，以及帶審批的沙盒 Agent 執行時。"
+          ]
+        },
+        {
+          "q": ["支援哪些平台？"],
+          "a": [
+            "macOS 15 或以上，iPhone 與 iPad 需 iOS/iPadOS 18 或以上。沒有 Windows、Android 或 Linux 桌面版。UChat AI 只透過 App Store 發行。"
+          ]
         }
       ]
     },
     "download": {
-      "title": ["取得 UChat AI"],
+      "title": ["取得 UChat AI 2.0"],
       "subtitle": ["App Store 限時免費，支援 Mac、iPhone 與 iPad。"],
       "buttons": [
         {
@@ -359,13 +384,67 @@
       "note": [
         "Agent 沒有終端、沒有 Shell，也不啟動程序。它唯一的執行路徑是 Hermes，而 Hermes 永遠不出沙盒——不會在你授權的工作區之外讀寫任何檔案。"
       ]
+    },
+    "whatsNew": {
+      "badge": ["2.0 新特性"],
+      "title": ["2.0 不是小版本。", "是讓 Agent 真正能交活。"],
+      "lede": [
+        "Agent 執行時重寫、MCP 接入、任務計畫、三層上下文壓縮、網路外發策略——這次升級，讓它從「能聊」變成「敢把活交給它」。"
+      ],
+      "cards": [
+        {
+          "tag": ["RUNTIME"],
+          "title": ["會自己收尾的 Agent"],
+          "body": [
+            "單次回覆最多 15 個模型步驟。預算用盡時，不再把半截工具結果留在畫面上，而是強制再問一次模型，給出明確結論與未完成項目。"
+          ]
+        },
+        {
+          "tag": ["TASK PLANS"],
+          "title": ["先列計畫，再動手"],
+          "body": [
+            "多步任務會產生即時任務清單，活動面板同時記錄任務、檔案變更與進度卡片。寫入、上傳、網路與 MCP 呼叫，都要經過你的審批。"
+          ]
+        },
+        {
+          "tag": ["CONTEXT"],
+          "title": ["長對話不再失憶"],
+          "body": [
+            "生成前自動壓縮到 50%、請求前 85% 強制壓縮、工具迴圈 70% 壓縮；token 估算按中日韓字元逐字計算。預算不夠會明確提示，而不是悄悄丟掉歷史。"
+          ]
+        },
+        {
+          "tag": ["MCP"],
+          "title": ["接上你的 MCP 工具棧"],
+          "body": [
+            "官方 MCP 與自訂 MCP 伺服器都能接入，每個 MCP 工具呼叫都需要確認。MCP 工具在遠端執行，不受本地工作區沙盒限制——我們把它寫在明面上。"
+          ]
+        },
+        {
+          "tag": ["NETWORK"],
+          "title": ["網路存取，有邊界"],
+          "body": [
+            "網路外發統一經過 NetworkEgressPolicy：公網主機每個工作階段確認一次，本機與私網位址始終確認，「全部允許」每個回合重置。"
+          ]
+        },
+        {
+          "tag": ["TOOL SEARCH"],
+          "title": ["按需載入，不塞滿上下文"],
+          "body": [
+            "工具定義不再一股腦塞進提示詞。help(topic) 漸進揭露 + search_tools 按意圖檢索，只把目前任務需要的工具交給模型，把上下文留給真正要解決的問題。"
+          ]
+        }
+      ],
+      "note": [
+        "當然，還有 28+ 原生供應商、11 項工具能力、100% 沙盒與本機記憶——全部都在 2.0 裡。"
+      ]
     }
   },
   "_seo": {
     "index": {
       "viewport": "width=device-width, initial-scale=1",
-      "title": "UChat AI — 原生 AI Agent，支援 macOS、iPhone 與 iPad | 免費",
-      "description": "UChat AI 是一款免費、100% 原生的 AI Agent，支援 Mac、iPhone 與 iPad。自帶 Key，讓它處理檔案、Git、網頁、PDF、影像、音訊與記憶——執行在「先審批、再執行」的沙盒裡。沒有 Shell、沒有帳號、沒有遙測。 原生適配 28+ 模型供應商。",
+      "title": "UChat AI 2.0 — 原生 AI Agent，支援 macOS、iPhone 與 iPad | 免費",
+      "description": "UChat AI 2.0 是一款免費、100% 原生的 AI Agent，支援 Mac、iPhone 與 iPad。自帶 Key，讓它處理檔案、Git、網頁、PDF、影像、音訊與記憶——執行在「先審批、再執行」的沙盒裡。2.0 帶來任務計畫、上下文壓縮、MCP 與網路外發審批。沒有 Shell、沒有帳號、沒有遙測。原生適配 28+ 模型供應商。",
       "keywords": "UChat AI, 原生 AI Agent, macOS AI 應用, iOS AI Agent, OpenAI 用戶端, Anthropic 用戶端, Gemini, DeepSeek, OpenRouter, Ollama, 本地大模型, 自帶 API Key, AI Agent, 工作區 Agent, 本地視覺辨識, 語音轉寫, AI 聊天應用, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
       "author": "FoxTerm",
       "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
@@ -375,8 +454,8 @@
       "og:type": "website",
       "og:locale": "zh_TW",
       "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
-      "og:title": "UChat AI — 原生 AI Agent，支援 macOS、iPhone 與 iPad",
-      "og:description": "任意模型，真實工具，一個原生 Agent。App Store 免費下載。",
+      "og:title": "UChat AI 2.0 — 原生 AI Agent，支援 macOS、iPhone 與 iPad",
+      "og:description": "任意模型，真實工具，一個原生 Agent。2.0 帶來任務計畫、MCP、上下文壓縮與網路外發審批，App Store 免費下載。",
       "og:url": "https://uchat.cn/zh-hant/",
       "og:site_name": "UChat AI",
       "og:image": "/assets/uchat-ai.png",
@@ -384,11 +463,11 @@
       "og:image:height": "512",
       "og:image:alt": "UChat AI App 圖示",
       "twitter:card": "summary_large_image",
-      "twitter:title": "UChat AI — 原生 AI Agent，支援 macOS 與 iOS",
-      "twitter:description": "任意模型，真實工具，一個原生 Agent。App Store 免費下載。",
+      "twitter:title": "UChat AI 2.0 — 原生 AI Agent，支援 macOS 與 iOS",
+      "twitter:description": "任意模型，真實工具，一個原生 Agent。2.0 帶來任務計畫、MCP、上下文壓縮與網路外發審批，App Store 免費下載。",
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "UChat AI App 圖示",
-      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI 是一款免費、100% 原生的 AI Agent，支援 Mac、iPhone 與 iPad。自帶 Key，讓它處理檔案、Git、網頁、PDF、影像、音訊與記憶——執行在「先審批、再執行」的沙盒裡。沒有 Shell、沒有帳號、沒有遙測。 原生適配 28+ 模型供應商。\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/zh-hant/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI 是一款免費、100% 原生的 AI Agent，支援 Mac、iPhone 與 iPad。自帶 Key，讓它處理檔案、Git、網頁、PDF、影像、音訊與記憶——執行在「先審批、再執行」的沙盒裡。沒有 Shell、沒有帳號、沒有遙測。 原生適配 28+ 模型供應商。\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/zh-hant/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
     },
     "models": {
       "viewport": "width=device-width, initial-scale=1",
@@ -594,6 +673,15 @@
       "noParams": ["無參數"],
       "upstream": ["上游"]
     },
-    "empty": ["沒有符合的智慧體或工具，試試其他關鍵字或分類。"]
+    "empty": ["沒有符合的智慧體或工具，試試其他關鍵字或分類。"],
+    "enableNote": {
+      "title": ["需在設定中開啟"],
+      "body": [
+        "官方 MCP 預設關閉。打開 設定 → MCP，開啟「啟用官方 MCP」並選擇 UChat，再到 設定 → 模型 中為目前模型開啟「工具呼叫」，下面的 Agent 與工具才會可用。"
+      ],
+      "footnote": [
+        "MCP 工具在遠端執行，不受本地工作區沙盒限制，每次呼叫都需要確認。"
+      ]
+    }
   }
 }

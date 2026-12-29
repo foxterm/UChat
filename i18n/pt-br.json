@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "pt-br",
     "label": "Português (Brasil)",
-    "updated": "2026-11-14"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -29,7 +29,7 @@
       "getApp": ["Baixar"]
     },
     "hero": {
-      "badge": ["Agente de IA 100% nativo · 100% sandbox · Grátis"],
+      "badge": ["UChat AI 2.0 · Toda a IA, um chat"],
       "logoAlt": ["Ícone do app UChat AI"],
       "title": [
         "Qualquer modelo. Ferramentas de verdade.",
@@ -52,7 +52,8 @@
           "caption": ["App Store"],
           "label": ["Baixar o UChat AI"]
         }
-      ]
+      ],
+      "secondaryCta": ["Ver as novidades da versão 2.0"]
     },
     "trust": {
       "items": [
@@ -189,6 +190,12 @@
           ]
         },
         {
+          "q": ["O que há de novo no 2.0?"],
+          "a": [
+            "Um runtime de agente reescrito: planos de tarefas, painel de atividade ao vivo, compactação de contexto em três camadas, busca de ferramentas e encerramento forçado quando o orçamento de 15 etapas acaba. Também adiciona suporte a MCP (servidores oficiais e personalizados, cada chamada confirmada; ferramentas MCP rodam remotamente, fora da sandbox local do workspace) e uma política de saída de rede com aprovações por sessão e por turno."
+          ]
+        },
+        {
           "q": ["Tem custo?"],
           "a": [
             "Não. O UChat AI está grátis por enquanto na App Store. Os preços podem mudar no futuro, e qualquer mudança seria anunciada antes."
@@ -211,11 +218,29 @@
           "a": [
             "No seu dispositivo. As chaves de API ficam no Keychain e são enviadas direto ao provedor que você configurar. Conversas, anexos e memória ficam locais; conversas privadas pulam a memória por completo. Sem conta, sem telemetria e sem servidor da FoxTerm no meio."
           ]
+        },
+        {
+          "q": ["O que é MCP e ele contorna a sandbox?"],
+          "a": [
+            "O MCP permite que o UChat AI se conecte a servidores Model Context Protocol oficiais ou personalizados e use suas ferramentas. Toda chamada MCP exige confirmação, a menos que você escolha “Permitir tudo”. Ferramentas MCP executam no servidor remoto e não são restritas pela sandbox local do workspace — esse limite fica visível no app, e você pode deixar o MCP desligado."
+          ]
+        },
+        {
+          "q": ["É um wrapper web? Por que não usar um site de chat?"],
+          "a": [
+            "Não é um wrapper. O UChat AI é 100% Swift e SwiftUI para macOS, iPhone e iPad — sem Electron e sem navegador embutido. Também tem recursos que um site de chat não oferece: workspaces locais, Git via libgit2, Apple Vision, Speech, PDFKit e NaturalLanguage, memória no dispositivo, chaves no Keychain e um runtime de agente em sandbox com aprovações."
+          ]
+        },
+        {
+          "q": ["Quais plataformas são suportadas?"],
+          "a": [
+            "macOS 15 ou posterior, e iOS/iPadOS 18 ou posterior no iPhone e iPad. Não há versão desktop para Windows, Android ou Linux. O UChat AI é distribuído apenas pela App Store."
+          ]
         }
       ]
     },
     "download": {
-      "title": ["Baixar o UChat AI"],
+      "title": ["Baixar o UChat AI 2.0"],
       "subtitle": ["Grátis na App Store para Mac, iPhone e iPad."],
       "buttons": [
         {
@@ -374,12 +399,69 @@
       "note": [
         "O agente não tem terminal, nem shell, nem inicia processos. Sua única rota de execução é o Hermes, e o Hermes nunca sai do sandbox — sem leituras ou gravações fora do espaço de trabalho que você concede."
       ]
+    },
+    "whatsNew": {
+      "badge": ["WHAT'S NEW · 2.0"],
+      "title": [
+        "2.0 não é uma atualização pontual.",
+        "É um agente que termina o trabalho."
+      ],
+      "lede": [
+        "Um runtime de agente reescrito, MCP, planos de tarefas, compactação de contexto em três camadas e uma política de saída de rede. Esta atualização leva de “ele consegue conversar” para “eu confiaria o trabalho a ele”."
+      ],
+      "cards": [
+        {
+          "tag": ["RUNTIME"],
+          "title": ["Um agente que fecha o ciclo"],
+          "body": [
+            "Até 15 etapas de modelo por resposta. Quando o orçamento acaba, ele não deixa mais resultados de ferramentas pela metade: força uma última chamada ao modelo com uma conclusão clara e a lista do que ficou pendente."
+          ]
+        },
+        {
+          "tag": ["TASK PLANS"],
+          "title": ["Planejar primeiro. Depois agir."],
+          "body": [
+            "Trabalho em várias etapas ganha uma lista de tarefas ao vivo, e o painel de atividade acompanha tarefas, arquivos editados e cartões de progresso. Gravações, uploads, requisições de rede e chamadas MCP passam pela sua aprovação."
+          ]
+        },
+        {
+          "tag": ["CONTEXT"],
+          "title": ["Conversas longas não perdem o fio"],
+          "body": [
+            "A compactação roda em 50% antes da geração, forçada em 85% antes de uma requisição e em 70% no loop de ferramentas; caracteres CJK contam como um token cada. Se o orçamento ainda não couber, ele avisa — não descarta o histórico em silêncio."
+          ]
+        },
+        {
+          "tag": ["MCP"],
+          "title": ["Conecte seu stack de MCP"],
+          "body": [
+            "Servidores MCP oficiais e personalizados são suportados, e cada chamada de ferramenta MCP exige confirmação. Ferramentas MCP rodam em servidor remoto e não são restritas pela sandbox local do workspace — e dizemos isso claramente."
+          ]
+        },
+        {
+          "tag": ["NETWORK"],
+          "title": ["Acesso à rede com limites"],
+          "body": [
+            "Toda saída passa por uma única NetworkEgressPolicy: hosts públicos são aprovados uma vez por sessão, endereços privados e locais sempre perguntam, e “Permitir tudo” é redefinido a cada turno."
+          ]
+        },
+        {
+          "tag": ["TOOL SEARCH"],
+          "title": ["Carregar ferramentas sob demanda"],
+          "body": [
+            "As definições de ferramentas não inundam mais o prompt. O help(topic) progressivo e o search_tools baseado em intenção entregam ao modelo só o que esta tarefa precisa, deixando contexto para o problema real."
+          ]
+        }
+      ],
+      "note": [
+        "E claro: 28+ provedores nativos, 11 namespaces de ferramentas, uma sandbox de 100% e memória no dispositivo — tudo no 2.0."
+      ]
     }
   },
   "_seo": {
     "index": {
       "viewport": "width=device-width, initial-scale=1",
-      "title": "UChat AI — Agente de IA nativo para macOS, iPhone e iPad | Grátis",
+      "title": "UChat AI 2.0 — Agente de IA nativo para macOS, iPhone e iPad | Grátis",
       "description": "O UChat AI é um agente de IA gratuito e 100% nativo para Mac, iPhone e iPad. Use sua própria chave e deixe que ele trabalhe com arquivos, Git, web, PDFs, imagens, áudio e memória — dentro de um sandbox em que a aprovação vem primeiro. Sem shell, sem conta, sem telemetria. 28+ provedores de modelos com adaptadores nativos.",
       "keywords": "UChat AI, agente de IA nativo, app de IA para macOS, agente de IA para iOS, cliente OpenAI, cliente Anthropic, Gemini, DeepSeek, OpenRouter, Ollama, LLM local, chave API própria, agente de IA, agente com espaço de trabalho, visão no dispositivo, transcrição de voz, app de chat com IA, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
       "author": "FoxTerm",
@@ -390,7 +472,7 @@
       "og:type": "website",
       "og:locale": "pt_BR",
       "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
-      "og:title": "UChat AI — Agente de IA nativo para macOS, iPhone e iPad",
+      "og:title": "UChat AI 2.0 — Agente de IA nativo para macOS, iPhone e iPad",
       "og:description": "Qualquer modelo. Ferramentas de verdade. Um agente nativo. Grátis na App Store.",
       "og:url": "https://uchat.cn/pt-br/",
       "og:site_name": "UChat AI",
@@ -399,11 +481,11 @@
       "og:image:height": "512",
       "og:image:alt": "Ícone do app UChat AI",
       "twitter:card": "summary_large_image",
-      "twitter:title": "UChat AI — Agente de IA nativo para macOS e iOS",
+      "twitter:title": "UChat AI 2.0 — Agente de IA nativo para macOS e iOS",
       "twitter:description": "Qualquer modelo. Ferramentas de verdade. Um agente nativo. Grátis na App Store.",
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "Ícone do app UChat AI",
-      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"O UChat AI é um agente de IA gratuito e 100% nativo para Mac, iPhone e iPad. Use sua própria chave e deixe que ele trabalhe com arquivos, Git, web, PDFs, imagens, áudio e memória — dentro de um sandbox em que a aprovação vem primeiro. Sem shell, sem conta, sem telemetria. 28+ provedores de modelos com adaptadores nativos.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/pt-br/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"O UChat AI é um agente de IA gratuito e 100% nativo para Mac, iPhone e iPad. Use sua própria chave e deixe que ele trabalhe com arquivos, Git, web, PDFs, imagens, áudio e memória — dentro de um sandbox em que a aprovação vem primeiro. Sem shell, sem conta, sem telemetria. 28+ provedores de modelos com adaptadores nativos.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/pt-br/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"softwareVersion\":\"2.0.0\"}"
     },
     "models": {
       "viewport": "width=device-width, initial-scale=1",
@@ -619,6 +701,15 @@
     },
     "empty": [
       "Nenhum agente ou ferramenta encontrado. Tente outra palavra-chave ou categoria."
-    ]
+    ],
+    "enableNote": {
+      "title": ["Ative primeiro nas Configurações"],
+      "body": [
+        "O MCP oficial vem desligado por padrão. Abra Configurações → MCP, ative “Ativar MCP oficial” e escolha UChat; depois ative Chamada de ferramentas para o modelo atual em Configurações → Modelos. Assim, os agentes e ferramentas abaixo ficam disponíveis."
+      ],
+      "footnote": [
+        "Ferramentas MCP rodam remotamente, fora da sandbox local do workspace, e cada chamada exige confirmação."
+      ]
+    }
   }
 }

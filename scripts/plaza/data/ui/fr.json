@@ -42,6 +42,11 @@
       "noParams": "Aucun paramètre",
       "upstream": "Amont"
     },
-    "empty": "Aucun agent ni outil ne correspond. Essayez un autre mot-clé ou une autre catégorie."
+    "empty": "Aucun agent ni outil ne correspond. Essayez un autre mot-clé ou une autre catégorie.",
+    "enableNote": {
+      "title": "À activer d’abord dans les Réglages",
+      "body": "Le MCP officiel est désactivé par défaut. Ouvrez Réglages → MCP, activez « Activer le MCP officiel » et choisissez UChat, puis activez Appel d’outil pour le modèle courant dans Réglages → Modèles. Les agents et outils ci-dessous deviennent alors disponibles.",
+      "footnote": "Les outils MCP s’exécutent à distance, hors de la sandbox locale de l’espace de travail, et chaque appel demande une confirmation."
+    }
   }
 }

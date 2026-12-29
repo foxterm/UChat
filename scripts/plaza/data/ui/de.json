@@ -42,6 +42,11 @@
       "noParams": "Keine Parameter",
       "upstream": "Upstream"
     },
-    "empty": "Keine passenden Agenten oder Tools. Versuche ein anderes Stichwort oder eine andere Kategorie."
+    "empty": "Keine passenden Agenten oder Tools. Versuche ein anderes Stichwort oder eine andere Kategorie.",
+    "enableNote": {
+      "title": "Vor der Nutzung in den Einstellungen aktivieren",
+      "body": "Offizielles MCP ist standardmäßig aus. Öffne Einstellungen → MCP, aktiviere „Offizielles MCP aktivieren“ und wähle UChat, dann aktiviere in Einstellungen → Modelle den Tool-Aufruf für das aktuelle Modell. Danach stehen die Agenten und Tools unten zur Verfügung.",
+      "footnote": "MCP-Tools laufen remote, außerhalb der lokalen Workspace-Sandbox, und jeder Aufruf benötigt eine Bestätigung."
+    }
   }
 }
