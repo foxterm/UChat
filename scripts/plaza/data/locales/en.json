@@ -106,6 +106,10 @@
       "apple": {
         "description": "Apple Foundation Models on-device, no API key required.",
         "endpointNote": "On-device, no endpoint needed"
+      },
+      "llama": {
+        "description": "Built-in llama.cpp runtime. Choose a GGUF file on your Mac, iPhone or iPad and run it entirely on-device.",
+        "endpointNote": "On-device GGUF file"
       }
     }
   }

@@ -93,7 +93,7 @@
         {
           "title": ["モデルも、キーも、あなたのもの"],
           "body": [
-            "OpenAI、Anthropic、Google Gemini、xAI、Meta、Mistral、DeepSeek、Ollama など 28+ のモデルプロバイダーをネイティブにアダプト。任意の OpenAI 互換エンドポイントも。API キーはキーチェーンに保存され、プロバイダーへ直接送信されます。"
+            "OpenAI、Anthropic、Google Gemini、xAI、Meta、Mistral、DeepSeek、Ollama など 28+ のモデルプロバイダーをネイティブにアダプト。任意の OpenAI 互換エンドポイントも。API キーはキーチェーンに保存され、プロバイダーへ直接送信されます。または、組み込みの llama.cpp ランタイムで GGUF ファイルを読み込み、すべてデバイス上でチャットできます。"
           ]
         },
         {
@@ -147,7 +147,7 @@
         },
         {
           "name": ["ローカルとオンデバイス"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models"]
+          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
         }
       ],
       "native": {
@@ -208,7 +208,7 @@
         {
           "q": ["対応プロバイダーは？"],
           "a": [
-            "28+ のプロバイダーにネイティブ対応——OpenAI、Anthropic、Google、xAI、Meta、Mistral、DeepSeek、Cohere、Perplexity、Azure、Bedrock、Vertex、Together、Fireworks、Cerebras、OpenRouter、Ollama、LM Studio、Qwen、Kimi、Hugging Face など、さらに任意の OpenAI 互換エンドポイント。API キーは自分のものを使い、ローカルの Ollama と LM Studio はキー不要です。"
+            "28+ のプロバイダーにネイティブ対応——OpenAI、Anthropic、Google、xAI、Meta、Mistral、DeepSeek、Cohere、Perplexity、Azure、Bedrock、Vertex、Together、Fireworks、Cerebras、OpenRouter、Ollama、LM Studio、Qwen、Kimi、Hugging Face など、さらに任意の OpenAI 互換エンドポイント。API キーは自分のものを使い、ローカルの Ollama と LM Studio はキー不要です。Llama (Local) もデバイス上でキーなしに動きます。"
           ]
         },
         {

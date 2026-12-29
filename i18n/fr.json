@@ -90,7 +90,7 @@
         {
           "title": ["Vos modèles, vos clés"],
           "body": [
-            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama et 20 autres – 28+ fournisseurs de modèles avec adaptateurs natifs, plus tout point de terminaison compatible OpenAI. Les clés API vivent dans le trousseau et partent directement au fournisseur."
+            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama et 20 autres – 28+ fournisseurs de modèles avec adaptateurs natifs, plus tout point de terminaison compatible OpenAI. Les clés API vivent dans le trousseau et partent directement au fournisseur. Ou chargez un fichier GGUF avec le runtime llama.cpp intégré et discutez entièrement sur l'appareil."
           ]
         },
         {
@@ -144,7 +144,7 @@
         },
         {
           "name": ["Local et sur l'appareil"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models"]
+          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
         }
       ],
       "native": {
@@ -205,7 +205,7 @@
         {
           "q": ["Quels fournisseurs sont pris en charge ?"],
           "a": [
-            "28+ fournisseurs avec adaptateurs natifs — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi et Hugging Face — plus tout point de terminaison compatible OpenAI. Apportez votre clé ; Ollama et LM Studio en local n'en ont pas besoin."
+            "28+ fournisseurs avec adaptateurs natifs — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi et Hugging Face — plus tout point de terminaison compatible OpenAI. Apportez votre clé ; Ollama et LM Studio en local n'en ont pas besoin, et Llama (Local) fonctionne aussi sur l'appareil sans clé."
           ]
         },
         {

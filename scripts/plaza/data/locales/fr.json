@@ -106,6 +106,10 @@
       "apple": {
         "description": "Apple Foundation Models sur l'appareil, sans clé API.",
         "endpointNote": "Sur l'appareil, aucun point de terminaison requis"
+      },
+      "llama": {
+        "description": "Runtime llama.cpp intégré. Choisissez un fichier GGUF sur votre Mac, iPhone ou iPad et exécutez le modèle entièrement sur l'appareil.",
+        "endpointNote": "Fichier GGUF sur l'appareil"
       }
     }
   }

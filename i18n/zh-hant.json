@@ -86,7 +86,7 @@
         {
           "title": ["你的模型，你的 Key"],
           "body": [
-            "OpenAI、Anthropic、Google Gemini、xAI、Meta、Mistral、DeepSeek、Ollama 等 28+ 模型供應商，全部原生適配，另加任意 OpenAI 相容端點。API Key 儲存在鑰匙圈中，直接送往供應商。"
+            "OpenAI、Anthropic、Google Gemini、xAI、Meta、Mistral、DeepSeek、Ollama 等 28+ 模型供應商，全部原生適配，另加任意 OpenAI 相容端點。API Key 儲存在鑰匙圈中，直接送往供應商。也可以選擇 GGUF 檔案，用內建 llama.cpp 執行環境完全在裝置端對話。"
           ]
         },
         {
@@ -140,7 +140,7 @@
         },
         {
           "name": ["本地與裝置端"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models"]
+          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
         }
       ],
       "native": {
@@ -195,7 +195,7 @@
         {
           "q": ["支援哪些供應商？"],
           "a": [
-            "原生接入 28+ 供應商——OpenAI、Anthropic、Google、xAI、Meta、Mistral、DeepSeek、Cohere、Perplexity、Azure、Bedrock、Vertex、Together、Fireworks、Cerebras、OpenRouter、Ollama、LM Studio、Qwen、Kimi、Hugging Face 等，外加任意 OpenAI 相容端點。用你自己的 Key；本機的 Ollama 與 LM Studio 不需要 Key。"
+            "原生接入 28+ 供應商——OpenAI、Anthropic、Google、xAI、Meta、Mistral、DeepSeek、Cohere、Perplexity、Azure、Bedrock、Vertex、Together、Fireworks、Cerebras、OpenRouter、Ollama、LM Studio、Qwen、Kimi、Hugging Face 等，外加任意 OpenAI 相容端點。用你自己的 Key；本機的 Ollama 與 LM Studio 不需要 Key，Llama (Local) 也能在裝置端免 Key 執行。"
           ]
         },
         {

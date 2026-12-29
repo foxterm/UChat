@@ -141,7 +141,7 @@
         {
           "title": ["Your models. Your keys."],
           "body": [
-            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama and more: 28+ providers with native adapters, plus any OpenAI-compatible endpoint. Keys live in the Keychain and go straight to the provider. No FoxTerm proxy in the middle."
+            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama and more: 28+ providers with native adapters, plus any OpenAI-compatible endpoint. Keys live in the Keychain and go straight to the provider. No FoxTerm proxy in the middle. Or load a GGUF file with the built-in llama.cpp runtime and chat entirely on-device."
           ]
         },
         {
@@ -195,7 +195,7 @@
         },
         {
           "name": ["Local & on-device"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models"]
+          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
         }
       ],
       "native": {
@@ -254,7 +254,7 @@
         {
           "q": ["Which providers are supported? Can I use local models?"],
           "a": [
-            "28+ providers with native adapters — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi and Hugging Face — plus any OpenAI-compatible endpoint. Ollama, LM Studio and Apple Foundation Models run locally without an API key."
+            "28+ providers with native adapters — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi and Hugging Face — plus any OpenAI-compatible endpoint. Ollama, LM Studio, Apple Foundation Models and Llama (Local) run locally without an API key."
           ]
         },
         {

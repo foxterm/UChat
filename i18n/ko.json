@@ -88,7 +88,7 @@
         {
           "title": ["모델도, 키도 내 것"],
           "body": [
-            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama 등 28+ 모델 프로바이더를 네이티브로 어댑트합니다. 원하는 OpenAI 호환 엔드포인트도 가능. API 키는 키체인에 저장되어 프로바이더로 직접 전송됩니다."
+            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama 등 28+ 모델 프로바이더를 네이티브로 어댑트합니다. 원하는 OpenAI 호환 엔드포인트도 가능. API 키는 키체인에 저장되어 프로바이더로 직접 전송됩니다. 또는 내장 llama.cpp 런타임으로 GGUF 파일을 불러와 완전히 온디바이스에서 대화할 수 있습니다."
           ]
         },
         {
@@ -142,7 +142,7 @@
         },
         {
           "name": ["로컬 및 온디바이스"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models"]
+          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
         }
       ],
       "native": {
@@ -201,7 +201,7 @@
         {
           "q": ["어떤 프로바이더를 지원하나요?"],
           "a": [
-            "28+ 프로바이더를 네이티브로 지원 — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi, Hugging Face 등, 그리고 모든 OpenAI 호환 엔드포인트. API 키는 직접 가져오며, 로컬 Ollama와 LM Studio는 키가 필요 없습니다."
+            "28+ 프로바이더를 네이티브로 지원 — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi, Hugging Face 등, 그리고 모든 OpenAI 호환 엔드포인트. API 키는 직접 가져오며, 로컬 Ollama와 LM Studio는 키가 필요 없습니다. Llama (Local)도 기기에서 키 없이 실행됩니다."
           ]
         },
         {

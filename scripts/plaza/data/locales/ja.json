@@ -106,6 +106,10 @@
       "apple": {
         "description": "デバイス上で動く Apple Foundation Models。API キーは不要。",
         "endpointNote": "デバイス上で動作、エンドポイント不要"
+      },
+      "llama": {
+        "description": "組み込みの llama.cpp ランタイム。Mac、iPhone、iPad で GGUF ファイルを選び、モデルを完全にデバイス上で実行します。",
+        "endpointNote": "デバイス上の GGUF ファイル"
       }
     }
   }

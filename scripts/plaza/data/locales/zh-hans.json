@@ -106,6 +106,10 @@
       "apple": {
         "description": "Apple Foundation Models，设备端模型，无需 API Key。",
         "endpointNote": "设备端，无需端点"
+      },
+      "llama": {
+        "description": "内置 llama.cpp 运行时。在 Mac、iPhone 或 iPad 上选择 GGUF 文件，模型完全在设备端运行。",
+        "endpointNote": "设备端 GGUF 文件"
       }
     }
   }

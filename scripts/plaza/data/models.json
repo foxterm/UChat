@@ -329,6 +329,16 @@
       ],
       "fixedModelId": "foundation-models",
       "supportsModelList": false
+    },
+    {
+      "id": "llama",
+      "name": "Llama (Local)",
+      "category": "local",
+      "endpointNote": true,
+      "protocols": [
+        "llama.cpp (Local)"
+      ],
+      "supportsModelList": false
     }
   ],
   "officialApp": {

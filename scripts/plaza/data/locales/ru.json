@@ -106,6 +106,10 @@
       "apple": {
         "description": "Apple Foundation Models на устройстве, API-ключ не требуется.",
         "endpointNote": "На устройстве, эндпоинт не нужен"
+      },
+      "llama": {
+        "description": "Встроенная среда выполнения llama.cpp. Выберите файл GGUF на Mac, iPhone или iPad и запустите модель полностью на устройстве.",
+        "endpointNote": "Файл GGUF на устройстве"
       }
     }
   }

@@ -88,7 +88,7 @@
         {
           "title": ["Ваши модели, ваши ключи"],
           "body": [
-            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama и ещё 20 — 28+ провайдеров моделей с нативными адаптерами, плюс любой OpenAI-совместимый эндпоинт. Ключи API хранятся в связке ключей и уходят напрямую провайдеру."
+            "OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, DeepSeek, Ollama и ещё 20 — 28+ провайдеров моделей с нативными адаптерами, плюс любой OpenAI-совместимый эндпоинт. Ключи API хранятся в связке ключей и уходят напрямую провайдеру. Или выберите файл GGUF и общайтесь полностью на устройстве с помощью встроенной среды выполнения llama.cpp."
           ]
         },
         {
@@ -142,7 +142,7 @@
         },
         {
           "name": ["Локально и на устройстве"],
-          "items": ["Ollama · LM Studio · Apple Foundation Models"]
+          "items": ["Ollama · LM Studio · Apple Foundation Models · Llama (Local)"]
         }
       ],
       "native": {
@@ -203,7 +203,7 @@
         {
           "q": ["Какие провайдеры поддерживаются?"],
           "a": [
-            "28+ провайдеров с нативными адаптерами — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi и Hugging Face — плюс любой OpenAI-совместимый эндпоинт. Используйте свой ключ; локальным Ollama и LM Studio ключ не нужен."
+            "28+ провайдеров с нативными адаптерами — OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Cohere, Perplexity, Azure, Bedrock, Vertex, Together, Fireworks, Cerebras, OpenRouter, Ollama, LM Studio, Qwen, Kimi и Hugging Face — плюс любой OpenAI-совместимый эндпоинт. Используйте свой ключ; локальным Ollama и LM Studio ключ не нужен, а Llama (Local) тоже работает на устройстве без ключа."
           ]
         },
         {

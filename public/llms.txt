@@ -27,12 +27,13 @@ UChat AI is a native AI agent, not just a chat window. It connects to the model 
 
 ## Model Providers
 
-UChat AI ships native adapters for 28 model providers:
+UChat AI ships native adapters for 28 model providers plus a built-in local
+Llama (llama.cpp) provider:
 
 - **Model labs:** OpenAI, Anthropic, Google Gemini, xAI, Meta, Mistral, Cohere, Perplexity, DeepSeek, Moonshot, Alibaba, Sarvam.
 - **Cloud & inference:** Azure OpenAI, Google Vertex, Amazon Bedrock, Groq, Together AI, Fireworks, Cerebras, DeepInfra, Baseten, Hugging Face.
 - **Routers & gateways:** OpenRouter, Vercel, AI Gateway.
-- **Local & on-device:** Ollama, LM Studio, Apple Foundation Models.
+- **Local & on-device:** Ollama, LM Studio, Apple Foundation Models, Llama (Local).
 - **Any endpoint:** OpenAI-compatible providers with a custom base URL and optional context-window override.
 
 Each provider has its own client and authentication. API keys are stored in the Keychain and sent directly to the provider. There is no FoxTerm proxy.
@@ -81,7 +82,8 @@ Agent Plaza: ten upstream agents — DeepWiki, Context7, Microsoft Learn, AWS Kn
 - **What is UChat AI 2.0?** It is a 100% native AI agent for macOS, iPhone and iPad that connects to your model provider with your own key and works inside a sandbox with real tools, explicit approvals and no shell.
 - **What's new in 2.0?** A rewritten agent runtime with task plans, a live activity panel, three-layer context compaction, tool search, a forced close-out at the 15-step limit, MCP support (every call confirmed; remote execution outside the local workspace sandbox) and a network egress policy with per-session and per-turn approvals.
 - **Does it cost anything?** No. It is currently free on the App Store with all features unlocked.
-- **Can I use it without an API key?** Yes — Ollama runs locally and needs no key. LM Studio, vLLM or a llama.cpp server can be used through an OpenAI-compatible endpoint.
+- **Can I use it without an API key?** Yes — Ollama runs locally and needs no key. LM Studio, vLLM or a llama.cpp server can be used through an OpenAI-compatible endpoint. The built-in Llama (Local) provider can also run a GGUF file directly on your device.
+- **How do local GGUF models work?** Add Llama (Local) in Settings → Models, choose a `.gguf` file through the system file picker, and grant access once. The embedded llama.cpp runtime runs the model on-device; no model weights are bundled and the file is not uploaded.
 - **Can it read or change my files?** Only in a workspace you grant, with read-only by default and approval gates for writes. There is no shell or arbitrary command execution.
 - **Where do my API keys and conversations live?** On your device. Keys are in the Keychain and go directly to the provider you configure. Conversations, attachments and memory stay local; private chats skip memory.
 - **What is MCP and does it bypass the sandbox?** MCP connects UChat AI to official or custom Model Context Protocol servers and their tools. Every call requires confirmation unless Allow All is on. MCP tools run on the remote server and are not restricted by the local workspace sandbox; that boundary is shown in the app, and MCP can stay off.
