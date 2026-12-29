@@ -710,6 +710,12 @@
       "footnote": [
         "Ferramentas MCP rodam remotamente, fora da sandbox local do workspace, e cada chamada exige confirmação."
       ]
+    },
+    "hostingNote": {
+      "title": ["Hospedagem e disponibilidade"],
+      "body": [
+        "O serviço MCP usado pelo Agent Plaza roda no plano gratuito do Cloudflare Workers. Ele pode ser afetado por cotas, limites de taxa e pela disponibilidade da plataforma; não há garantia de serviço estável ou ilimitado."
+      ]
     }
   }
 }

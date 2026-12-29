@@ -47,6 +47,10 @@
       "title": "Ative primeiro nas Configurações",
       "body": "O MCP oficial vem desligado por padrão. Abra Configurações → MCP, ative “Ativar MCP oficial” e escolha UChat; depois ative Chamada de ferramentas para o modelo atual em Configurações → Modelos. Assim, os agentes e ferramentas abaixo ficam disponíveis.",
       "footnote": "Ferramentas MCP rodam remotamente, fora da sandbox local do workspace, e cada chamada exige confirmação."
+    },
+    "hostingNote": {
+      "title": "Hospedagem e disponibilidade",
+      "body": "O serviço MCP usado pelo Agent Plaza roda no plano gratuito do Cloudflare Workers. Ele pode ser afetado por cotas, limites de taxa e pela disponibilidade da plataforma; não há garantia de serviço estável ou ilimitado."
     }
   }
 }

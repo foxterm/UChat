@@ -752,6 +752,12 @@
       "footnote": [
         "MCP tools run remotely, outside the local workspace sandbox, and every call requires your confirmation."
       ]
+    },
+    "hostingNote": {
+      "title": ["Hosting & availability"],
+      "body": [
+        "The MCP service behind Agent Plaza runs on Cloudflare Workers' free tier. It may be affected by quotas, rate limits and platform availability, and stable or unlimited service is not guaranteed."
+      ]
     }
   }
 }

@@ -713,6 +713,12 @@
       "footnote": [
         "Les outils MCP s’exécutent à distance, hors de la sandbox locale de l’espace de travail, et chaque appel demande une confirmation."
       ]
+    },
+    "hostingNote": {
+      "title": ["Hébergement et disponibilité"],
+      "body": [
+        "Le service MCP utilisé par l’Agent Plaza fonctionne sur l’offre gratuite de Cloudflare Workers. Il peut être affecté par les quotas, la limitation de débit et la disponibilité de la plateforme ; une disponibilité stable ou illimitée n’est pas garantie."
+      ]
     }
   }
 }

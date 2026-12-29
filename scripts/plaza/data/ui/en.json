@@ -47,6 +47,10 @@
       "title": "Turn it on in Settings first",
       "body": "Official MCP is off by default. Open Settings → MCP, turn on Enable official MCP and choose UChat, then turn on Tool calling for the current model in Settings → Models. That makes the agents and tools below available.",
       "footnote": "MCP tools run remotely, outside the local workspace sandbox, and every call requires your confirmation."
+    },
+    "hostingNote": {
+      "title": "Hosting & availability",
+      "body": "The MCP service behind Agent Plaza runs on Cloudflare Workers' free tier. It may be affected by quotas, rate limits and platform availability, and stable or unlimited service is not guaranteed."
     }
   }
 }
