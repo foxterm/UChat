@@ -1,0 +1,802 @@
+{
+  "version": 1,
+  "agentCategories": [
+    {
+      "id": "code",
+      "icon": "📚"
+    },
+    {
+      "id": "cloud",
+      "icon": "☁️"
+    },
+    {
+      "id": "devops",
+      "icon": "🐳"
+    }
+  ],
+  "toolCategories": [
+    {
+      "id": "web",
+      "icon": "🌐"
+    },
+    {
+      "id": "network",
+      "icon": "🛰️"
+    },
+    {
+      "id": "data",
+      "icon": "🧾"
+    },
+    {
+      "id": "utility",
+      "icon": "🧮"
+    },
+    {
+      "id": "gateway",
+      "icon": "🔎"
+    }
+  ],
+  "agents": [
+    {
+      "id": "deepwiki",
+      "name": "DeepWiki",
+      "category": "code",
+      "icon": "📚",
+      "keywords": [
+        "github",
+        "repository",
+        "repo",
+        "codebase",
+        "code",
+        "source",
+        "wiki",
+        "docs",
+        "documentation",
+        "project"
+      ],
+      "kind": "upstream",
+      "upstreamUrl": "https://mcp.deepwiki.com/mcp"
+    },
+    {
+      "id": "microsoft_learn",
+      "name": "Microsoft Learn",
+      "category": "cloud",
+      "icon": "📘",
+      "keywords": [
+        "microsoft",
+        "azure",
+        "dotnet",
+        ".net",
+        "csharp",
+        "c#",
+        "learn",
+        "docs",
+        "documentation",
+        "official"
+      ],
+      "kind": "upstream",
+      "upstreamUrl": "https://learn.microsoft.com/api/mcp"
+    },
+    {
+      "id": "aws_knowledge",
+      "name": "AWS Knowledge",
+      "category": "cloud",
+      "icon": "☁️",
+      "keywords": [
+        "aws",
+        "amazon",
+        "s3",
+        "lambda",
+        "ec2",
+        "api",
+        "docs",
+        "documentation",
+        "cloud",
+        "service"
+      ],
+      "kind": "upstream",
+      "upstreamUrl": "https://knowledge-mcp.global.api.aws"
+    },
+    {
+      "id": "cloudflare_docs",
+      "name": "Cloudflare Docs",
+      "category": "cloud",
+      "icon": "⚡",
+      "keywords": [
+        "cloudflare",
+        "workers",
+        "kv",
+        "r2",
+        "d1",
+        "pages",
+        "cdn",
+        "docs",
+        "documentation",
+        "edge"
+      ],
+      "kind": "upstream",
+      "upstreamUrl": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    {
+      "id": "docker_docs",
+      "name": "Docker Docs",
+      "category": "devops",
+      "icon": "🐳",
+      "keywords": [
+        "docker",
+        "container",
+        "dockerfile",
+        "image",
+        "compose",
+        "docs",
+        "documentation"
+      ],
+      "kind": "upstream",
+      "upstreamUrl": "https://mcp-docs.docker.com/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "name": "uchat_mcp_fetch_url",
+      "baseName": "fetch_url",
+      "category": "web",
+      "keywords": [
+        "fetch",
+        "url",
+        "web",
+        "page",
+        "http",
+        "https",
+        "read",
+        "content",
+        "markdown",
+        "html",
+        "text",
+        "source",
+        "download",
+        "retrieve",
+        "link",
+        "site",
+        "网页",
+        "抓取",
+        "爬虫",
+        "scrape"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "max_chars",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_cache_fetch",
+      "baseName": "cache_fetch",
+      "category": "web",
+      "keywords": [
+        "cache",
+        "cached",
+        "fetch",
+        "url",
+        "web",
+        "page",
+        "content",
+        "repeat",
+        "store",
+        "缓存",
+        "网页",
+        "重复",
+        "reuse"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "max_chars",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "format",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "refresh",
+          "required": false,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_http_request",
+      "baseName": "http_request",
+      "category": "web",
+      "keywords": [
+        "http",
+        "https",
+        "api",
+        "request",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "header",
+        "headers",
+        "body",
+        "endpoint",
+        "请求",
+        "接口"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "method",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "headers",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "name": "body",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "include_headers",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "name": "max_chars",
+          "required": false,
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_html_to_markdown",
+      "baseName": "html_to_markdown",
+      "category": "web",
+      "keywords": [
+        "html",
+        "markdown",
+        "convert",
+        "conversion",
+        "md",
+        "transform",
+        "转换",
+        "网页"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "html",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "max_chars",
+          "required": false,
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_url_metadata",
+      "baseName": "url_metadata",
+      "category": "web",
+      "keywords": [
+        "url",
+        "metadata",
+        "title",
+        "description",
+        "preview",
+        "link",
+        "favicon",
+        "icon",
+        "image",
+        "og",
+        "site",
+        "page",
+        "headline",
+        "summary",
+        "card",
+        "page title",
+        "page description",
+        "page metadata",
+        "title and description",
+        "url metadata",
+        "link preview",
+        "元数据",
+        "标题",
+        "预览",
+        "opengraph"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_robots_sitemap",
+      "baseName": "robots_sitemap",
+      "category": "web",
+      "keywords": [
+        "robots",
+        "sitemap",
+        "robots.txt",
+        "crawl",
+        "index",
+        "site map",
+        "seo",
+        "discover",
+        "站点地图",
+        "爬取"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "max_urls",
+          "required": false,
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_rss_feed",
+      "baseName": "rss_feed",
+      "category": "web",
+      "keywords": [
+        "rss",
+        "atom",
+        "feed",
+        "news",
+        "blog",
+        "articles",
+        "updates",
+        "posts",
+        "subscribe",
+        "订阅",
+        "新闻",
+        "博客"
+      ],
+      "parameters": [
+        {
+          "name": "url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_clear_cache",
+      "baseName": "clear_cache",
+      "category": "web",
+      "keywords": [
+        "cache",
+        "clear",
+        "invalidate",
+        "purge",
+        "remove",
+        "reset",
+        "delete",
+        "缓存",
+        "清理",
+        "失效"
+      ],
+      "parameters": []
+    },
+    {
+      "name": "uchat_mcp_dns_lookup",
+      "baseName": "dns_lookup",
+      "category": "network",
+      "keywords": [
+        "dns",
+        "domain",
+        "ip",
+        "mx",
+        "txt",
+        "cname",
+        "aaaa",
+        "ns",
+        "soa",
+        "caa",
+        "resolve",
+        "lookup",
+        "record",
+        "records",
+        "域名",
+        "解析",
+        "记录",
+        "doh"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "required": false,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_rdap_lookup",
+      "baseName": "rdap_lookup",
+      "category": "network",
+      "keywords": [
+        "rdap",
+        "whois",
+        "domain",
+        "registrar",
+        "registration",
+        "expiration",
+        "expiry",
+        "nameserver",
+        "registered",
+        "owner",
+        "域名",
+        "注册"
+      ],
+      "parameters": [
+        {
+          "name": "domain",
+          "required": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_ip_info",
+      "baseName": "ip_info",
+      "category": "network",
+      "keywords": [
+        "ip",
+        "ip address",
+        "ipv4",
+        "ipv6",
+        "lookup",
+        "ip info",
+        "geo",
+        "geolocation",
+        "location",
+        "network",
+        "asn",
+        "isp",
+        "country",
+        "city",
+        "region",
+        "timezone",
+        "current ip",
+        "my ip",
+        "proxy",
+        "vpn",
+        "hosting",
+        "地理位置",
+        "运营商",
+        "归属地"
+      ],
+      "parameters": [
+        {
+          "name": "ip",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "version",
+          "required": false,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_request_info",
+      "baseName": "request_info",
+      "category": "network",
+      "keywords": [
+        "request",
+        "where",
+        "ip",
+        "country",
+        "city",
+        "region",
+        "location",
+        "asn",
+        "colo",
+        "geo",
+        "origin",
+        "network",
+        "provider",
+        "edge",
+        "边缘节点",
+        "请求",
+        "协议",
+        "metadata"
+      ],
+      "parameters": []
+    },
+    {
+      "name": "uchat_mcp_json_format",
+      "baseName": "json_format",
+      "category": "data",
+      "keywords": [
+        "json",
+        "format",
+        "pretty",
+        "minify",
+        "validate",
+        "beautify",
+        "prettify",
+        "校验",
+        "压缩",
+        "美化"
+      ],
+      "parameters": [
+        {
+          "name": "json",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "indent",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "name": "minify",
+          "required": false,
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_hash",
+      "baseName": "hash",
+      "category": "data",
+      "keywords": [
+        "hash",
+        "sha1",
+        "sha256",
+        "sha384",
+        "sha512",
+        "digest",
+        "checksum",
+        "sha",
+        "摘要",
+        "校验和"
+      ],
+      "parameters": [
+        {
+          "name": "text",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "algorithm",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "encoding",
+          "required": false,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_time_now",
+      "baseName": "time_now",
+      "category": "utility",
+      "keywords": [
+        "time",
+        "date",
+        "clock",
+        "now",
+        "weekday",
+        "timezone",
+        "current",
+        "calendar",
+        "today",
+        "日期",
+        "时间",
+        "时区"
+      ],
+      "parameters": [
+        {
+          "name": "time_zone",
+          "required": false,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_exchange_rate",
+      "baseName": "exchange_rate",
+      "category": "utility",
+      "keywords": [
+        "currency",
+        "exchange",
+        "exchange rate",
+        "rate",
+        "forex",
+        "fx",
+        "convert",
+        "conversion",
+        "money",
+        "usd",
+        "cny",
+        "eur",
+        "jpy",
+        "gbp",
+        "aud",
+        "cad",
+        "chf",
+        "hkd",
+        "rmb",
+        "yuan",
+        "dollar",
+        "euro",
+        "货币",
+        "换算",
+        "人民币"
+      ],
+      "parameters": [
+        {
+          "name": "from",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "to",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "name": "amount",
+          "required": false,
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_package_info",
+      "baseName": "package_info",
+      "category": "utility",
+      "keywords": [
+        "package",
+        "npm",
+        "pypi",
+        "crates",
+        "version",
+        "versions",
+        "dependency",
+        "dependencies",
+        "library",
+        "release",
+        "latest",
+        "software",
+        "依赖",
+        "版本"
+      ],
+      "parameters": [
+        {
+          "name": "ecosystem",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_search_tools",
+      "baseName": "search_tools",
+      "category": "gateway",
+      "keywords": [
+        "搜索",
+        "发现",
+        "discover",
+        "find",
+        "capability"
+      ],
+      "parameters": [
+        {
+          "name": "query",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_load_tool_group",
+      "baseName": "load_tool_group",
+      "category": "gateway",
+      "keywords": [
+        "工具组",
+        "加载",
+        "group",
+        "upstream",
+        "all"
+      ],
+      "parameters": [
+        {
+          "name": "group",
+          "required": true,
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "uchat_mcp_invoke_tool",
+      "baseName": "invoke_tool",
+      "category": "gateway",
+      "keywords": [
+        "执行",
+        "调用",
+        "execute",
+        "call"
+      ],
+      "parameters": [
+        {
+          "name": "name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "name": "arguments",
+          "required": false,
+          "type": "object"
+        }
+      ]
+    }
+  ]
+}

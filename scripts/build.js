@@ -10,6 +10,7 @@ const { minify } = require("html-minifier-terser");
 const { minify: terserMinify } = require("terser");
 const CleanCSS = require("clean-css");
 const { ROOT, readConfig } = require("./lib");
+const plaza = require("./plaza");
 
 const CFG = readConfig();
 const LANGS = Object.entries(CFG.langs); // [code, {dir,label,...}]
@@ -141,6 +142,11 @@ function renderPage(langCode, pageName) {
     defaultDir: CFG.langs[CFG.site.defaultLang].dir,
     htmlLang: lang.htmlLang,
   };
+
+  // Catalog pages get the localized provider / agent directory data.
+  if (cfg.plaza) {
+    locals.plaza = plaza.data(cfg.plaza, langCode);
+  }
 
   // 404 等非语言化页面不渲染语言切换器：语言目录下没有对应页面，会生成死链
   locals.langSwitcher = cfg.localized

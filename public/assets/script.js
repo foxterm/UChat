@@ -1,4 +1,4 @@
-/* uchat.cn 站点行为：区域显隐、动态版权年份、语言 / 全球站点切换提示 */
+/* uchat.cn 站点行为：区域显隐、动态版权年份、语言切换提示 */
 
 (function () {
   const isCnDomain = window.location.hostname.endsWith(".cn");
@@ -19,12 +19,10 @@
   });
 })();
 
-/* ===== 语言 / 全球站点切换提示条（JS 注入） ===== */
+/* ===== 语言切换提示条（JS 注入） ===== */
 (function () {
   const LS_KEY = "uchat.langPrompt.dismissed";
   const SS_KEY = "uchat.langPrompt.session";
-  const GLOBAL_BASE = "https://foxterm.app"; // UChat 在全球站的页面：/uchat
-  const GLOBAL_PATH = "/uchat";
 
   let dismissed = false;
   try {
@@ -34,8 +32,6 @@
     /* 隐私模式下 storage 不可用 */
   }
   if (dismissed) return;
-
-  const isCnDomain = window.location.hostname.endsWith(".cn");
 
   const COUNTRY_LANG = {
     CN: "/zh-hans/",
@@ -137,55 +133,6 @@
     },
   };
 
-  // 全球站点切换提示（按当前页面语言）：uchat.cn → foxterm.app/uchat
-  const SITE_COPY = {
-    en: {
-      msg: "You appear to be outside mainland China. The global site loads faster for you.",
-      go: "Go to the global site",
-    },
-    "zh-hans": {
-      msg: "检测到您位于中国大陆以外，切换到全球站点可以获得更好体验。",
-      go: "前往全球站点",
-    },
-    "zh-hant": {
-      msg: "偵測到您位於中國大陸以外，切換至全球站點可獲得更佳體驗。",
-      go: "前往全球站點",
-    },
-    ja: {
-      msg: "中国本土以外からアクセスしているようです。グローバルサイトの方が快適にご利用いただけます。",
-      go: "グローバルサイトへ",
-    },
-    de: {
-      msg: "Sie scheinen sich außerhalb des chinesischen Festlands zu befinden. Die globale Website lädt für Sie schneller.",
-      go: "Zur globalen Website",
-    },
-    ru: {
-      msg: "Похоже, вы находитесь за пределами материкового Китая. Глобальная версия работает быстрее.",
-      go: "На глобальный сайт",
-    },
-    es: {
-      msg: "Parece que estás fuera de China continental. La versión global del sitio va más rápido.",
-      go: "Ir a la versión global",
-    },
-    fr: {
-      msg: "Votre région semble située hors de Chine continentale. Le site mondial se chargera plus vite.",
-      go: "Aller au site mondial",
-    },
-    ko: {
-      msg: "중국 대륙 외 지역에 계신 것으로 보입니다. 글로벌 사이트가 더 빠르게 로딩됩니다.",
-      go: "글로벌 사이트로",
-    },
-    "pt-br": {
-      msg: "Parece que você está fora da China continental. O site global carrega mais rápido.",
-      go: "Ir para o site global",
-    },
-  };
-
-  function currentLangKey() {
-    const m = window.location.pathname.match(/^\/([a-z]{2}(?:-[a-z]{2,}))\//);
-    return m && COPY[m[1]] ? m[1] : "en";
-  }
-
   function createBanner() {
     const box = document.createElement("div");
     box.id = "lang-prompt";
@@ -270,12 +217,6 @@
     return targetPath + rest + search;
   }
 
-  // 本站语言 → 全球站：/zh-hans/ → https://foxterm.app/zh-hans/uchat
-  function buildGlobalUrl() {
-    const key = currentLangKey();
-    return GLOBAL_BASE + (key === "en" ? "" : "/" + key) + GLOBAL_PATH + "/";
-  }
-
   async function init() {
     let cc = null;
     try {
@@ -314,13 +255,7 @@
       return;
     }
 
-    // 2) 语言已匹配、访客推荐语言为英文且仍在中国域名：建议切换到全球站
-    if (isCnDomain && cc !== "CN" && targetPath === "/") {
-      const key = currentLangKey();
-      const site = SITE_COPY[key];
-      const box = createBanner();
-      showBanner(box, site.msg, site.go, buildGlobalUrl(), COPY[key]);
-    }
+    // 2) 语言已匹配：无需再提示
   }
 
   init();

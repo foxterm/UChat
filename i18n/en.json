@@ -23,7 +23,7 @@
         ["Security Intel"]
       ],
       "icp": ["蜀ICP备2024075062号"],
-      "mirror": ["This site:", " | Global:", "uchat.cn", "foxterm.app/uchat"],
+      "mirror": ["This site:", "uchat.cn"],
       "badges": [
         {
           "alt": "Apple Signed"
@@ -67,7 +67,9 @@
         ["Providers"],
         ["Pricing"],
         ["FAQ"],
-        ["FoxTerm"]
+        ["FoxTerm"],
+        ["Models"],
+        ["Agents"]
       ],
       "langAria": "Language",
       "langCurrent": ["English"],
@@ -292,7 +294,7 @@
         ["Security Intel"]
       ],
       "icp": ["蜀ICP备2024075062号"],
-      "mirror": ["This site:", " | Global:", "uchat.cn", "foxterm.app/uchat"],
+      "mirror": ["This site:", "uchat.cn"],
       "badges": [
         {
           "alt": "Apple Signed"
@@ -444,6 +446,215 @@
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "UChat AI app icon",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI is a free, 100% native AI agent for Mac, iPhone and iPad. Bring your own key, then let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell, no account, no telemetry. 28+ model providers with native adapters.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+    },
+    "models": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Model Plaza · UChat AI",
+      "description": "Every model provider UChat AI supports natively, with default endpoints, protocols, and API key variables.",
+      "keywords": "UChat AI, native AI agent, macOS AI app, iOS AI agent, OpenAI client, Anthropic client, Gemini client, DeepSeek, OpenRouter, Ollama, local LLM, bring your own key, AI agent, workspace agent, on-device vision, speech transcription, AI chat app, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "English",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "en_US",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "Model Plaza · UChat AI",
+      "og:description": "Every model provider UChat AI supports natively, with default endpoints, protocols, and API key variables.",
+      "og:url": "https://uchat.cn/models",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "UChat AI app icon",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Model Plaza · UChat AI",
+      "twitter:description": "Every model provider UChat AI supports natively, with default endpoints, protocols, and API key variables.",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "UChat AI app icon",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Model Plaza · UChat AI\",\"description\":\"Every model provider UChat AI supports natively, with default endpoints, protocols, and API key variables.\",\"url\":\"https://uchat.cn/models\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
+    },
+    "agents": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Agent Plaza · UChat AI",
+      "description": "Browse the agents and built-in tools available in UChat AI, organized by category.",
+      "keywords": "UChat AI, native AI agent, macOS AI app, iOS AI agent, OpenAI client, Anthropic client, Gemini client, DeepSeek, OpenRouter, Ollama, local LLM, bring your own key, AI agent, workspace agent, on-device vision, speech transcription, AI chat app, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "English",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "en_US",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "Agent Plaza · UChat AI",
+      "og:description": "Browse the agents and built-in tools available in UChat AI, organized by category.",
+      "og:url": "https://uchat.cn/agents",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "UChat AI app icon",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Agent Plaza · UChat AI",
+      "twitter:description": "Browse the agents and built-in tools available in UChat AI, organized by category.",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "UChat AI app icon",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Agent Plaza · UChat AI\",\"description\":\"Browse the agents and built-in tools available in UChat AI, organized by category.\",\"url\":\"https://uchat.cn/agents\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     }
+  },
+  "models": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["Features"],
+        ["Tools"],
+        ["Providers"],
+        ["Pricing"],
+        ["FAQ"],
+        ["FoxTerm"],
+        ["Models"],
+        ["Agents"]
+      ],
+      "langAria": "Language",
+      "langCurrent": ["English"],
+      "getApp": ["Download"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["About"],
+        ["Contact Us"],
+        ["Privacy Policy"],
+        ["Terms of Service"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["This site:", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Apple Signed"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["MODEL PROVIDERS"],
+    "title": ["Model Plaza"],
+    "lede": [
+      "Every model provider UChat AI supports natively, with default endpoints, protocols, and API key variables."
+    ],
+    "searchPlaceholder": ["Search model providers…"],
+    "all": ["All"],
+    "stats": {
+      "providers": ["Model providers"],
+      "categories": ["Categories"],
+      "protocols": ["Protocols"],
+      "local": ["Local & on-device"]
+    },
+    "sectionTitle": ["Model Providers"],
+    "sectionLede": [
+      "Browse by type. Search by provider, endpoint, protocol, or API key variable."
+    ],
+    "labels": {
+      "endpoint": ["Endpoint"],
+      "apiKey": ["API Key"],
+      "modelId": ["Model ID"],
+      "noApiKey": ["No API key required"],
+      "protocols": ["Protocols"]
+    },
+    "empty": ["No model providers match. Try another keyword or category."]
+  },
+  "agents": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["Features"],
+        ["Tools"],
+        ["Providers"],
+        ["Pricing"],
+        ["FAQ"],
+        ["FoxTerm"],
+        ["Models"],
+        ["Agents"]
+      ],
+      "langAria": "Language",
+      "langCurrent": ["English"],
+      "getApp": ["Download"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["About"],
+        ["Contact Us"],
+        ["Privacy Policy"],
+        ["Terms of Service"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["This site:", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Apple Signed"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["CAPABILITY DIRECTORY"],
+    "title": ["Agent Plaza"],
+    "lede": [
+      "Browse the agents and built-in tools available in UChat AI, organized by category."
+    ],
+    "searchPlaceholder": ["Search agents or tools…"],
+    "all": ["All"],
+    "stats": {
+      "agents": ["Agents"],
+      "tools": ["Tools"],
+      "categories": ["Categories"]
+    },
+    "agentsTitle": ["Agents"],
+    "agentsLede": ["Documentation and knowledge agents available in UChat AI."],
+    "toolsTitle": ["Tools"],
+    "toolsLede": [
+      "Built-in tools implemented by the UChat AI gateway, grouped by purpose."
+    ],
+    "labels": {
+      "params": ["Params"],
+      "noParams": ["No parameters"],
+      "upstream": ["Upstream"]
+    },
+    "empty": ["No agents or tools match. Try another keyword or category."]
   }
 }

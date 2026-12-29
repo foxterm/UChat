@@ -20,7 +20,9 @@
         ["Provedores"],
         ["Preços"],
         ["FAQ"],
-        ["FoxTerm"]
+        ["FoxTerm"],
+        ["Modelos"],
+        ["Agentes"]
       ],
       "langAria": "Idioma",
       "langCurrent": ["Português (Brasil)"],
@@ -248,7 +250,7 @@
         ["Security Intel"]
       ],
       "icp": ["蜀ICP备2024075062号"],
-      "mirror": ["Este site:", " | Global:", "uchat.cn", "foxterm.app/uchat"],
+      "mirror": ["Este site:", "uchat.cn"],
       "badges": [
         {
           "alt": "Assinado pela Apple"
@@ -402,6 +404,221 @@
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "Ícone do app UChat AI",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"O UChat AI é um agente de IA gratuito e 100% nativo para Mac, iPhone e iPad. Use sua própria chave e deixe que ele trabalhe com arquivos, Git, web, PDFs, imagens, áudio e memória — dentro de um sandbox em que a aprovação vem primeiro. Sem shell, sem conta, sem telemetria. 28+ provedores de modelos com adaptadores nativos.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/pt-br/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+    },
+    "models": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Central de Modelos · UChat AI",
+      "description": "Todos os provedores de modelos suportados nativamente pelo UChat AI, com endpoints padrão, protocolos e variáveis de chave de API.",
+      "keywords": "UChat AI, agente de IA nativo, app de IA para macOS, agente de IA para iOS, cliente OpenAI, cliente Anthropic, Gemini, DeepSeek, OpenRouter, Ollama, LLM local, chave API própria, agente de IA, agente com espaço de trabalho, visão no dispositivo, transcrição de voz, app de chat com IA, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "Português (Brasil)",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "pt_BR",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "Central de Modelos · UChat AI",
+      "og:description": "Todos os provedores de modelos suportados nativamente pelo UChat AI, com endpoints padrão, protocolos e variáveis de chave de API.",
+      "og:url": "https://uchat.cn/pt-br/models",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "Ícone do app UChat AI",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Central de Modelos · UChat AI",
+      "twitter:description": "Todos os provedores de modelos suportados nativamente pelo UChat AI, com endpoints padrão, protocolos e variáveis de chave de API.",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "Ícone do app UChat AI",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Central de Modelos · UChat AI\",\"description\":\"Todos os provedores de modelos suportados nativamente pelo UChat AI, com endpoints padrão, protocolos e variáveis de chave de API.\",\"url\":\"https://uchat.cn/pt-br/models\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
+    },
+    "agents": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Central de Agentes · UChat AI",
+      "description": "Explore os agentes e ferramentas integradas disponíveis no UChat AI, organizados por categoria.",
+      "keywords": "UChat AI, agente de IA nativo, app de IA para macOS, agente de IA para iOS, cliente OpenAI, cliente Anthropic, Gemini, DeepSeek, OpenRouter, Ollama, LLM local, chave API própria, agente de IA, agente com espaço de trabalho, visão no dispositivo, transcrição de voz, app de chat com IA, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "Português (Brasil)",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "pt_BR",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "Central de Agentes · UChat AI",
+      "og:description": "Explore os agentes e ferramentas integradas disponíveis no UChat AI, organizados por categoria.",
+      "og:url": "https://uchat.cn/pt-br/agents",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "Ícone do app UChat AI",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Central de Agentes · UChat AI",
+      "twitter:description": "Explore os agentes e ferramentas integradas disponíveis no UChat AI, organizados por categoria.",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "Ícone do app UChat AI",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Central de Agentes · UChat AI\",\"description\":\"Explore os agentes e ferramentas integradas disponíveis no UChat AI, organizados por categoria.\",\"url\":\"https://uchat.cn/pt-br/agents\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     }
+  },
+  "models": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["Recursos"],
+        ["Ferramentas"],
+        ["Provedores"],
+        ["Preços"],
+        ["FAQ"],
+        ["FoxTerm"],
+        ["Modelos"],
+        ["Agentes"]
+      ],
+      "langAria": "Idioma",
+      "langCurrent": ["Português (Brasil)"],
+      "getApp": ["Baixar"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["Sobre"],
+        ["Fale Conosco"],
+        ["Política de Privacidade"],
+        ["Termos de Serviço"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["Este site:", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Assinado pela Apple"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["PROVEDORES DE MODELOS"],
+    "title": ["Central de Modelos"],
+    "lede": [
+      "Todos os provedores de modelos suportados nativamente pelo UChat AI, com endpoints padrão, protocolos e variáveis de chave de API."
+    ],
+    "searchPlaceholder": ["Buscar provedores de modelos…"],
+    "all": ["Todos"],
+    "stats": {
+      "providers": ["Provedores de modelos"],
+      "categories": ["Categorias"],
+      "protocols": ["Protocolos"],
+      "local": ["Local e no dispositivo"]
+    },
+    "sectionTitle": ["Provedores de modelos"],
+    "sectionLede": [
+      "Navegue por tipo. Busque por provedor, endpoint, protocolo ou variável de chave de API."
+    ],
+    "labels": {
+      "endpoint": ["Endpoint"],
+      "apiKey": ["Chave de API"],
+      "modelId": ["ID do modelo"],
+      "noApiKey": ["Não requer chave de API"],
+      "protocols": ["Protocolos"]
+    },
+    "empty": [
+      "Nenhum provedor de modelos encontrado. Tente outra palavra-chave ou categoria."
+    ]
+  },
+  "agents": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["Recursos"],
+        ["Ferramentas"],
+        ["Provedores"],
+        ["Preços"],
+        ["FAQ"],
+        ["FoxTerm"],
+        ["Modelos"],
+        ["Agentes"]
+      ],
+      "langAria": "Idioma",
+      "langCurrent": ["Português (Brasil)"],
+      "getApp": ["Baixar"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["Sobre"],
+        ["Fale Conosco"],
+        ["Política de Privacidade"],
+        ["Termos de Serviço"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["Este site:", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Assinado pela Apple"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["CATÁLOGO DE CAPACIDADES"],
+    "title": ["Central de Agentes"],
+    "lede": [
+      "Explore os agentes e ferramentas integradas disponíveis no UChat AI, organizados por categoria."
+    ],
+    "searchPlaceholder": ["Buscar agentes ou ferramentas…"],
+    "all": ["Todos"],
+    "stats": {
+      "agents": ["Agentes"],
+      "tools": ["Ferramentas"],
+      "categories": ["Categorias"]
+    },
+    "agentsTitle": ["Agentes"],
+    "agentsLede": [
+      "Agentes de documentação e conhecimento disponíveis no UChat AI."
+    ],
+    "toolsTitle": ["Ferramentas"],
+    "toolsLede": [
+      "Ferramentas integradas do gateway do UChat AI, agrupadas por finalidade."
+    ],
+    "labels": {
+      "params": ["Parâmetros"],
+      "noParams": ["Sem parâmetros"],
+      "upstream": ["Upstream"]
+    },
+    "empty": [
+      "Nenhum agente ou ferramenta encontrado. Tente outra palavra-chave ou categoria."
+    ]
   }
 }

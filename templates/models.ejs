@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="<%- htmlLang %>" class="dark scroll-smooth">
+  <%- head %>
+
+  <body
+    class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden"
+  >
+    <%- background %>
+
+    <!-- Navigation -->
+    <%- nav %>
+
+    <main>
+      <!-- Hero -->
+      <section
+        class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-8 sm:pb-12 relative z-10 text-center"
+      >
+        <div
+          class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono font-medium mb-6 sm:mb-8"
+        >
+          <%= t["badge.0"] %>
+        </div>
+        <h1
+          class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-[1.15]"
+        >
+          <span class="ai-gradient-text"><%= t["title.0"] %></span>
+        </h1>
+        <p
+          class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+        >
+          <%= t["lede.0"] %>
+        </p>
+      </section>
+
+      <!-- Stats -->
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.providers %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.providers.0"] %>
+            </div>
+          </div>
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.categories %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.categories.0"] %>
+            </div>
+          </div>
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.protocols %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.protocols.0"] %>
+            </div>
+          </div>
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.local %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.local.0"] %>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-12 relative z-10">
+        <div
+          class="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl"
+        >
+          <div class="relative max-w-xl mb-4">
+            <svg
+              class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input
+              data-plaza-search
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="<%= t['searchPlaceholder.0'] %>"
+              aria-label="<%= t['searchPlaceholder.0'] %>"
+              class="w-full h-11 pl-10 pr-4 rounded-xl bg-zinc-950/60 border border-zinc-800 text-sm text-white placeholder:text-zinc-500 focus:border-sky-500/50 focus:outline-none focus:ring-1 focus:ring-sky-500/30 transition-colors"
+            />
+          </div>
+          <div class="flex flex-wrap gap-2" data-plaza-chips="providers">
+            <button
+              type="button"
+              data-value="all"
+              aria-pressed="true"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+            >
+              <span><%= t["all.0"] %></span>
+              <span class="opacity-60"><%= plaza.providers.length %></span>
+            </button>
+            <% for (const category of plaza.categories) { %>
+            <button
+              type="button"
+              data-value="<%= category.id %>"
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+            >
+              <span aria-hidden="true"><%= category.icon %></span>
+              <span><%= category.title %></span>
+              <span class="opacity-60"><%= category.count %></span>
+            </button>
+            <% } %>
+          </div>
+        </div>
+      </section>
+
+      <!-- Providers -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24 relative z-10">
+        <div class="text-center mb-8 sm:mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3">
+            <%= t["sectionTitle.0"] %>
+          </h2>
+          <p
+            class="text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+          >
+            <%= t["sectionLede.0"] %>
+          </p>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          <% for (const provider of plaza.providers) { %>
+          <article
+            data-plaza-card="providers"
+            data-category="<%= provider.category %>"
+            data-search="<%= provider.searchText %>"
+            class="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl hover:border-sky-500/40 transition-all duration-300 flex flex-col"
+          >
+            <div class="flex items-start gap-3 mb-3">
+              <div
+                class="w-10 h-10 flex-shrink-0 rounded-xl bg-zinc-950/60 border border-white/5 flex items-center justify-center text-sky-400 text-2xl overflow-hidden"
+              >
+                <% if (provider.iconSvg) { %> <%- provider.iconSvg %> <% } else { %>
+                <span class="text-lg"><%= provider.icon %></span>
+                <% } %>
+              </div>
+              <div class="min-w-0">
+                <div
+                  class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1"
+                >
+                  <%= provider.categoryTitle %>
+                </div>
+                <h3 class="font-bold text-white text-sm">
+                  <%= provider.name %>
+                </h3>
+              </div>
+            </div>
+
+            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+              <%= provider.description %>
+            </p>
+
+            <div class="space-y-2 mt-auto">
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span
+                  class="text-[10px] font-mono uppercase tracking-widest text-zinc-500"
+                  ><%= t["labels.endpoint.0"] %></span
+                >
+                <% if (provider.baseUrl) { %>
+                <code
+                  class="text-[10px] font-mono text-zinc-300 bg-zinc-950/60 border border-zinc-800 rounded px-1.5 py-0.5 break-all"
+                  ><%= provider.baseUrl %></code
+                >
+                <% } else { %>
+                <span class="text-[11px] text-zinc-400"
+                  ><%= provider.endpointNote %></span
+                >
+                <% } %>
+              </div>
+
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span
+                  class="text-[10px] font-mono uppercase tracking-widest text-zinc-500"
+                  ><%= t["labels.apiKey.0"] %></span
+                >
+                <% if (provider.apiKeyEnv) { %>
+                <code
+                  class="text-[10px] font-mono text-zinc-300 bg-zinc-950/60 border border-zinc-800 rounded px-1.5 py-0.5 break-all"
+                  ><%= provider.apiKeyEnv %></code
+                >
+                <% } else { %>
+                <span class="text-[11px] text-zinc-400"
+                  ><%= t["labels.noApiKey.0"] %></span
+                >
+                <% } %>
+              </div>
+
+              <% if (provider.fixedModelId) { %>
+              <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span
+                  class="text-[10px] font-mono uppercase tracking-widest text-zinc-500"
+                  ><%= t["labels.modelId.0"] %></span
+                >
+                <code
+                  class="text-[10px] font-mono text-zinc-300 bg-zinc-950/60 border border-zinc-800 rounded px-1.5 py-0.5 break-all"
+                  ><%= provider.fixedModelId %></code
+                >
+              </div>
+              <% } %>
+
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span
+                  class="text-[10px] font-mono uppercase tracking-widest text-zinc-500"
+                  ><%= t["labels.protocols.0"] %></span
+                >
+                <% for (const protocol of provider.protocols) { %>
+                <span
+                  class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 text-sky-300"
+                  ><%= protocol %></span
+                >
+                <% } %>
+              </div>
+            </div>
+          </article>
+          <% } %>
+        </div>
+
+        <p
+          data-plaza-empty
+          hidden
+          class="text-center text-sm text-zinc-500 mt-10"
+        >
+          <%= t["empty.0"] %>
+        </p>
+      </section>
+    </main>
+
+    <%- footer %>
+
+    <script src="/assets/script.js" charset="utf-8"></script>
+    <script src="/assets/plaza.js" charset="utf-8"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "モデルプロバイダー",
+    "title": "モデルプラザ",
+    "lede": "UChat AI がネイティブ対応するすべてのモデルプロバイダーを、既定のエンドポイント、プロトコル、API キーの環境変数とあわせて紹介。",
+    "searchPlaceholder": "モデルプロバイダーを検索…",
+    "all": "すべて",
+    "stats": {
+      "providers": "モデルプロバイダー",
+      "categories": "カテゴリ",
+      "protocols": "プロトコル",
+      "local": "ローカルとオンデバイス"
+    },
+    "sectionTitle": "モデルプロバイダー",
+    "sectionLede": "タイプ別に閲覧できます。プロバイダー、エンドポイント、プロトコル、API キーの環境変数で検索も可能です。",
+    "labels": {
+      "endpoint": "エンドポイント",
+      "apiKey": "API キー",
+      "modelId": "モデル ID",
+      "noApiKey": "API キー不要",
+      "protocols": "プロトコル"
+    },
+    "empty": "一致するモデルプロバイダーがありません。別のキーワードやカテゴリでお試しください。"
+  },
+  "agents": {
+    "badge": "機能ディレクトリ",
+    "title": "エージェントプラザ",
+    "lede": "UChat AI で使えるエージェントと内蔵ツールを、カテゴリ別に紹介。",
+    "searchPlaceholder": "エージェントやツールを検索…",
+    "all": "すべて",
+    "stats": {
+      "agents": "エージェント",
+      "tools": "ツール",
+      "categories": "カテゴリ"
+    },
+    "agentsTitle": "エージェント",
+    "agentsLede": "UChat AI で使える、ドキュメントと知識を検索するエージェント。",
+    "toolsTitle": "ツール",
+    "toolsLede": "UChat AI ゲートウェイが実装する内蔵ツールを、用途別に紹介。",
+    "labels": {
+      "params": "パラメータ",
+      "noParams": "パラメータなし",
+      "upstream": "上流"
+    },
+    "empty": "一致するエージェントやツールがありません。別のキーワードやカテゴリでお試しください。"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "モデルラボ",
+        "description": "主要モデルラボの公式 API。"
+      },
+      "cloud": {
+        "title": "クラウドと推論",
+        "description": "クラウドプロバイダーとホスト型推論プラットフォーム。"
+      },
+      "gateway": {
+        "title": "ルーターとゲートウェイ",
+        "description": "複数のモデルを束ねるルーターとゲートウェイ。"
+      },
+      "local": {
+        "title": "ローカルとオンデバイス",
+        "description": "ローカルまたはデバイス上で動くモデル。"
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "OpenAI 公式モデル。Responses と Chat Completions に対応。"
+      },
+      "anthropic": {
+        "description": "Anthropic Claude モデル。ネイティブの Messages API を使用。"
+      },
+      "google": {
+        "description": "Google Gemini モデル。Gemini と Interactions プロトコルに対応。"
+      },
+      "xai": {
+        "description": "xAI Grok モデル。Responses と Chat プロトコルに対応。"
+      },
+      "meta": {
+        "description": "Meta モデル。Responses と Chat プロトコルに対応。"
+      },
+      "mistral": {
+        "description": "Mistral AI モデル。OpenAI 互換の Chat Completions で接続。"
+      },
+      "cohere": {
+        "description": "Cohere Command モデル。Cohere Chat プロトコルを使用。"
+      },
+      "perplexity": {
+        "description": "Web 情報に基づく回答を返す Perplexity モデル。OpenAI 互換。"
+      },
+      "deepseek": {
+        "description": "DeepSeek モデル。OpenAI 互換の Chat Completions で接続。"
+      },
+      "moonshot": {
+        "description": "Moonshot / Kimi モデル。OpenAI 互換。"
+      },
+      "alibaba": {
+        "description": "Alibaba Cloud Model Studio / Qwen モデル。OpenAI 互換モードで接続。"
+      },
+      "sarvam": {
+        "description": "インドの言語に対応した Sarvam AI モデル。OpenAI 互換。"
+      },
+      "azure": {
+        "description": "Azure OpenAI デプロイメント。Azure OpenAI プロトコルとリソースエンドポイント経由で接続。",
+        "endpointNote": "Azure リソースで設定"
+      },
+      "google.vertex": {
+        "description": "Google Vertex AI 上の Gemini モデル。Vertex プロトコルを使用。",
+        "endpointNote": "Google Cloud プロジェクトで設定"
+      },
+      "bedrock": {
+        "description": "Amazon Bedrock モデル。Converse と Mantle プロトコルに対応。",
+        "endpointNote": "AWS リージョンで設定"
+      },
+      "groq": {
+        "description": "Groq の高速推論。OpenAI 互換の Chat Completions に対応。"
+      },
+      "togetherai": {
+        "description": "Together AI のホスト型モデル。OpenAI 互換。"
+      },
+      "fireworks": {
+        "description": "Fireworks AI の推論。OpenAI 互換の Chat Completions に対応。"
+      },
+      "cerebras": {
+        "description": "Cerebras の高速推論。OpenAI 互換。"
+      },
+      "deepinfra": {
+        "description": "DeepInfra の推論。OpenAI 互換の Chat Completions に対応。"
+      },
+      "baseten": {
+        "description": "Baseten のモデルデプロイメント。OpenAI 互換。"
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers。OpenAI Responses に対応。"
+      },
+      "openrouter": {
+        "description": "多くのプロバイダーのモデルを集約する OpenRouter。OpenAI 互換。"
+      },
+      "vercel": {
+        "description": "Vercel v0 モデル。OpenAI 互換。"
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway。OpenAI 互換。"
+      },
+      "ollama": {
+        "description": "ローカルの Ollama ランタイム。OpenAI 互換エンドポイントを備えます。"
+      },
+      "lmstudio": {
+        "description": "ローカルの LM Studio。OpenAI 互換エンドポイントを備えます。"
+      },
+      "apple": {
+        "description": "デバイス上で動く Apple Foundation Models。API キーは不要。",
+        "endpointNote": "デバイス上で動作、エンドポイント不要"
+      }
+    }
+  },
+  "agents": {
+    "agentCategories": {
+      "code": {
+        "title": "コードとオープンソース",
+        "description": "コードリポジトリ、プロジェクトドキュメント、オープンソースに関する知識。"
+      },
+      "cloud": {
+        "title": "クラウドとプラットフォーム",
+        "description": "クラウドサービスと開発プラットフォームの公式ドキュメント。"
+      },
+      "devops": {
+        "title": "コンテナと DevOps",
+        "description": "コンテナ、イメージ、デプロイツールのドキュメント。"
+      }
+    },
+    "toolCategories": {
+      "web": {
+        "title": "Web とコンテンツ",
+        "description": "ページを取得し、リクエストを送り、コンテンツを抽出。"
+      },
+      "network": {
+        "title": "ネットワークと DNS",
+        "description": "DNS、ドメイン、IP、リクエストのコンテキストを調べる。"
+      },
+      "data": {
+        "title": "データとテキスト",
+        "description": "テキストデータの検証、整形、ハッシュ計算。"
+      },
+      "utility": {
+        "title": "ユーティリティ",
+        "description": "時刻、為替レート、パッケージなど、日常的な調べもの。"
+      },
+      "gateway": {
+        "title": "ゲートウェイと探索",
+        "description": "検索モードでゲートウェイツールを見つけて実行。"
+      }
+    },
+    "agents": {
+      "deepwiki": {
+        "title": "DeepWiki",
+        "description": "任意の GitHub リポジトリのコードとドキュメントを検索。"
+      },
+      "microsoft_learn": {
+        "title": "Microsoft Learn",
+        "description": "Azure、.NET、C#、Microsoft 365 などに関する Microsoft の公式ドキュメントを検索。"
+      },
+      "aws_knowledge": {
+        "title": "AWS ナレッジ",
+        "description": "AWS のサービス、API、アーキテクチャに関する公式ナレッジを検索。"
+      },
+      "cloudflare_docs": {
+        "title": "Cloudflare ドキュメント",
+        "description": "Workers、KV、R2、D1、Pages、エッジネットワークに関する Cloudflare 公式ドキュメントを検索。"
+      },
+      "docker_docs": {
+        "title": "Docker ドキュメント",
+        "description": "コンテナ、イメージ、Dockerfile、Compose に関する Docker 公式ドキュメントを検索。"
+      }
+    },
+    "tools": {
+      "uchat_mcp_fetch_url": {
+        "title": "URL 取得",
+        "description": "任意の HTTP(S) ページをテキスト、Markdown、生の HTML として取得。"
+      },
+      "uchat_mcp_cache_fetch": {
+        "title": "キャッシュ付き取得",
+        "description": "ページを 10 分間キャッシュして取得。繰り返しの読み込みに便利です。"
+      },
+      "uchat_mcp_http_request": {
+        "title": "HTTP リクエスト",
+        "description": "カスタム HTTP リクエストを送信し、ステータス、ヘッダー、本文テキストを取得。"
+      },
+      "uchat_mcp_html_to_markdown": {
+        "title": "HTML → Markdown",
+        "description": "HTML ソースまたは Web ページを Markdown に変換。"
+      },
+      "uchat_mcp_url_metadata": {
+        "title": "URL メタデータ",
+        "description": "ページのタイトル、説明、canonical URL、画像、favicon を抽出。"
+      },
+      "uchat_mcp_robots_sitemap": {
+        "title": "robots.txt とサイトマップ",
+        "description": "robots.txt とサイトマップを調べ、クロール可能なパスを見つける。"
+      },
+      "uchat_mcp_rss_feed": {
+        "title": "RSS フィード",
+        "description": "RSS または Atom フィードのタイトル、リンク、最新の項目を読む。"
+      },
+      "uchat_mcp_clear_cache": {
+        "title": "キャッシュ削除",
+        "description": "キャッシュされたページと上流ドキュメントツールの結果を削除。"
+      },
+      "uchat_mcp_dns_lookup": {
+        "title": "DNS ルックアップ",
+        "description": "Cloudflare DNS-over-HTTPS で DNS レコードを検索。"
+      },
+      "uchat_mcp_rdap_lookup": {
+        "title": "RDAP ルックアップ",
+        "description": "RDAP でドメインの登録情報と状態を検索。"
+      },
+      "uchat_mcp_ip_info": {
+        "title": "IP 情報",
+        "description": "IP の位置情報、ASN/ISP、タイムゾーン、セキュリティフラグを調べる。"
+      },
+      "uchat_mcp_request_info": {
+        "title": "リクエスト情報",
+        "description": "この MCP リクエストのエッジメタデータ（国、都市、ASN、プロトコル）を返す。"
+      },
+      "uchat_mcp_json_format": {
+        "title": "JSON 整形",
+        "description": "JSON を検証し、整形または圧縮して出力。"
+      },
+      "uchat_mcp_hash": {
+        "title": "ハッシュ計算",
+        "description": "テキストを SHA-1、SHA-256、SHA-384、SHA-512 のいずれかでハッシュ化。"
+      },
+      "uchat_mcp_time_now": {
+        "title": "現在時刻",
+        "description": "現在の日付、時刻、曜日、タイムゾーンを取得。"
+      },
+      "uchat_mcp_exchange_rate": {
+        "title": "為替レート",
+        "description": "為替レートを取得。既定の通貨ペアは USD/CNY。"
+      },
+      "uchat_mcp_package_info": {
+        "title": "パッケージ情報",
+        "description": "npm、PyPI、crates.io からパッケージのメタデータを取得。"
+      },
+      "uchat_mcp_search_tools": {
+        "title": "ツール検索",
+        "description": "英語のキーワードでゲートウェイツールを検索し、一致するツールをスキーマ付きで返す。"
+      },
+      "uchat_mcp_load_tool_group": {
+        "title": "ツールグループ読み込み",
+        "description": "グループ内のすべてのツール（all、local、docs、または上流）を読み込む。"
+      },
+      "uchat_mcp_invoke_tool": {
+        "title": "ツール実行",
+        "description": "検索または読み込みで見つかったツールを実行。"
+      }
+    }
+  }
+}

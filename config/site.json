@@ -13,7 +13,7 @@
       "input": "input.css",
       "output": "assets/tailwind.min.css"
     },
-    "minifyJs": ["assets/script.js"],
+    "minifyJs": ["assets/script.js", "assets/plaza.js"],
     "minifyCss": ["assets/style.css"]
   },
   "meta": {
@@ -105,20 +105,40 @@
     }
   },
   "pages": {
-    "index": {
-      "path": "/",
-      "changefreq": "weekly",
-      "priority": 0.9,
-      "enPriority": 1.0,
-      "sitemap": true,
-      "localized": true,
-      "nav": "index"
-    },
     "404": {
       "path": "/404",
       "sitemap": false,
       "localized": false,
       "nav": "home"
+    },
+    "index": {
+      "path": "/",
+      "changefreq": "weekly",
+      "priority": 0.9,
+      "enPriority": 1,
+      "sitemap": true,
+      "localized": true,
+      "nav": "index"
+    },
+    "models": {
+      "path": "/models",
+      "changefreq": "weekly",
+      "priority": 0.7,
+      "enPriority": 0.8,
+      "sitemap": true,
+      "localized": true,
+      "nav": "plaza",
+      "plaza": "models"
+    },
+    "agents": {
+      "path": "/agents",
+      "changefreq": "weekly",
+      "priority": 0.7,
+      "enPriority": 0.8,
+      "sitemap": true,
+      "localized": true,
+      "nav": "plaza",
+      "plaza": "agents"
     }
   },
   "nav": {
@@ -144,10 +164,52 @@
         },
         {
           "href": "https://foxterm.app/"
+        },
+        {
+          "href": "/models"
+        },
+        {
+          "href": "/agents"
         }
       ],
       "cta": {
         "href": "#download",
+        "labelKey": "nav.getApp.0",
+        "style": "index"
+      }
+    },
+    "plaza": {
+      "container": "max-w-5xl",
+      "logoSize": "text-2xl",
+      "logoImage": "/assets/uchat-ai.png",
+      "links": [
+        {
+          "href": "/#features"
+        },
+        {
+          "href": "/#tools"
+        },
+        {
+          "href": "/#providers"
+        },
+        {
+          "href": "/#pricing"
+        },
+        {
+          "href": "/#faq"
+        },
+        {
+          "href": "https://foxterm.app/"
+        },
+        {
+          "href": "/models"
+        },
+        {
+          "href": "/agents"
+        }
+      ],
+      "cta": {
+        "href": "/#download",
         "labelKey": "nav.getApp.0",
         "style": "index"
       }

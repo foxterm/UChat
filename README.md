@@ -2,12 +2,13 @@
 
 Read this in other languages: [English](README.md) | [简体中文](README_CN.md)
 
-Static source of <https://uchat.cn> — the standalone UChat AI product landing page,
-split out of the FoxTerm marketing site. Everything is generated: EJS templates ×
-per-language JSON packs → minified multilingual HTML in `out/`.
+Static source of <https://uchat.cn> — the standalone UChat AI product site, including
+the landing page and the model / agent plazas, split out of the FoxTerm marketing site.
+Everything is generated: EJS templates × per-language JSON packs → minified multilingual
+HTML in `out/`.
 
-UChat AI is a 100% native AI chat app for macOS, iPhone and iPad. This repo only
-hosts the landing page. Privacy Policy, Terms of Service, About and Contact stay on
+UChat AI is a 100% native AI chat app for macOS, iPhone and iPad. This repo hosts the
+landing page, `/models` and `/agents`. Privacy Policy, Terms of Service, About and Contact stay on
 <https://foxterm.app> (joint FoxTerm + UChat documents) and are linked externally —
 there are no legal pages in this repo, and `npm run check` fails if a dead internal
 link to one appears.
@@ -40,22 +41,35 @@ flowchart LR
   css[input.css] --> tw[Tailwind CLI] --> out
   pub[public/ assets, favicon, llms.txt] --> out
   out --> edge[Tencent EdgeOne]
-  geo[edge-functions/geo] --> banner[language / global-site banner]
+  geo[edge-functions/geo] --> banner[language banner]
   banner --> out
+  plaza[scripts/plaza data] --> build
 ```
 
 | Path                  | Purpose                                                                     |
 | --------------------- | --------------------------------------------------------------------------- |
 | `config/site.json`    | baseUrl, languages, page/nav/footer/product tables, SEO meta defaults       |
 | `templates/index.ejs` | the landing page (hero, features, tools, providers, pricing, FAQ, download) |
+| `templates/models.ejs` | the model provider directory (`/models`)                            |
+| `templates/agents.ejs` | the agent & tool directory (`/agents`)                              |
 | `templates/404.ejs`   | English-only 404 (not localized, so no hreflang alternates)                 |
 | `templates/partials/` | `head`, `nav`, `footer`, `langSwitcher`                                     |
-| `i18n/<lang>.json`    | `_meta`, `_shared`, `index`, `_seo` for one language                        |
+| `i18n/<lang>.json`    | `_meta`, `_shared`, `index`, `models`, `agents`, `_seo` for one language     |
+| `scripts/plaza/`      | catalog metadata, per-locale catalog copy, page UI merge tooling            |
 | `scripts/build.js`    | render → minify HTML → terser inline JS → Tailwind → sitemap/robots         |
 | `scripts/check.js`    | post-build invariants; run it after every content change                    |
 | `public/`             | favicon set, images, `style.css`, `script.js`, `llms.txt`                   |
 | `edge-functions/geo/` | returns visitor country to the browser, CORS allow-list                     |
 | `edgeone.json`        | EdgeOne build command, output dir, `/zh*` → `/zh-hans                       | zh-hant` 301s |
+
+## Plazas
+
+`/models` and `/agents` are localized catalog pages rendered with the same site
+shell (head, nav, footer, Tailwind theme) as the landing page. Their catalog copy
+lives in `scripts/plaza/data/locales/<lang>.json`, page UI copy in
+`scripts/plaza/data/ui/<lang>.json`, and `scripts/plaza/apply-i18n.js` merges UI,
+nav/footer strings and `_seo` into `i18n/<lang>.json`. See
+[docs/plazas.md](docs/plazas.md) for the data layout and extension steps.
 
 ## Conventions
 
@@ -73,11 +87,9 @@ flowchart LR
 - Copyright years are never hardcoded: `script.js` rewrites `[data-copyright-year]` to
   `2026–<current year>`.
 - hreflang alternates and `x-default` are generated from `config/langs` and stay inside
-  `uchat.cn`; the global UChat page at `https://foxterm.app/uchat` is linked from the footer
-  and from the region banner only.
-- The language banner prefers a same-site language switch; it only suggests
-  `https://foxterm.app/uchat` when the visitor's recommended language is English and the page
-  is already English.
+  `uchat.cn`. All UChat pages live on `uchat.cn`; FoxTerm no longer hosts a separate
+  `/uchat` page.
+- The language banner only suggests switching to another language on `uchat.cn`.
 
 ## Deploy
 

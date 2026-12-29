@@ -1,0 +1,254 @@
+{
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "Laboratorios de modelos",
+        "description": "API oficiales de los principales laboratorios de modelos."
+      },
+      "cloud": {
+        "title": "Nube e inferencia",
+        "description": "Proveedores en la nube y plataformas de inferencia alojada."
+      },
+      "gateway": {
+        "title": "Routers y pasarelas",
+        "description": "Routers y pasarelas que agrupan varios modelos."
+      },
+      "local": {
+        "title": "Local y en el dispositivo",
+        "description": "Modelos que se ejecutan en local o en el dispositivo."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Modelos oficiales de OpenAI con Responses y Chat Completions."
+      },
+      "anthropic": {
+        "description": "Modelos Anthropic Claude con la API Messages nativa."
+      },
+      "google": {
+        "description": "Modelos Google Gemini con los protocolos Gemini e Interactions."
+      },
+      "xai": {
+        "description": "Modelos xAI Grok con los protocolos Responses y Chat."
+      },
+      "meta": {
+        "description": "Modelos de Meta con los protocolos Responses y Chat."
+      },
+      "mistral": {
+        "description": "Modelos Mistral AI con Chat Completions compatible con OpenAI."
+      },
+      "cohere": {
+        "description": "Modelos Cohere Command con el protocolo Cohere Chat."
+      },
+      "perplexity": {
+        "description": "Modelos Perplexity con respuestas basadas en la web, compatibles con OpenAI."
+      },
+      "deepseek": {
+        "description": "Modelos DeepSeek mediante Chat Completions compatible con OpenAI."
+      },
+      "moonshot": {
+        "description": "Modelos Moonshot / Kimi, compatibles con OpenAI."
+      },
+      "alibaba": {
+        "description": "Modelos Alibaba Cloud Model Studio / Qwen en modo compatible."
+      },
+      "sarvam": {
+        "description": "Modelos Sarvam AI para idiomas de la India, compatibles con OpenAI."
+      },
+      "azure": {
+        "description": "Despliegues de Azure OpenAI con el protocolo Azure OpenAI y el endpoint del recurso.",
+        "endpointNote": "Lo define el recurso de Azure"
+      },
+      "google.vertex": {
+        "description": "Modelos Gemini en Google Vertex AI con el protocolo Vertex.",
+        "endpointNote": "Lo define el proyecto de Google Cloud"
+      },
+      "bedrock": {
+        "description": "Modelos Amazon Bedrock con los protocolos Converse y Mantle.",
+        "endpointNote": "Lo define la región de AWS"
+      },
+      "groq": {
+        "description": "Inferencia rápida de Groq con Chat Completions compatible con OpenAI."
+      },
+      "togetherai": {
+        "description": "Modelos alojados de Together AI, compatibles con OpenAI."
+      },
+      "fireworks": {
+        "description": "Inferencia de Fireworks AI con Chat Completions compatible con OpenAI."
+      },
+      "cerebras": {
+        "description": "Inferencia rápida de Cerebras, compatible con OpenAI."
+      },
+      "deepinfra": {
+        "description": "Inferencia de DeepInfra con Chat Completions compatible con OpenAI."
+      },
+      "baseten": {
+        "description": "Despliegues de modelos Baseten, compatibles con OpenAI."
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers con OpenAI Responses."
+      },
+      "openrouter": {
+        "description": "OpenRouter reúne modelos de numerosos proveedores y es compatible con OpenAI."
+      },
+      "vercel": {
+        "description": "Modelos Vercel v0, compatibles con OpenAI."
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway, compatible con OpenAI."
+      },
+      "ollama": {
+        "description": "Runtime local de Ollama con endpoint compatible con OpenAI."
+      },
+      "lmstudio": {
+        "description": "LM Studio local con endpoint compatible con OpenAI."
+      },
+      "apple": {
+        "description": "Apple Foundation Models en el dispositivo, sin clave API.",
+        "endpointNote": "En el dispositivo, sin endpoint"
+      }
+    }
+  },
+  "agents": {
+    "agentCategories": {
+      "code": {
+        "title": "Código y open source",
+        "description": "Repositorios de código, documentación de proyectos y conocimiento open source."
+      },
+      "cloud": {
+        "title": "Nube y plataformas",
+        "description": "Documentación oficial de servicios en la nube y plataformas para desarrolladores."
+      },
+      "devops": {
+        "title": "Contenedores y DevOps",
+        "description": "Documentación de contenedores, imágenes y herramientas de despliegue."
+      }
+    },
+    "toolCategories": {
+      "web": {
+        "title": "Web y contenido",
+        "description": "Obtener páginas, enviar solicitudes y extraer contenido."
+      },
+      "network": {
+        "title": "Red y DNS",
+        "description": "Consultar DNS, dominios, IP y el contexto de las solicitudes."
+      },
+      "data": {
+        "title": "Datos y texto",
+        "description": "Validar, formatear y calcular el hash de datos de texto."
+      },
+      "utility": {
+        "title": "Utilidades",
+        "description": "Consultas cotidianas como hora, tipos de cambio y paquetes."
+      },
+      "gateway": {
+        "title": "Pasarela y descubrimiento",
+        "description": "Descubrir e invocar herramientas de la pasarela en modo búsqueda."
+      }
+    },
+    "agents": {
+      "deepwiki": {
+        "title": "DeepWiki",
+        "description": "Buscar en el código y la documentación de cualquier repositorio de GitHub."
+      },
+      "microsoft_learn": {
+        "title": "Microsoft Learn",
+        "description": "Buscar en la documentación oficial de Microsoft sobre Azure, .NET, C#, Microsoft 365 y más."
+      },
+      "aws_knowledge": {
+        "title": "Conocimiento de AWS",
+        "description": "Buscar en el conocimiento oficial de AWS sobre servicios, API y arquitectura."
+      },
+      "cloudflare_docs": {
+        "title": "Documentación de Cloudflare",
+        "description": "Buscar en la documentación oficial de Cloudflare sobre Workers, KV, R2, D1, Pages y redes de borde."
+      },
+      "docker_docs": {
+        "title": "Documentación de Docker",
+        "description": "Buscar en la documentación oficial de Docker sobre contenedores, imágenes, Dockerfiles y Compose."
+      }
+    },
+    "tools": {
+      "uchat_mcp_fetch_url": {
+        "title": "Obtener URL",
+        "description": "Obtener cualquier página HTTP(S) como texto, Markdown o HTML sin procesar."
+      },
+      "uchat_mcp_cache_fetch": {
+        "title": "Obtener con caché",
+        "description": "Obtener una página con una caché de 10 minutos para lecturas repetidas."
+      },
+      "uchat_mcp_http_request": {
+        "title": "Solicitud HTTP",
+        "description": "Enviar una solicitud HTTP personalizada y obtener el estado, las cabeceras y el texto del cuerpo."
+      },
+      "uchat_mcp_html_to_markdown": {
+        "title": "HTML a Markdown",
+        "description": "Convertir HTML sin procesar o una página web a Markdown."
+      },
+      "uchat_mcp_url_metadata": {
+        "title": "Metadatos de URL",
+        "description": "Extraer el título, la descripción, la URL canónica, la imagen y el favicon de una página."
+      },
+      "uchat_mcp_robots_sitemap": {
+        "title": "Robots y sitemap",
+        "description": "Revisar robots.txt y los sitemaps para descubrir rutas rastreables."
+      },
+      "uchat_mcp_rss_feed": {
+        "title": "Feed RSS",
+        "description": "Leer un feed RSS o Atom: título, enlace y entradas recientes."
+      },
+      "uchat_mcp_clear_cache": {
+        "title": "Limpiar caché",
+        "description": "Limpiar las páginas en caché y los resultados de las herramientas de documentación upstream."
+      },
+      "uchat_mcp_dns_lookup": {
+        "title": "Consulta DNS",
+        "description": "Consultar registros DNS mediante DNS-over-HTTPS de Cloudflare."
+      },
+      "uchat_mcp_rdap_lookup": {
+        "title": "Consulta RDAP",
+        "description": "Consultar los datos de registro y el estado de un dominio mediante RDAP."
+      },
+      "uchat_mcp_ip_info": {
+        "title": "Información de IP",
+        "description": "Consultar la geolocalización, ASN/ISP, zona horaria e indicadores de seguridad de una IP."
+      },
+      "uchat_mcp_request_info": {
+        "title": "Información de la solicitud",
+        "description": "Devolver los metadatos del nodo de borde de esta solicitud MCP (país, ciudad, ASN, protocolo)."
+      },
+      "uchat_mcp_json_format": {
+        "title": "Formato JSON",
+        "description": "Validar JSON y formatearlo de forma legible o compacta."
+      },
+      "uchat_mcp_hash": {
+        "title": "Hash",
+        "description": "Calcular el hash de un texto con SHA-1, SHA-256, SHA-384 o SHA-512."
+      },
+      "uchat_mcp_time_now": {
+        "title": "Hora actual",
+        "description": "Obtener la fecha, la hora, el día de la semana y la zona horaria actuales."
+      },
+      "uchat_mcp_exchange_rate": {
+        "title": "Tipo de cambio",
+        "description": "Consultar tipos de cambio; por defecto, de USD a CNY."
+      },
+      "uchat_mcp_package_info": {
+        "title": "Información de paquetes",
+        "description": "Obtener metadatos de paquetes de npm, PyPI o crates.io."
+      },
+      "uchat_mcp_search_tools": {
+        "title": "Buscar herramientas",
+        "description": "Buscar herramientas de la pasarela con palabras clave en inglés y devolver coincidencias con sus esquemas."
+      },
+      "uchat_mcp_load_tool_group": {
+        "title": "Cargar grupo de herramientas",
+        "description": "Cargar todas las herramientas de un grupo (all, local, docs o un upstream)."
+      },
+      "uchat_mcp_invoke_tool": {
+        "title": "Invocar herramienta",
+        "description": "Ejecutar una herramienta encontrada mediante búsqueda o carga."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "模型供應商",
+    "title": "模型廣場",
+    "lede": "UChat AI 原生適配的全部模型供應商，附預設端點、協議與 API Key 環境變數。",
+    "searchPlaceholder": "搜尋模型供應商…",
+    "all": "全部",
+    "stats": {
+      "providers": "模型供應商",
+      "categories": "分類",
+      "protocols": "協議",
+      "local": "本地與裝置端"
+    },
+    "sectionTitle": "模型供應商",
+    "sectionLede": "依類型瀏覽。可依供應商、端點、協議或 API Key 環境變數搜尋。",
+    "labels": {
+      "endpoint": "端點",
+      "apiKey": "API Key",
+      "modelId": "模型 ID",
+      "noApiKey": "無需 API Key",
+      "protocols": "協議"
+    },
+    "empty": "沒有符合的模型供應商，試試其他關鍵字或分類。"
+  },
+  "agents": {
+    "badge": "能力目錄",
+    "title": "智慧體廣場",
+    "lede": "瀏覽 UChat AI 提供的智慧體與內建工具，依分類整理。",
+    "searchPlaceholder": "搜尋智慧體或工具…",
+    "all": "全部",
+    "stats": {
+      "agents": "智慧體",
+      "tools": "工具",
+      "categories": "分類"
+    },
+    "agentsTitle": "智慧體",
+    "agentsLede": "UChat AI 內可用的文件與知識型智慧體。",
+    "toolsTitle": "工具",
+    "toolsLede": "由 UChat AI 閘道實作、依用途分組的內建工具。",
+    "labels": {
+      "params": "參數",
+      "noParams": "無參數",
+      "upstream": "上游"
+    },
+    "empty": "沒有符合的智慧體或工具，試試其他關鍵字或分類。"
+  }
+}

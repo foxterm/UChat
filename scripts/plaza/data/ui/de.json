@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "MODELL-PROVIDER",
+    "title": "Modell-Plaza",
+    "lede": "Alle Modell-Provider, die UChat AI nativ unterstützt – mit Standard-Endpunkten, Protokollen und API-Key-Variablen.",
+    "searchPlaceholder": "Modell-Provider suchen…",
+    "all": "Alle",
+    "stats": {
+      "providers": "Modell-Provider",
+      "categories": "Kategorien",
+      "protocols": "Protokolle",
+      "local": "Lokal & auf dem Gerät"
+    },
+    "sectionTitle": "Modell-Provider",
+    "sectionLede": "Nach Typ browsen. Suche nach Anbieter, Endpunkt, Protokoll oder API-Key-Variable.",
+    "labels": {
+      "endpoint": "Endpunkt",
+      "apiKey": "API-Key",
+      "modelId": "Modell-ID",
+      "noApiKey": "Kein API-Key nötig",
+      "protocols": "Protokolle"
+    },
+    "empty": "Keine passenden Modell-Provider. Versuche ein anderes Stichwort oder eine andere Kategorie."
+  },
+  "agents": {
+    "badge": "FÄHIGKEITSKATALOG",
+    "title": "Agenten-Plaza",
+    "lede": "Entdecke die Agenten und integrierten Tools in UChat AI, nach Kategorie sortiert.",
+    "searchPlaceholder": "Agenten oder Tools suchen…",
+    "all": "Alle",
+    "stats": {
+      "agents": "Agenten",
+      "tools": "Tools",
+      "categories": "Kategorien"
+    },
+    "agentsTitle": "Agenten",
+    "agentsLede": "Dokumentations- und Wissensagenten in UChat AI.",
+    "toolsTitle": "Tools",
+    "toolsLede": "Integrierte Tools des UChat AI Gateways, nach Zweck gruppiert.",
+    "labels": {
+      "params": "Parameter",
+      "noParams": "Keine Parameter",
+      "upstream": "Upstream"
+    },
+    "empty": "Keine passenden Agenten oder Tools. Versuche ein anderes Stichwort oder eine andere Kategorie."
+  }
+}

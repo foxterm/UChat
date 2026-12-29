@@ -191,6 +191,40 @@ for (const d of CFG.site.copyDirs)
     );
 }
 
+// 5b) 广场目录文案：每种语言都要有与英文同结构的局部文案与页面 UI 文案
+{
+  function leafKeys(obj, prefix = "", out = []) {
+    if (Array.isArray(obj)) {
+      obj.forEach((v, i) => leafKeys(v, prefix ? prefix + "." + i : String(i), out));
+    } else if (obj && typeof obj === "object") {
+      for (const key of Object.keys(obj))
+        leafKeys(obj[key], prefix ? prefix + "." + key : key, out);
+    } else {
+      out.push(prefix);
+    }
+    return out;
+  }
+  const plazaRoot = path.join(ROOT, "scripts", "plaza", "data");
+  for (const dir of ["locales", "ui"]) {
+    const en = JSON.parse(
+      fs.readFileSync(path.join(plazaRoot, dir, "en.json"), "utf8"),
+    );
+    const expected = leafKeys(en).sort().join("\n");
+    for (const [code] of LANGS) {
+      const file = path.join(plazaRoot, dir, `${code}.json`);
+      if (!fs.existsSync(file)) {
+        issues.push(`[广场] 缺少 ${dir}/${code}.json`);
+        continue;
+      }
+      const actual = leafKeys(JSON.parse(fs.readFileSync(file, "utf8")))
+        .sort()
+        .join("\n");
+      if (actual !== expected)
+        issues.push(`[广场] ${dir}/${code}.json 与英文文案结构不一致`);
+    }
+  }
+}
+
 // 6) 外链约定：本仓库只有 index/404，协议·关于·联系等一律外链 FoxTerm 官网，
 //    产物里不允许出现指向本站不存在页面的死链
 {

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="<%- htmlLang %>" class="dark scroll-smooth">
+  <%- head %>
+
+  <body
+    class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-sky-500 selection:text-white overflow-x-hidden"
+  >
+    <%- background %>
+
+    <!-- Navigation -->
+    <%- nav %>
+
+    <main>
+      <!-- Hero -->
+      <section
+        class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-8 sm:pb-12 relative z-10 text-center"
+      >
+        <div
+          class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-mono font-medium mb-6 sm:mb-8"
+        >
+          <%= t["badge.0"] %>
+        </div>
+        <h1
+          class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 sm:mb-6 leading-[1.15]"
+        >
+          <span class="ai-gradient-text"><%= t["title.0"] %></span>
+        </h1>
+        <p
+          class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+        >
+          <%= t["lede.0"] %>
+        </p>
+      </section>
+
+      <!-- Stats -->
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 relative z-10">
+        <div class="grid grid-cols-3 gap-3 sm:gap-4">
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.agents %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.agents.0"] %>
+            </div>
+          </div>
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.tools %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.tools.0"] %>
+            </div>
+          </div>
+          <div
+            class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
+          >
+            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
+              <%= plaza.counts.categories %>
+            </div>
+            <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
+              <%= t["stats.categories.0"] %>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search -->
+      <section class="max-w-5xl mx-auto px-4 sm:px-6 pb-8 sm:pb-10 relative z-10">
+        <div
+          class="p-4 sm:p-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl"
+        >
+          <div class="relative max-w-xl">
+            <svg
+              class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input
+              data-plaza-search
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="<%= t['searchPlaceholder.0'] %>"
+              aria-label="<%= t['searchPlaceholder.0'] %>"
+              class="w-full h-11 pl-10 pr-4 rounded-xl bg-zinc-950/60 border border-zinc-800 text-sm text-white placeholder:text-zinc-500 focus:border-sky-500/50 focus:outline-none focus:ring-1 focus:ring-sky-500/30 transition-colors"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Agents -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16 relative z-10">
+        <div class="text-center mb-8 sm:mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3">
+            <%= t["agentsTitle.0"] %>
+          </h2>
+          <p
+            class="text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+          >
+            <%= t["agentsLede.0"] %>
+          </p>
+        </div>
+
+        <div
+          class="flex flex-wrap justify-center gap-2 mb-6"
+          data-plaza-chips="agents"
+        >
+          <button
+            type="button"
+            data-value="all"
+            aria-pressed="true"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+          >
+            <span><%= t["all.0"] %></span>
+            <span class="opacity-60"><%= plaza.agents.length %></span>
+          </button>
+          <% for (const category of plaza.agentCategories) { %>
+          <button
+            type="button"
+            data-value="<%= category.id %>"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+          >
+            <span aria-hidden="true"><%= category.icon %></span>
+            <span><%= category.title %></span>
+            <span class="opacity-60"><%= category.count %></span>
+          </button>
+          <% } %>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          <% for (const agent of plaza.agents) { %>
+          <article
+            data-plaza-card="agents"
+            data-category="<%= agent.category %>"
+            data-search="<%= agent.searchText %>"
+            class="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl hover:border-sky-500/40 transition-all duration-300 flex flex-col"
+          >
+            <div class="flex items-start gap-3 mb-3">
+              <div
+                class="w-10 h-10 flex-shrink-0 rounded-xl bg-zinc-950/60 border border-white/5 flex items-center justify-center text-xl"
+                aria-hidden="true"
+              >
+                <%= agent.icon %>
+              </div>
+              <div class="min-w-0">
+                <div
+                  class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1"
+                >
+                  <%= agent.categoryTitle %>
+                </div>
+                <h3 class="font-bold text-white text-sm">
+                  <%= agent.title %>
+                </h3>
+              </div>
+            </div>
+
+            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+              <%= agent.description %>
+            </p>
+
+            <div
+              class="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-zinc-800/70"
+            >
+              <code class="text-[10px] font-mono text-zinc-500"
+                ><%= agent.id %></code
+              >
+              <% if (agent.upstreamUrl) { %>
+              <a
+                href="<%= agent.upstreamUrl %>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[10px] font-mono text-zinc-400 hover:text-sky-400 transition-colors"
+                ><%= t["labels.upstream.0"] %> ↗</a
+              >
+              <% } %>
+            </div>
+          </article>
+          <% } %>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24 relative z-10">
+        <div class="text-center mb-8 sm:mb-10">
+          <h2 class="text-2xl sm:text-3xl font-bold mb-3">
+            <%= t["toolsTitle.0"] %>
+          </h2>
+          <p
+            class="text-sm text-zinc-400 max-w-2xl mx-auto leading-relaxed"
+          >
+            <%= t["toolsLede.0"] %>
+          </p>
+        </div>
+
+        <div
+          class="flex flex-wrap justify-center gap-2 mb-6"
+          data-plaza-chips="tools"
+        >
+          <button
+            type="button"
+            data-value="all"
+            aria-pressed="true"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+          >
+            <span><%= t["all.0"] %></span>
+            <span class="opacity-60"><%= plaza.tools.length %></span>
+          </button>
+          <% for (const category of plaza.toolCategories) { %>
+          <button
+            type="button"
+            data-value="<%= category.id %>"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+          >
+            <span aria-hidden="true"><%= category.icon %></span>
+            <span><%= category.title %></span>
+            <span class="opacity-60"><%= category.count %></span>
+          </button>
+          <% } %>
+        </div>
+
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+        >
+          <% for (const tool of plaza.tools) { %>
+          <article
+            data-plaza-card="tools"
+            data-category="<%= tool.category %>"
+            data-search="<%= tool.searchText %>"
+            class="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl hover:border-sky-500/40 transition-all duration-300 flex flex-col"
+          >
+            <div class="flex items-start gap-3 mb-3">
+              <div
+                class="w-10 h-10 flex-shrink-0 rounded-xl bg-zinc-950/60 border border-white/5 flex items-center justify-center text-xl"
+                aria-hidden="true"
+              >
+                <%= tool.icon %>
+              </div>
+              <div class="min-w-0">
+                <div
+                  class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1"
+                >
+                  <%= tool.categoryTitle %>
+                </div>
+                <h3 class="font-bold text-white text-sm">
+                  <%= tool.title %>
+                </h3>
+              </div>
+            </div>
+
+            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+              <%= tool.description %>
+            </p>
+
+            <div class="flex flex-wrap items-center gap-1.5 mb-4">
+              <span
+                class="text-[10px] font-mono uppercase tracking-widest text-zinc-500"
+                ><%= t["labels.params.0"] %></span
+              >
+              <% if (tool.parameters.length === 0) { %>
+              <span class="text-[11px] text-zinc-400"
+                ><%= t["labels.noParams.0"] %></span
+              >
+              <% } %> <% for (const parameter of tool.parameters) { %>
+              <code
+                class="text-[10px] font-mono text-zinc-300 bg-zinc-950/60 border border-zinc-800 rounded px-1.5 py-0.5"
+                ><%= parameter.name %><% if (parameter.required) { %><span
+                    class="text-sky-400"
+                    aria-hidden="true"
+                    >*</span
+                  ><% } %></code
+              >
+              <% } %>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-zinc-800/70">
+              <code class="text-[10px] font-mono text-zinc-500"
+                ><%= tool.name %></code
+              >
+            </div>
+          </article>
+          <% } %>
+        </div>
+      </section>
+
+      <p
+        data-plaza-empty
+        hidden
+        class="text-center text-sm text-zinc-500 pb-16 sm:pb-24 relative z-10"
+      >
+        <%= t["empty.0"] %>
+      </p>
+    </main>
+
+    <%- footer %>
+
+    <script src="/assets/script.js" charset="utf-8"></script>
+    <script src="/assets/plaza.js" charset="utf-8"></script>
+  </body>
+</html>

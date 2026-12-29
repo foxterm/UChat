@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "MODEL PROVIDERS",
+    "title": "Model Plaza",
+    "lede": "Every model provider UChat AI supports natively, with default endpoints, protocols, and API key variables.",
+    "searchPlaceholder": "Search model providers…",
+    "all": "All",
+    "stats": {
+      "providers": "Model providers",
+      "categories": "Categories",
+      "protocols": "Protocols",
+      "local": "Local & on-device"
+    },
+    "sectionTitle": "Model Providers",
+    "sectionLede": "Browse by type. Search by provider, endpoint, protocol, or API key variable.",
+    "labels": {
+      "endpoint": "Endpoint",
+      "apiKey": "API Key",
+      "modelId": "Model ID",
+      "noApiKey": "No API key required",
+      "protocols": "Protocols"
+    },
+    "empty": "No model providers match. Try another keyword or category."
+  },
+  "agents": {
+    "badge": "CAPABILITY DIRECTORY",
+    "title": "Agent Plaza",
+    "lede": "Browse the agents and built-in tools available in UChat AI, organized by category.",
+    "searchPlaceholder": "Search agents or tools…",
+    "all": "All",
+    "stats": {
+      "agents": "Agents",
+      "tools": "Tools",
+      "categories": "Categories"
+    },
+    "agentsTitle": "Agents",
+    "agentsLede": "Documentation and knowledge agents available in UChat AI.",
+    "toolsTitle": "Tools",
+    "toolsLede": "Built-in tools implemented by the UChat AI gateway, grouped by purpose.",
+    "labels": {
+      "params": "Params",
+      "noParams": "No parameters",
+      "upstream": "Upstream"
+    },
+    "empty": "No agents or tools match. Try another keyword or category."
+  }
+}

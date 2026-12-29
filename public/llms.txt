@@ -2,8 +2,7 @@
 
 > UChat AI is a free, 100% native AI agent for macOS, iPhone and iPad. Bring your own model key, give it a workspace, and let it work with files, Git, the web, PDFs, images, audio and memory — inside an approval-first sandbox. No shell. No account. No telemetry.
 
-> - Official Website (China): https://uchat.cn/
-> - Global product page: https://foxterm.app/uchat
+> - Official Website: https://uchat.cn/
 > - App Store: https://apps.apple.com/us/app/uchat-ai/id6503210454 (App ID 6503210454)
 > - Developer: FoxTerm — https://foxterm.app/
 > - Platforms: macOS 15.0+ and iOS/iPadOS 18.0+ only — no Windows, Android, or Linux desktop build
@@ -84,12 +83,13 @@ Workflow: up to 15 model steps per reply, with a final close-out when the budget
 ## Navigation Directory
 
 - [Homepage](https://uchat.cn/) — the UChat AI product page: features, agent tools, providers, pricing, FAQ and download.
+- [Model Plaza](https://uchat.cn/models) — the full directory of natively supported model providers, with endpoints, protocols and API key variables.
+- [Agent Plaza](https://uchat.cn/agents) — the agents and built-in tools available in UChat AI, organized by category.
 - [简体中文](https://uchat.cn/zh-hans/) · [繁體中文](https://uchat.cn/zh-hant/) · [日本語](https://uchat.cn/ja/) · [Deutsch](https://uchat.cn/de/) · [Русский](https://uchat.cn/ru/) · [Français](https://uchat.cn/fr/) · [Español](https://uchat.cn/es/) · [한국어](https://uchat.cn/ko/) · [Português (Brasil)](https://uchat.cn/pt-br/)
 - [Privacy Policy](https://foxterm.app/privacy) — shared by FoxTerm and UChat AI, including UChat AI provisions for API keys, AI providers and local/self-hosted models.
 - [Terms of Service](https://foxterm.app/terms) — shared by FoxTerm and UChat AI, including provisions for third-party AI services and generated output.
 - [About](https://foxterm.app/about) — the story and engineering philosophy behind FoxTerm and UChat AI.
 - [Contact & Support](https://foxterm.app/contact) — bug reporting and dedicated support channels.
-- [UChat AI on the global site](https://foxterm.app/uchat) — the same product page hosted by FoxTerm for visitors outside China.
 - [FoxTerm](https://foxterm.app/) — the sibling app: a native terminal and server management client for macOS and iOS.
 - [Tech Blog](https://blog.foxterm.app/) — development updates and system administration articles.
 - [Security Portal](https://security.foxterm.app/) — advisory releases and vulnerability disclosures.

@@ -2,10 +2,12 @@
 
 其他语言：[English](README.md) | [简体中文](README_CN.md)
 
-<https://uchat.cn> 的静态站点源码——从 FoxTerm 官网中独立出来的 UChat AI 产品落地页。
-全站由生成器产出：EJS 模板 × 各语言 JSON 文案包 → 压缩后的多语言 HTML 输出到 `out/`。
+<https://uchat.cn> 的静态站点源码——从 FoxTerm 官网中独立出来的 UChat AI 产品站，
+包含落地页与模型广场、智能体广场。全站由生成器产出：EJS 模板 × 各语言 JSON 文案包
+→ 压缩后的多语言 HTML 输出到 `out/`。
 
-UChat AI 是一款 100% 原生的 macOS / iPhone / iPad AI 聊天应用。本仓库只承载落地页：
+UChat AI 是一款 100% 原生的 macOS / iPhone / iPad AI 聊天应用。本仓库承载落地页、
+`/models` 与 `/agents`：
 隐私政策、服务条款、关于我们、联系方式仍放在 <https://foxterm.app>（FoxTerm 与 UChat 的联合文档），
 站内一律外链过去。仓库里没有协议页面，一旦出现指向本站不存在的协议页面死链，`npm run check` 会直接失败。
 
@@ -37,22 +39,33 @@ flowchart LR
   css[input.css] --> tw[Tailwind CLI] --> out
   pub[public/ 图标、图片、style.css、llms.txt] --> out
   out --> edge[腾讯云 EdgeOne]
-  geo[edge-functions/geo] --> banner[语言 / 全球站点提示条]
+  geo[edge-functions/geo] --> banner[语言提示条]
   banner --> out
+  plaza[scripts/plaza 目录数据] --> build
 ```
 
 | 路径                  | 作用                                                          |
 | --------------------- | ------------------------------------------------------------- |
 | `config/site.json`    | baseUrl、语言表、页面/导航/页脚/产品表、SEO 默认 meta         |
 | `templates/index.ejs` | 落地页正文（首屏、特性、工具、供应商、定价、FAQ、下载）       |
+| `templates/models.ejs` | 模型供应商目录（`/models`）                                   |
+| `templates/agents.ejs` | 智能体与工具目录（`/agents`）                                 |
 | `templates/404.ejs`   | 仅英文的 404（不做语言化，因此不输出 hreflang）               |
 | `templates/partials/` | `head`、`nav`、`footer`、`langSwitcher` 四个片段              |
-| `i18n/<lang>.json`    | 单语言的 `_meta`、`_shared`、`index`、`_seo`                  |
+| `i18n/<lang>.json`    | 单语言的 `_meta`、`_shared`、`index`、`models`、`agents`、`_seo` |
+| `scripts/plaza/`      | 目录元数据、各语言目录文案、页面文案合并脚本                  |
 | `scripts/build.js`    | 渲染 → HTML 压缩 → 内联 JS terser → Tailwind → sitemap/robots |
 | `scripts/check.js`    | 构建后不变量校验，改完文案必须跑                              |
 | `public/`             | favicon 全套、图片、`style.css`、`script.js`、`llms.txt`      |
 | `edge-functions/geo/` | 给浏览器返回访客国家，含 CORS 白名单                          |
 | `edgeone.json`        | EdgeOne 构建命令与输出目录，`/zh*` → `/zh-hans                | zh-hant` 的 301 |
+
+## 广场
+
+`/models` 与 `/agents` 是本地化的目录页面，和落地页共用同一套站点外壳（head、导航、页脚、
+Tailwind 主题）。目录文案在 `scripts/plaza/data/locales/<lang>.json`，页面 UI 文案在
+`scripts/plaza/data/ui/<lang>.json`；`scripts/plaza/apply-i18n.js` 会把 UI、导航/页脚文案与
+`_seo` 合并进 `i18n/<lang>.json`。数据结构和扩展方式见 [docs/plazas.md](docs/plazas.md)。
 
 ## 约定
 
@@ -64,10 +77,9 @@ flowchart LR
 - 下载入口写死在 `templates/index.ejs` 的 `#download` 区块：只保留 App Store。站点不再提供
   macOS 公证版 DMG；`npm run check` 会在 App Store 链接缺失、或已移除的 DMG 链接重新出现时失败。
 - 版权年份不写死：`script.js` 会把 `[data-copyright-year]` 改成 `2026–<当前年>`。
-- hreflang 与 `x-default` 由 `config/langs` 生成，全部指向 `uchat.cn` 自己；
-  全球站页面 `https://foxterm.app/uchat` 只出现在页脚镜像行和地区提示条里。
-- 提示条优先建议切换本站语言；只有当访客地区推荐语言是英文、且当前页已是英文时，
-  才提示切换到 `https://foxterm.app/uchat`。
+- hreflang 与 `x-default` 由 `config/langs` 生成，全部指向 `uchat.cn` 自己。
+  UChat 的全部页面都托管在 `uchat.cn`，FoxTerm 不再提供单独的 `/uchat` 页面。
+- 提示条只建议切换到 `uchat.cn` 上的对应语言版本。
 
 ## 部署
 

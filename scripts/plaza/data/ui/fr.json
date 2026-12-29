@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "FOURNISSEURS DE MODÈLES",
+    "title": "Model Plaza",
+    "lede": "Tous les fournisseurs de modèles pris en charge nativement par UChat AI, avec leurs points de terminaison, protocoles et variables de clé API par défaut.",
+    "searchPlaceholder": "Rechercher un fournisseur de modèles…",
+    "all": "Tous",
+    "stats": {
+      "providers": "Fournisseurs de modèles",
+      "categories": "Catégories",
+      "protocols": "Protocoles",
+      "local": "Local et sur l'appareil"
+    },
+    "sectionTitle": "Fournisseurs de modèles",
+    "sectionLede": "Parcourez par type. Recherchez par fournisseur, point de terminaison, protocole ou variable de clé API.",
+    "labels": {
+      "endpoint": "Point de terminaison",
+      "apiKey": "Clé API",
+      "modelId": "ID du modèle",
+      "noApiKey": "Aucune clé API requise",
+      "protocols": "Protocoles"
+    },
+    "empty": "Aucun fournisseur de modèles ne correspond. Essayez un autre mot-clé ou une autre catégorie."
+  },
+  "agents": {
+    "badge": "RÉPERTOIRE DES CAPACITÉS",
+    "title": "Agent Plaza",
+    "lede": "Parcourez les agents et les outils intégrés disponibles dans UChat AI, organisés par catégorie.",
+    "searchPlaceholder": "Rechercher des agents ou des outils…",
+    "all": "Tous",
+    "stats": {
+      "agents": "Agents",
+      "tools": "Outils",
+      "categories": "Catégories"
+    },
+    "agentsTitle": "Agents",
+    "agentsLede": "Agents de documentation et de connaissances disponibles dans UChat AI.",
+    "toolsTitle": "Outils",
+    "toolsLede": "Outils intégrés fournis par la passerelle UChat AI, regroupés par usage.",
+    "labels": {
+      "params": "Paramètres",
+      "noParams": "Aucun paramètre",
+      "upstream": "Amont"
+    },
+    "empty": "Aucun agent ni outil ne correspond. Essayez un autre mot-clé ou une autre catégorie."
+  }
+}

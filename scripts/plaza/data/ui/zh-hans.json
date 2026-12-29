@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "模型供应商",
+    "title": "模型广场",
+    "lede": "UChat AI 原生适配的全部模型供应商，附默认端点、协议与 API Key 环境变量。",
+    "searchPlaceholder": "搜索模型供应商…",
+    "all": "全部",
+    "stats": {
+      "providers": "模型供应商",
+      "categories": "分类",
+      "protocols": "协议",
+      "local": "本地与设备端"
+    },
+    "sectionTitle": "模型供应商",
+    "sectionLede": "按接入类型浏览。可按供应商、端点、协议或 API Key 环境变量搜索。",
+    "labels": {
+      "endpoint": "端点",
+      "apiKey": "API Key",
+      "modelId": "模型 ID",
+      "noApiKey": "无需 API Key",
+      "protocols": "协议"
+    },
+    "empty": "没有匹配的模型供应商，试试其他关键词或分类。"
+  },
+  "agents": {
+    "badge": "能力目录",
+    "title": "智能体广场",
+    "lede": "浏览 UChat AI 的全部智能体与内置工具，按分类快速找到需要的能力。",
+    "searchPlaceholder": "搜索智能体或工具…",
+    "all": "全部",
+    "stats": {
+      "agents": "智能体",
+      "tools": "工具",
+      "categories": "分类"
+    },
+    "agentsTitle": "智能体",
+    "agentsLede": "UChat AI 中可用的文档与知识型智能体。",
+    "toolsTitle": "工具",
+    "toolsLede": "由 UChat AI 网关直接实现的内置工具，按用途分类。",
+    "labels": {
+      "params": "参数",
+      "noParams": "无参数",
+      "upstream": "上游"
+    },
+    "empty": "没有匹配的智能体或工具，试试其他关键词或分类。"
+  }
+}

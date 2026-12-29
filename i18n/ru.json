@@ -20,7 +20,9 @@
         ["Провайдеры"],
         ["Цены"],
         ["FAQ"],
-        ["FoxTerm"]
+        ["FoxTerm"],
+        ["Модели"],
+        ["Агенты"]
       ],
       "langAria": "Язык",
       "langCurrent": ["Русский"],
@@ -247,12 +249,7 @@
         ["Security Intel"]
       ],
       "icp": ["蜀ICP备2024075062号"],
-      "mirror": [
-        "Этот сайт:",
-        " | Глобальный:",
-        "uchat.cn",
-        "foxterm.app/uchat"
-      ],
+      "mirror": ["Этот сайт:", "uchat.cn"],
       "badges": [
         {
           "alt": "Подписано Apple"
@@ -408,6 +405,219 @@
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "Значок приложения UChat AI",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI — бесплатный нативный AI-агент для Mac, iPhone и iPad. Подключите свой ключ и заставьте его работать с файлами, Git, сетью, PDF, изображениями, аудио и памятью — в песочнице, где сначала одобрение. Без shell, без аккаунта, без телеметрии. 28+ провайдеров моделей с нативными адаптерами.\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/ru/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+    },
+    "models": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Каталог моделей · UChat AI",
+      "description": "Все провайдеры моделей, которые UChat AI поддерживает нативно, с эндпоинтами по умолчанию, протоколами и переменными для API-ключей.",
+      "keywords": "UChat AI, нативный AI-агент, AI-приложение для macOS, AI-агент для iOS, клиент OpenAI, клиент Anthropic, Gemini, DeepSeek, OpenRouter, Ollama, локальная LLM, свой API-ключ, AI-агент, агент с рабочей областью, компьютерное зрение на устройстве, расшифровка речи, AI-чат, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "Русский",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "ru_RU",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "Каталог моделей · UChat AI",
+      "og:description": "Все провайдеры моделей, которые UChat AI поддерживает нативно, с эндпоинтами по умолчанию, протоколами и переменными для API-ключей.",
+      "og:url": "https://uchat.cn/ru/models",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "Значок приложения UChat AI",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Каталог моделей · UChat AI",
+      "twitter:description": "Все провайдеры моделей, которые UChat AI поддерживает нативно, с эндпоинтами по умолчанию, протоколами и переменными для API-ключей.",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "Значок приложения UChat AI",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Каталог моделей · UChat AI\",\"description\":\"Все провайдеры моделей, которые UChat AI поддерживает нативно, с эндпоинтами по умолчанию, протоколами и переменными для API-ключей.\",\"url\":\"https://uchat.cn/ru/models\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
+    },
+    "agents": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "Каталог агентов · UChat AI",
+      "description": "Агенты и встроенные инструменты UChat AI, сгруппированные по категориям.",
+      "keywords": "UChat AI, нативный AI-агент, AI-приложение для macOS, AI-агент для iOS, клиент OpenAI, клиент Anthropic, Gemini, DeepSeek, OpenRouter, Ollama, локальная LLM, свой API-ключ, AI-агент, агент с рабочей областью, компьютерное зрение на устройстве, расшифровка речи, AI-чат, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "Русский",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "ru_RU",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "Каталог агентов · UChat AI",
+      "og:description": "Агенты и встроенные инструменты UChat AI, сгруппированные по категориям.",
+      "og:url": "https://uchat.cn/ru/agents",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "Значок приложения UChat AI",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "Каталог агентов · UChat AI",
+      "twitter:description": "Агенты и встроенные инструменты UChat AI, сгруппированные по категориям.",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "Значок приложения UChat AI",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Каталог агентов · UChat AI\",\"description\":\"Агенты и встроенные инструменты UChat AI, сгруппированные по категориям.\",\"url\":\"https://uchat.cn/ru/agents\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     }
+  },
+  "models": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["Возможности"],
+        ["Инструменты"],
+        ["Провайдеры"],
+        ["Цены"],
+        ["FAQ"],
+        ["FoxTerm"],
+        ["Модели"],
+        ["Агенты"]
+      ],
+      "langAria": "Язык",
+      "langCurrent": ["Русский"],
+      "getApp": ["Скачать"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["О нас"],
+        ["Контакты"],
+        ["Политика конфиденциальности"],
+        ["Условия использования"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["Этот сайт:", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Подписано Apple"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["ПРОВАЙДЕРЫ МОДЕЛЕЙ"],
+    "title": ["Каталог моделей"],
+    "lede": [
+      "Все провайдеры моделей, которые UChat AI поддерживает нативно, с эндпоинтами по умолчанию, протоколами и переменными для API-ключей."
+    ],
+    "searchPlaceholder": ["Поиск провайдеров моделей…"],
+    "all": ["Все"],
+    "stats": {
+      "providers": ["Провайдеры моделей"],
+      "categories": ["Категории"],
+      "protocols": ["Протоколы"],
+      "local": ["Локально и на устройстве"]
+    },
+    "sectionTitle": ["Провайдеры моделей"],
+    "sectionLede": [
+      "Обзор по типам. Поиск по провайдеру, эндпоинту, протоколу или переменной API-ключа."
+    ],
+    "labels": {
+      "endpoint": ["Эндпоинт"],
+      "apiKey": ["API-ключ"],
+      "modelId": ["ID модели"],
+      "noApiKey": ["API-ключ не требуется"],
+      "protocols": ["Протоколы"]
+    },
+    "empty": [
+      "Нет подходящих провайдеров моделей. Попробуйте другое ключевое слово или категорию."
+    ]
+  },
+  "agents": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["Возможности"],
+        ["Инструменты"],
+        ["Провайдеры"],
+        ["Цены"],
+        ["FAQ"],
+        ["FoxTerm"],
+        ["Модели"],
+        ["Агенты"]
+      ],
+      "langAria": "Язык",
+      "langCurrent": ["Русский"],
+      "getApp": ["Скачать"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["О нас"],
+        ["Контакты"],
+        ["Политика конфиденциальности"],
+        ["Условия использования"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["Этот сайт:", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Подписано Apple"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["КАТАЛОГ ВОЗМОЖНОСТЕЙ"],
+    "title": ["Каталог агентов"],
+    "lede": [
+      "Агенты и встроенные инструменты UChat AI, сгруппированные по категориям."
+    ],
+    "searchPlaceholder": ["Поиск агентов или инструментов…"],
+    "all": ["Все"],
+    "stats": {
+      "agents": ["Агенты"],
+      "tools": ["Инструменты"],
+      "categories": ["Категории"]
+    },
+    "agentsTitle": ["Агенты"],
+    "agentsLede": ["Агенты для работы с документацией и знаниями в UChat AI."],
+    "toolsTitle": ["Инструменты"],
+    "toolsLede": [
+      "Встроенные инструменты шлюза UChat AI, сгруппированные по назначению."
+    ],
+    "labels": {
+      "params": ["Параметры"],
+      "noParams": ["Без параметров"],
+      "upstream": ["Источник"]
+    },
+    "empty": [
+      "Нет подходящих агентов или инструментов. Попробуйте другое ключевое слово или категорию."
+    ]
   }
 }

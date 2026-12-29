@@ -20,7 +20,9 @@
         ["模型供應商"],
         ["定價"],
         ["常見問題"],
-        ["FoxTerm"]
+        ["FoxTerm"],
+        ["模型"],
+        ["智慧體"]
       ],
       "langAria": "語言",
       "langCurrent": ["繁體中文"],
@@ -239,7 +241,7 @@
         ["Security Intel"]
       ],
       "icp": ["蜀ICP备2024075062号"],
-      "mirror": ["本站：", " | 全球站：", "uchat.cn", "foxterm.app/uchat"],
+      "mirror": ["本站：", "uchat.cn"],
       "badges": [
         {
           "alt": "Apple 簽署"
@@ -387,6 +389,211 @@
       "twitter:image": "/assets/uchat-ai.png",
       "twitter:image:alt": "UChat AI App 圖示",
       "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"UChat AI\",\"operatingSystem\":\"macOS 15+, iOS 18+\",\"applicationCategory\":\"UtilitiesApplication\",\"softwareRequirements\":\"Requires macOS 15.0 or later, iOS 18.0 or later.\",\"offers\":{\"@type\":\"Offer\",\"price\":\"0\",\"priceCurrency\":\"USD\",\"description\":\"Free for now. All features unlocked.\"},\"description\":\"UChat AI 是一款免費、100% 原生的 AI Agent，支援 Mac、iPhone 與 iPad。自帶 Key，讓它處理檔案、Git、網頁、PDF、影像、音訊與記憶——執行在「先審批、再執行」的沙盒裡。沒有 Shell、沒有帳號、沒有遙測。 原生適配 28+ 模型供應商。\",\"downloadUrl\":\"https://apps.apple.com/us/app/uchat-ai/id6503210454\",\"screenshot\":\"/assets/uchat-ai.png\",\"author\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"},\"url\":\"https://uchat.cn/zh-hant/\",\"publisher\":{\"@type\":\"Organization\",\"name\":\"FoxTerm\",\"url\":\"https://foxterm.app\"}}"
+    },
+    "models": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "模型廣場 · UChat AI",
+      "description": "UChat AI 原生適配的全部模型供應商，附預設端點、協議與 API Key 環境變數。",
+      "keywords": "UChat AI, 原生 AI Agent, macOS AI 應用, iOS AI Agent, OpenAI 用戶端, Anthropic 用戶端, Gemini, DeepSeek, OpenRouter, Ollama, 本地大模型, 自帶 API Key, AI Agent, 工作區 Agent, 本地視覺辨識, 語音轉寫, AI 聊天應用, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "繁體中文",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "zh_TW",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "模型廣場 · UChat AI",
+      "og:description": "UChat AI 原生適配的全部模型供應商，附預設端點、協議與 API Key 環境變數。",
+      "og:url": "https://uchat.cn/zh-hant/models",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "UChat AI App 圖示",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "模型廣場 · UChat AI",
+      "twitter:description": "UChat AI 原生適配的全部模型供應商，附預設端點、協議與 API Key 環境變數。",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "UChat AI App 圖示",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"模型廣場 · UChat AI\",\"description\":\"UChat AI 原生適配的全部模型供應商，附預設端點、協議與 API Key 環境變數。\",\"url\":\"https://uchat.cn/zh-hant/models\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
+    },
+    "agents": {
+      "viewport": "width=device-width, initial-scale=1",
+      "title": "智慧體廣場 · UChat AI",
+      "description": "瀏覽 UChat AI 提供的智慧體與內建工具，依分類整理。",
+      "keywords": "UChat AI, 原生 AI Agent, macOS AI 應用, iOS AI Agent, OpenAI 用戶端, Anthropic 用戶端, Gemini, DeepSeek, OpenRouter, Ollama, 本地大模型, 自帶 API Key, AI Agent, 工作區 Agent, 本地視覺辨識, 語音轉寫, AI 聊天應用, xAI Grok, Meta Muse, Mistral, Groq, Cohere, Perplexity, Qwen, Kimi, Hugging Face, Alibaba, Moonshot",
+      "author": "FoxTerm",
+      "robots": "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+      "googlebot": "index, follow",
+      "language": "繁體中文",
+      "revisit-after": "7 days",
+      "og:type": "website",
+      "og:locale": "zh_TW",
+      "og:locale:alternate": "zh_CN, zh_TW, ja_JP, de_DE, ru_RU, es_ES, fr_FR, ko_KR, pt_BR",
+      "og:title": "智慧體廣場 · UChat AI",
+      "og:description": "瀏覽 UChat AI 提供的智慧體與內建工具，依分類整理。",
+      "og:url": "https://uchat.cn/zh-hant/agents",
+      "og:site_name": "UChat AI",
+      "og:image": "/assets/uchat-ai.png",
+      "og:image:width": "512",
+      "og:image:height": "512",
+      "og:image:alt": "UChat AI App 圖示",
+      "twitter:card": "summary_large_image",
+      "twitter:title": "智慧體廣場 · UChat AI",
+      "twitter:description": "瀏覽 UChat AI 提供的智慧體與內建工具，依分類整理。",
+      "twitter:image": "/assets/uchat-ai.png",
+      "twitter:image:alt": "UChat AI App 圖示",
+      "jsonld": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"智慧體廣場 · UChat AI\",\"description\":\"瀏覽 UChat AI 提供的智慧體與內建工具，依分類整理。\",\"url\":\"https://uchat.cn/zh-hant/agents\",\"isPartOf\":{\"@type\":\"WebSite\",\"name\":\"UChat AI\",\"url\":\"https://uchat.cn/\"}}"
     }
+  },
+  "models": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["功能"],
+        ["工具"],
+        ["模型供應商"],
+        ["定價"],
+        ["常見問題"],
+        ["FoxTerm"],
+        ["模型"],
+        ["智慧體"]
+      ],
+      "langAria": "語言",
+      "langCurrent": ["繁體中文"],
+      "getApp": ["下載 App"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["關於"],
+        ["聯絡我們"],
+        ["隱私權政策"],
+        ["服務條款"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["本站：", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Apple 簽署"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["模型供應商"],
+    "title": ["模型廣場"],
+    "lede": [
+      "UChat AI 原生適配的全部模型供應商，附預設端點、協議與 API Key 環境變數。"
+    ],
+    "searchPlaceholder": ["搜尋模型供應商…"],
+    "all": ["全部"],
+    "stats": {
+      "providers": ["模型供應商"],
+      "categories": ["分類"],
+      "protocols": ["協議"],
+      "local": ["本地與裝置端"]
+    },
+    "sectionTitle": ["模型供應商"],
+    "sectionLede": [
+      "依類型瀏覽。可依供應商、端點、協議或 API Key 環境變數搜尋。"
+    ],
+    "labels": {
+      "endpoint": ["端點"],
+      "apiKey": ["API Key"],
+      "modelId": ["模型 ID"],
+      "noApiKey": ["無需 API Key"],
+      "protocols": ["協議"]
+    },
+    "empty": ["沒有符合的模型供應商，試試其他關鍵字或分類。"]
+  },
+  "agents": {
+    "nav": {
+      "logo": ["UChat AI"],
+      "links": [
+        ["功能"],
+        ["工具"],
+        ["模型供應商"],
+        ["定價"],
+        ["常見問題"],
+        ["FoxTerm"],
+        ["模型"],
+        ["智慧體"]
+      ],
+      "langAria": "語言",
+      "langCurrent": ["繁體中文"],
+      "getApp": ["下載 App"]
+    },
+    "footer": {
+      "copyright": [" FoxTerm."],
+      "links": [
+        ["關於"],
+        ["聯絡我們"],
+        ["隱私權政策"],
+        ["服務條款"],
+        ["GitHub"],
+        ["Blog"],
+        ["Security Intel"]
+      ],
+      "icp": ["蜀ICP备2024075062号"],
+      "mirror": ["本站：", "uchat.cn"],
+      "badges": [
+        {
+          "alt": "Apple 簽署"
+        },
+        {
+          "alt": "Secure Enclave"
+        },
+        {
+          "alt": "App Sandbox"
+        },
+        {
+          "alt": "Zero Telemetry"
+        },
+        {
+          "alt": "Native Swift & C"
+        },
+        {
+          "alt": "SAST Passed"
+        }
+      ]
+    },
+    "badge": ["能力目錄"],
+    "title": ["智慧體廣場"],
+    "lede": ["瀏覽 UChat AI 提供的智慧體與內建工具，依分類整理。"],
+    "searchPlaceholder": ["搜尋智慧體或工具…"],
+    "all": ["全部"],
+    "stats": {
+      "agents": ["智慧體"],
+      "tools": ["工具"],
+      "categories": ["分類"]
+    },
+    "agentsTitle": ["智慧體"],
+    "agentsLede": ["UChat AI 內可用的文件與知識型智慧體。"],
+    "toolsTitle": ["工具"],
+    "toolsLede": ["由 UChat AI 閘道實作、依用途分組的內建工具。"],
+    "labels": {
+      "params": ["參數"],
+      "noParams": ["無參數"],
+      "upstream": ["上游"]
+    },
+    "empty": ["沒有符合的智慧體或工具，試試其他關鍵字或分類。"]
   }
 }

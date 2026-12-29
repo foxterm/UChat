@@ -1,0 +1,254 @@
+{
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "模型實驗室",
+        "description": "一線模型實驗室的官方 API。"
+      },
+      "cloud": {
+        "title": "雲端平台與推論服務",
+        "description": "雲端供應商與託管推論平台。"
+      },
+      "gateway": {
+        "title": "路由與閘道",
+        "description": "聚合多家模型的路由與閘道服務。"
+      },
+      "local": {
+        "title": "本地與裝置端",
+        "description": "在本機或裝置端執行的模型。"
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "OpenAI 官方模型，支援 Responses 與 Chat Completions 協議。"
+      },
+      "anthropic": {
+        "description": "Anthropic Claude 模型，使用原生 Messages API。"
+      },
+      "google": {
+        "description": "Google Gemini 模型，支援 Gemini 與 Interactions 協議。"
+      },
+      "xai": {
+        "description": "xAI Grok 模型，支援 Responses 與 Chat 協議。"
+      },
+      "meta": {
+        "description": "Meta 模型，支援 Responses 與 Chat 協議。"
+      },
+      "mistral": {
+        "description": "Mistral AI 模型，相容 OpenAI Chat Completions。"
+      },
+      "cohere": {
+        "description": "Cohere Command 模型，使用 Cohere Chat 協議。"
+      },
+      "perplexity": {
+        "description": "Perplexity 模型，提供以網路資料為依據的答案，OpenAI 相容。"
+      },
+      "deepseek": {
+        "description": "DeepSeek 模型，相容 OpenAI Chat Completions。"
+      },
+      "moonshot": {
+        "description": "Moonshot / Kimi 模型，OpenAI 相容。"
+      },
+      "alibaba": {
+        "description": "阿里雲百煉 / Qwen 模型，以相容模式接入。"
+      },
+      "sarvam": {
+        "description": "Sarvam AI 印度語言模型，OpenAI 相容。"
+      },
+      "azure": {
+        "description": "Azure OpenAI 部署，使用 Azure OpenAI 協議與資源端點。",
+        "endpointNote": "由 Azure 資源決定"
+      },
+      "google.vertex": {
+        "description": "Google Vertex AI 上的 Gemini 模型，使用 Vertex 協議。",
+        "endpointNote": "由 Google Cloud 專案決定"
+      },
+      "bedrock": {
+        "description": "Amazon Bedrock 模型，支援 Converse 與 Mantle 協議。",
+        "endpointNote": "由 AWS 區域決定"
+      },
+      "groq": {
+        "description": "Groq 高速推論，OpenAI Chat Completions 相容。"
+      },
+      "togetherai": {
+        "description": "Together AI 託管模型，OpenAI 相容。"
+      },
+      "fireworks": {
+        "description": "Fireworks AI 推論服務，OpenAI Chat Completions 相容。"
+      },
+      "cerebras": {
+        "description": "Cerebras 高速推論，OpenAI 相容。"
+      },
+      "deepinfra": {
+        "description": "DeepInfra 推論服務，OpenAI Chat Completions 相容。"
+      },
+      "baseten": {
+        "description": "Baseten 模型部署，OpenAI 相容。"
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers，使用 OpenAI Responses 協議。"
+      },
+      "openrouter": {
+        "description": "OpenRouter 聚合多家供應商的模型，OpenAI 相容。"
+      },
+      "vercel": {
+        "description": "Vercel v0 模型，OpenAI 相容。"
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway，OpenAI 相容。"
+      },
+      "ollama": {
+        "description": "本機 Ollama 執行環境，提供 OpenAI 相容端點。"
+      },
+      "lmstudio": {
+        "description": "本機 LM Studio，提供 OpenAI 相容端點。"
+      },
+      "apple": {
+        "description": "Apple Foundation Models 裝置端模型，無需 API Key。",
+        "endpointNote": "裝置端，無需端點"
+      }
+    }
+  },
+  "agents": {
+    "agentCategories": {
+      "code": {
+        "title": "程式碼與開源",
+        "description": "程式碼儲存庫、專案文件與開源知識。"
+      },
+      "cloud": {
+        "title": "雲端服務與平台",
+        "description": "雲端服務與開發者平台的官方文件。"
+      },
+      "devops": {
+        "title": "容器與 DevOps",
+        "description": "容器、映像檔與部署工具鏈的文件。"
+      }
+    },
+    "toolCategories": {
+      "web": {
+        "title": "網頁與內容",
+        "description": "抓取網頁、傳送請求並擷取內容。"
+      },
+      "network": {
+        "title": "網路與 DNS",
+        "description": "查詢 DNS、網域、IP 與請求資訊。"
+      },
+      "data": {
+        "title": "資料與文字",
+        "description": "驗證、格式化文字資料並計算雜湊。"
+      },
+      "utility": {
+        "title": "實用工具",
+        "description": "時間、匯率與軟體套件等日常查詢。"
+      },
+      "gateway": {
+        "title": "閘道與探索",
+        "description": "在搜尋模式下探索並呼叫閘道工具。"
+      }
+    },
+    "agents": {
+      "deepwiki": {
+        "title": "DeepWiki",
+        "description": "檢索任意 GitHub 儲存庫的程式碼與文件。"
+      },
+      "microsoft_learn": {
+        "title": "Microsoft Learn",
+        "description": "查詢 Microsoft 官方文件：Azure、.NET、C#、Microsoft 365 等。"
+      },
+      "aws_knowledge": {
+        "title": "AWS 知識庫",
+        "description": "查詢 AWS 服務、API 與架構的官方知識。"
+      },
+      "cloudflare_docs": {
+        "title": "Cloudflare 文件",
+        "description": "查詢 Cloudflare 官方文件：Workers、KV、R2、D1、Pages 與邊緣網路。"
+      },
+      "docker_docs": {
+        "title": "Docker 文件",
+        "description": "查詢 Docker 官方文件：容器、映像檔、Dockerfile 與 Compose。"
+      }
+    },
+    "tools": {
+      "uchat_mcp_fetch_url": {
+        "title": "抓取網址",
+        "description": "抓取任意 HTTP(S) 網頁，輸出文字、Markdown 或原始 HTML。"
+      },
+      "uchat_mcp_cache_fetch": {
+        "title": "快取抓取",
+        "description": "抓取網頁並快取 10 分鐘，適合重複讀取。"
+      },
+      "uchat_mcp_http_request": {
+        "title": "HTTP 請求",
+        "description": "傳送自訂 HTTP 請求，取得狀態碼、標頭與回應內文。"
+      },
+      "uchat_mcp_html_to_markdown": {
+        "title": "HTML 轉 Markdown",
+        "description": "將原始 HTML 或網頁轉換為 Markdown。"
+      },
+      "uchat_mcp_url_metadata": {
+        "title": "URL 中繼資料",
+        "description": "擷取網頁的標題、描述、標準網址、圖片與 favicon。"
+      },
+      "uchat_mcp_robots_sitemap": {
+        "title": "Robots 與網站地圖",
+        "description": "檢查 robots.txt 與網站地圖，找出可抓取的路徑。"
+      },
+      "uchat_mcp_rss_feed": {
+        "title": "RSS 摘要",
+        "description": "讀取 RSS 或 Atom 摘要：標題、連結與近期項目。"
+      },
+      "uchat_mcp_clear_cache": {
+        "title": "清除快取",
+        "description": "清除快取的網頁與上游文件工具結果。"
+      },
+      "uchat_mcp_dns_lookup": {
+        "title": "DNS 查詢",
+        "description": "透過 Cloudflare DNS-over-HTTPS 查詢 DNS 記錄。"
+      },
+      "uchat_mcp_rdap_lookup": {
+        "title": "RDAP 查詢",
+        "description": "透過 RDAP 查詢網域註冊資料與狀態。"
+      },
+      "uchat_mcp_ip_info": {
+        "title": "IP 資訊",
+        "description": "查詢 IP 地理位置、ASN/ISP、時區與安全標記。"
+      },
+      "uchat_mcp_request_info": {
+        "title": "請求資訊",
+        "description": "傳回本次 MCP 請求的邊緣節點資訊（國家、城市、ASN、協議）。"
+      },
+      "uchat_mcp_json_format": {
+        "title": "JSON 格式化",
+        "description": "驗證 JSON，並格式化為易讀或精簡格式。"
+      },
+      "uchat_mcp_hash": {
+        "title": "雜湊",
+        "description": "以 SHA-1、SHA-256、SHA-384 或 SHA-512 計算文字雜湊。"
+      },
+      "uchat_mcp_time_now": {
+        "title": "目前時間",
+        "description": "取得目前的日期、時間、星期與時區。"
+      },
+      "uchat_mcp_exchange_rate": {
+        "title": "匯率查詢",
+        "description": "查詢匯率，預設為 USD 兌 CNY。"
+      },
+      "uchat_mcp_package_info": {
+        "title": "套件資訊",
+        "description": "取得 npm、PyPI 或 crates.io 的套件中繼資料。"
+      },
+      "uchat_mcp_search_tools": {
+        "title": "搜尋工具",
+        "description": "以英文關鍵字搜尋閘道工具，傳回符合項目與結構描述。"
+      },
+      "uchat_mcp_load_tool_group": {
+        "title": "載入工具群組",
+        "description": "載入群組中的全部工具（all、local、docs 或指定上游）。"
+      },
+      "uchat_mcp_invoke_tool": {
+        "title": "呼叫工具",
+        "description": "執行透過搜尋或載入取得的工具。"
+      }
+    }
+  }
+}

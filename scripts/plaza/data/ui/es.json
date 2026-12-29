@@ -1,0 +1,47 @@
+{
+  "models": {
+    "badge": "PROVEEDORES DE MODELOS",
+    "title": "Catálogo de modelos",
+    "lede": "Todos los proveedores de modelos que UChat AI admite de forma nativa, con sus endpoints, protocolos y variables de clave API predeterminados.",
+    "searchPlaceholder": "Buscar proveedores de modelos…",
+    "all": "Todos",
+    "stats": {
+      "providers": "Proveedores de modelos",
+      "categories": "Categorías",
+      "protocols": "Protocolos",
+      "local": "Local y en el dispositivo"
+    },
+    "sectionTitle": "Proveedores de modelos",
+    "sectionLede": "Explora por tipo. Busca por proveedor, endpoint, protocolo o variable de clave API.",
+    "labels": {
+      "endpoint": "Endpoint",
+      "apiKey": "Clave API",
+      "modelId": "ID de modelo",
+      "noApiKey": "No requiere clave API",
+      "protocols": "Protocolos"
+    },
+    "empty": "Ningún proveedor de modelos coincide. Prueba con otra palabra clave o categoría."
+  },
+  "agents": {
+    "badge": "DIRECTORIO DE CAPACIDADES",
+    "title": "Catálogo de agentes",
+    "lede": "Explora los agentes y las herramientas integradas disponibles en UChat AI, organizados por categoría.",
+    "searchPlaceholder": "Buscar agentes o herramientas…",
+    "all": "Todos",
+    "stats": {
+      "agents": "Agentes",
+      "tools": "Herramientas",
+      "categories": "Categorías"
+    },
+    "agentsTitle": "Agentes",
+    "agentsLede": "Agentes de documentación y conocimiento disponibles en UChat AI.",
+    "toolsTitle": "Herramientas",
+    "toolsLede": "Herramientas integradas que implementa la pasarela de UChat AI, agrupadas por propósito.",
+    "labels": {
+      "params": "Parámetros",
+      "noParams": "Sin parámetros",
+      "upstream": "Upstream"
+    },
+    "empty": "Ningún agente o herramienta coincide. Prueba con otra palabra clave o categoría."
+  }
+}
