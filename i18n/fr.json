@@ -624,7 +624,12 @@
     },
     "empty": [
       "Aucun fournisseur de modèles ne correspond. Essayez un autre mot-clé ou une autre catégorie."
-    ]
+    ],
+    "loading": ["Chargement des fournisseurs de modèles…"],
+    "loadError": [
+      "Impossible de charger les fournisseurs de modèles. Vérifiez votre connexion et réessayez."
+    ],
+    "retry": ["Réessayer"]
   },
   "agents": {
     "nav": {

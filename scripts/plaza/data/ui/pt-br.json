@@ -20,7 +20,10 @@
       "noApiKey": "Não requer chave de API",
       "protocols": "Protocolos"
     },
-    "empty": "Nenhum provedor de modelos encontrado. Tente outra palavra-chave ou categoria."
+    "empty": "Nenhum provedor de modelos encontrado. Tente outra palavra-chave ou categoria.",
+    "loading": "Carregando provedores de modelos…",
+    "loadError": "Não foi possível carregar os provedores de modelos. Verifique sua conexão e tente novamente.",
+    "retry": "Tentar novamente"
   },
   "agents": {
     "badge": "CATÁLOGO DE CAPACIDADES",

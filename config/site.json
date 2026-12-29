@@ -138,7 +138,7 @@
       "sitemap": true,
       "localized": true,
       "nav": "plaza",
-      "plaza": "models"
+      "api": "https://mcp.uchat.cn/api/models"
     },
     "agents": {
       "path": "/agents",

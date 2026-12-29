@@ -195,7 +195,9 @@ for (const d of CFG.site.copyDirs)
 {
   function leafKeys(obj, prefix = "", out = []) {
     if (Array.isArray(obj)) {
-      obj.forEach((v, i) => leafKeys(v, prefix ? prefix + "." + i : String(i), out));
+      obj.forEach((v, i) =>
+        leafKeys(v, prefix ? prefix + "." + i : String(i), out),
+      );
     } else if (obj && typeof obj === "object") {
       for (const key of Object.keys(obj))
         leafKeys(obj[key], prefix ? prefix + "." + key : key, out);
@@ -222,6 +224,20 @@ for (const d of CFG.site.copyDirs)
       if (actual !== expected)
         issues.push(`[广场] ${dir}/${code}.json 与英文文案结构不一致`);
     }
+  }
+}
+
+// 5c) 模型广场必须通过 Worker API 动态加载，而不是把供应商目录写死进 HTML
+{
+  const modelsApi = CFG.pages.models && CFG.pages.models.api;
+  if (!modelsApi)
+    issues.push("[模型广场] config/site.json 缺少 pages.models.api");
+  for (const [code] of LANGS) {
+    const raw = fs.readFileSync(outPath(code, "models"), "utf8");
+    if (modelsApi && !raw.includes(`data-api-url="${modelsApi}"`))
+      issues.push(`[模型广场] ${code}/models 未绑定 API ${modelsApi}`);
+    if (!raw.includes("data-plaza-card-template"))
+      issues.push(`[模型广场] ${code}/models 缺少卡片模板`);
   }
 }
 

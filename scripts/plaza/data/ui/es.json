@@ -20,7 +20,10 @@
       "noApiKey": "No requiere clave API",
       "protocols": "Protocolos"
     },
-    "empty": "Ningún proveedor de modelos coincide. Prueba con otra palabra clave o categoría."
+    "empty": "Ningún proveedor de modelos coincide. Prueba con otra palabra clave o categoría.",
+    "loading": "Cargando proveedores de modelos…",
+    "loadError": "No se pudieron cargar los proveedores de modelos. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar"
   },
   "agents": {
     "badge": "DIRECTORIO DE CAPACIDADES",
