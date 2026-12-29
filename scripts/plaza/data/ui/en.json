@@ -51,6 +51,9 @@
     "hostingNote": {
       "title": "Hosting & availability",
       "body": "The MCP service behind Agent Plaza runs on Cloudflare Workers' free tier. It may be affected by quotas, rate limits and platform availability, and stable or unlimited service is not guaranteed."
-    }
+    },
+    "loading": "Loading agents and tools…",
+    "loadError": "Couldn’t load agents and tools. Check your connection and try again.",
+    "retry": "Retry"
   }
 }

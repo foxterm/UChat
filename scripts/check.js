@@ -195,7 +195,9 @@ for (const d of CFG.site.copyDirs)
 {
   function leafKeys(obj, prefix = "", out = []) {
     if (Array.isArray(obj)) {
-      obj.forEach((v, i) => leafKeys(v, prefix ? prefix + "." + i : String(i), out));
+      obj.forEach((v, i) =>
+        leafKeys(v, prefix ? prefix + "." + i : String(i), out),
+      );
     } else if (obj && typeof obj === "object") {
       for (const key of Object.keys(obj))
         leafKeys(obj[key], prefix ? prefix + "." + key : key, out);
@@ -222,6 +224,23 @@ for (const d of CFG.site.copyDirs)
       if (actual !== expected)
         issues.push(`[广场] ${dir}/${code}.json 与英文文案结构不一致`);
     }
+  }
+}
+
+// 5c) 模型广场保持静态渲染；智能体广场必须通过 Worker API 动态加载
+{
+  const agentsApi = CFG.pages.agents && CFG.pages.agents.api;
+  if (!agentsApi)
+    issues.push("[智能体广场] config/site.json 缺少 pages.agents.api");
+  for (const [code] of LANGS) {
+    const modelsRaw = fs.readFileSync(outPath(code, "models"), "utf8");
+    if (!modelsRaw.includes('data-plaza-card="providers"'))
+      issues.push(`[模型广场] ${code}/models 缺少静态供应商卡片`);
+    const agentsRaw = fs.readFileSync(outPath(code, "agents"), "utf8");
+    if (agentsApi && !agentsRaw.includes(`data-api-url="${agentsApi}"`))
+      issues.push(`[智能体广场] ${code}/agents 未绑定 API ${agentsApi}`);
+    if (!agentsRaw.includes("data-plaza-card-template"))
+      issues.push(`[智能体广场] ${code}/agents 缺少卡片模板`);
   }
 }
 

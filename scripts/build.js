@@ -143,10 +143,12 @@ function renderPage(langCode, pageName) {
     htmlLang: lang.htmlLang,
   };
 
-  // Catalog pages get the localized provider / agent directory data.
-  if (cfg.plaza) {
-    locals.plaza = plaza.data(cfg.plaza, langCode);
+  // The model market is still built statically; the agent plaza fetches its
+  // catalog from the Worker API at runtime.
+  if (cfg.plaza === "models") {
+    locals.plaza = plaza.data("models", langCode);
   }
+  locals.plazaApi = cfg.api || "";
 
   // 404 等非语言化页面不渲染语言切换器：语言目录下没有对应页面，会生成死链
   locals.langSwitcher = cfg.localized

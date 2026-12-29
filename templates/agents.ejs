@@ -10,7 +10,12 @@
     <!-- Navigation -->
     <%- nav %>
 
-    <main>
+    <main
+      data-plaza-api
+      data-kind="agents"
+      data-api-url="<%= plazaApi %>"
+      data-lang="<%= lang.code %>"
+    >
       <!-- Hero -->
       <section
         class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-8 sm:pb-12 relative z-10 text-center"
@@ -107,8 +112,11 @@
           <div
             class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
           >
-            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
-              <%= plaza.counts.agents %>
+            <div
+              class="text-2xl sm:text-3xl font-extrabold text-white mb-1"
+              data-plaza-stat="agents"
+            >
+              –
             </div>
             <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
               <%= t["stats.agents.0"] %>
@@ -117,8 +125,11 @@
           <div
             class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
           >
-            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
-              <%= plaza.counts.tools %>
+            <div
+              class="text-2xl sm:text-3xl font-extrabold text-white mb-1"
+              data-plaza-stat="tools"
+            >
+              –
             </div>
             <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
               <%= t["stats.tools.0"] %>
@@ -127,8 +138,11 @@
           <div
             class="p-4 rounded-2xl bg-zinc-900/40 border border-zinc-800/70 text-center"
           >
-            <div class="text-2xl sm:text-3xl font-extrabold text-white mb-1">
-              <%= plaza.counts.categories %>
+            <div
+              class="text-2xl sm:text-3xl font-extrabold text-white mb-1"
+              data-plaza-stat="categories"
+            >
+              –
             </div>
             <div class="text-[10px] sm:text-xs text-zinc-400 leading-relaxed">
               <%= t["stats.categories.0"] %>
@@ -169,6 +183,25 @@
         </div>
       </section>
 
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <p
+          data-plaza-loading
+          class="text-center text-sm text-zinc-500 py-6"
+        >
+          <%= t["loading.0"] %>
+        </p>
+        <div data-plaza-error hidden class="text-center py-6">
+          <p class="text-sm text-zinc-400"><%= t["loadError.0"] %></p>
+          <button
+            type="button"
+            data-plaza-retry
+            class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 text-[11px] font-mono text-sky-300 hover:bg-sky-500 hover:text-white transition-colors"
+          >
+            <%= t["retry.0"] %>
+          </button>
+        </div>
+      </div>
+
       <!-- Agents -->
       <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12 sm:pb-16 relative z-10">
         <div class="text-center mb-8 sm:mb-10">
@@ -193,74 +226,72 @@
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
           >
             <span><%= t["all.0"] %></span>
-            <span class="opacity-60"><%= plaza.agents.length %></span>
+            <span class="opacity-60" data-plaza-all-count>–</span>
           </button>
-          <% for (const category of plaza.agentCategories) { %>
-          <button
-            type="button"
-            data-value="<%= category.id %>"
-            aria-pressed="false"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
-          >
-            <span aria-hidden="true"><%= category.icon %></span>
-            <span><%= category.title %></span>
-            <span class="opacity-60"><%= category.count %></span>
-          </button>
-          <% } %>
+          <template data-plaza-chip-template>
+            <button
+              type="button"
+              data-value=""
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+            >
+              <span aria-hidden="true" data-field="icon"></span>
+              <span data-field="title"></span>
+              <span class="opacity-60" data-field="count"></span>
+            </button>
+          </template>
         </div>
 
         <div
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-        >
-          <% for (const agent of plaza.agents) { %>
+          data-plaza-grid="agents"
+        ></div>
+
+        <template data-plaza-card-template="agents">
           <article
-            data-plaza-card="agents"
-            data-category="<%= agent.category %>"
-            data-search="<%= agent.searchText %>"
             class="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl hover:border-sky-500/40 transition-all duration-300 flex flex-col"
           >
             <div class="flex items-start gap-3 mb-3">
               <div
                 class="w-10 h-10 flex-shrink-0 rounded-xl bg-zinc-950/60 border border-white/5 flex items-center justify-center text-xl"
                 aria-hidden="true"
-              >
-                <%= agent.icon %>
-              </div>
+                data-field="icon"
+              ></div>
               <div class="min-w-0">
                 <div
                   class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1"
-                >
-                  <%= agent.categoryTitle %>
-                </div>
-                <h3 class="font-bold text-white text-sm">
-                  <%= agent.title %>
-                </h3>
+                  data-field="categoryTitle"
+                ></div>
+                <h3
+                  class="font-bold text-white text-sm"
+                  data-field="title"
+                ></h3>
               </div>
             </div>
 
-            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-              <%= agent.description %>
-            </p>
+            <p
+              class="text-xs text-zinc-400 leading-relaxed mb-4"
+              data-field="description"
+            ></p>
 
             <div
               class="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-zinc-800/70"
             >
-              <code class="text-[10px] font-mono text-zinc-500"
-                ><%= agent.id %></code
-              >
-              <% if (agent.upstreamUrl) { %>
+              <code
+                class="text-[10px] font-mono text-zinc-500"
+                data-field="id"
+              ></code>
               <a
-                href="<%= agent.upstreamUrl %>"
+                data-field="upstream"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-[10px] font-mono text-zinc-400 hover:text-sky-400 transition-colors"
+                hidden
                 ><%= t["labels.upstream.0"] %> ↗</a
               >
-              <% } %>
             </div>
           </article>
-          <% } %>
-        </div>
+        </template>
       </section>
 
       <!-- Tools -->
@@ -287,84 +318,88 @@
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
           >
             <span><%= t["all.0"] %></span>
-            <span class="opacity-60"><%= plaza.tools.length %></span>
+            <span class="opacity-60" data-plaza-all-count>–</span>
           </button>
-          <% for (const category of plaza.toolCategories) { %>
-          <button
-            type="button"
-            data-value="<%= category.id %>"
-            aria-pressed="false"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
-          >
-            <span aria-hidden="true"><%= category.icon %></span>
-            <span><%= category.title %></span>
-            <span class="opacity-60"><%= category.count %></span>
-          </button>
-          <% } %>
+          <template data-plaza-chip-template>
+            <button
+              type="button"
+              data-value=""
+              aria-pressed="false"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950/60 text-[11px] font-mono text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors aria-pressed:bg-sky-500 aria-pressed:border-sky-400/30 aria-pressed:text-white"
+            >
+              <span aria-hidden="true" data-field="icon"></span>
+              <span data-field="title"></span>
+              <span class="opacity-60" data-field="count"></span>
+            </button>
+          </template>
         </div>
 
         <div
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-        >
-          <% for (const tool of plaza.tools) { %>
+          data-plaza-grid="tools"
+        ></div>
+
+        <template data-plaza-card-template="tools">
           <article
-            data-plaza-card="tools"
-            data-category="<%= tool.category %>"
-            data-search="<%= tool.searchText %>"
             class="p-5 rounded-2xl bg-zinc-900/50 border border-zinc-800/70 backdrop-blur-xl hover:border-sky-500/40 transition-all duration-300 flex flex-col"
           >
             <div class="flex items-start gap-3 mb-3">
               <div
                 class="w-10 h-10 flex-shrink-0 rounded-xl bg-zinc-950/60 border border-white/5 flex items-center justify-center text-xl"
                 aria-hidden="true"
-              >
-                <%= tool.icon %>
-              </div>
+                data-field="icon"
+              ></div>
               <div class="min-w-0">
                 <div
                   class="text-[10px] font-mono uppercase tracking-widest text-sky-400 mb-1"
-                >
-                  <%= tool.categoryTitle %>
-                </div>
-                <h3 class="font-bold text-white text-sm">
-                  <%= tool.title %>
-                </h3>
+                  data-field="categoryTitle"
+                ></div>
+                <h3
+                  class="font-bold text-white text-sm"
+                  data-field="title"
+                ></h3>
               </div>
             </div>
 
-            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
-              <%= tool.description %>
-            </p>
+            <p
+              class="text-xs text-zinc-400 leading-relaxed mb-4"
+              data-field="description"
+            ></p>
 
             <div class="flex flex-wrap items-center gap-1.5 mb-4">
               <span
                 class="text-[10px] font-mono uppercase tracking-widest text-zinc-500"
                 ><%= t["labels.params.0"] %></span
               >
-              <% if (tool.parameters.length === 0) { %>
-              <span class="text-[11px] text-zinc-400"
+              <span
+                class="text-[11px] text-zinc-400"
+                data-field="noParams"
                 ><%= t["labels.noParams.0"] %></span
               >
-              <% } %> <% for (const parameter of tool.parameters) { %>
-              <code
-                class="text-[10px] font-mono text-zinc-300 bg-zinc-950/60 border border-zinc-800 rounded px-1.5 py-0.5"
-                ><%= parameter.name %><% if (parameter.required) { %><span
-                    class="text-sky-400"
-                    aria-hidden="true"
-                    >*</span
-                  ><% } %></code
-              >
-              <% } %>
+              <span class="contents" data-field="params"></span>
             </div>
 
             <div class="mt-auto pt-4 border-t border-zinc-800/70">
-              <code class="text-[10px] font-mono text-zinc-500"
-                ><%= tool.name %></code
-              >
+              <code
+                class="text-[10px] font-mono text-zinc-500"
+                data-field="name"
+              ></code>
             </div>
           </article>
-          <% } %>
-        </div>
+        </template>
+
+        <template data-plaza-param-template>
+          <code
+            class="text-[10px] font-mono text-zinc-300 bg-zinc-950/60 border border-zinc-800 rounded px-1.5 py-0.5"
+            ><span data-field="name"></span
+            ><span
+              class="text-sky-400"
+              aria-hidden="true"
+              data-field="required"
+              >*</span
+            ></code
+          >
+        </template>
       </section>
 
       <p

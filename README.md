@@ -43,33 +43,38 @@ flowchart LR
   out --> edge[Tencent EdgeOne]
   geo[edge-functions/geo] --> banner[language banner]
   banner --> out
-  plaza[scripts/plaza data] --> build
+  plaza[scripts/plaza model data] --> build
+  worker[MCP Worker /api/agents] -.fetch.-> out
 ```
 
-| Path                  | Purpose                                                                     |
-| --------------------- | --------------------------------------------------------------------------- |
-| `config/site.json`    | baseUrl, languages, page/nav/footer/product tables, SEO meta defaults       |
-| `templates/index.ejs` | the landing page (hero, 2.0 release notes, features, tools, providers, pricing, FAQ, download) |
-| `templates/models.ejs` | the model provider directory (`/models`)                            |
-| `templates/agents.ejs` | the agent & tool directory (`/agents`)                              |
-| `templates/404.ejs`   | English-only 404 (not localized, so no hreflang alternates)                 |
-| `templates/partials/` | `head`, `nav`, `footer`, `langSwitcher`                                     |
-| `i18n/<lang>.json`    | `_meta`, `_shared`, `index`, `models`, `agents`, `_seo` for one language     |
-| `scripts/plaza/`      | catalog metadata, per-locale catalog copy, page UI merge tooling            |
-| `scripts/build.js`    | render → minify HTML → terser inline JS → Tailwind → sitemap/robots         |
-| `scripts/check.js`    | post-build invariants; run it after every content change                    |
-| `public/`             | favicon set, images, `style.css`, `script.js`, `llms.txt`                   |
-| `edge-functions/geo/` | returns visitor country to the browser, CORS allow-list                     |
-| `edgeone.json`        | EdgeOne build command, output dir, `/zh*` → `/zh-hans                       | zh-hant` 301s |
+| Path                   | Purpose                                                                                        |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| `config/site.json`     | baseUrl, languages, page/nav/footer/product tables, SEO meta defaults                          |
+| `templates/index.ejs`  | the landing page (hero, 2.0 release notes, features, tools, providers, pricing, FAQ, download) |
+| `templates/models.ejs` | the model provider directory (`/models`)                                                       |
+| `templates/agents.ejs` | the agent & tool directory (`/agents`), fetched from the Worker API at runtime                 |
+| `templates/404.ejs`    | English-only 404 (not localized, so no hreflang alternates)                                    |
+| `templates/partials/`  | `head`, `nav`, `footer`, `langSwitcher`                                                        |
+| `i18n/<lang>.json`     | `_meta`, `_shared`, `index`, `models`, `agents`, `_seo` for one language                       |
+| `scripts/plaza/`       | model catalog metadata, per-locale model copy, page UI merge tooling                           |
+| `scripts/build.js`     | render → minify HTML → terser inline JS → Tailwind → sitemap/robots                            |
+| `scripts/check.js`     | post-build invariants; run it after every content change                                       |
+| `public/`              | favicon set, images, `style.css`, `script.js`, `llms.txt`                                      |
+| `edge-functions/geo/`  | returns visitor country to the browser, CORS allow-list                                        |
+| `edgeone.json`         | EdgeOne build command, output dir, `/zh*` → `/zh-hans                                          | zh-hant` 301s |
 
 ## Plazas
 
 `/models` and `/agents` are localized catalog pages rendered with the same site
-shell (head, nav, footer, Tailwind theme) as the landing page. Their catalog copy
-lives in `scripts/plaza/data/locales/<lang>.json`, page UI copy in
+shell (head, nav, footer, Tailwind theme) as the landing page. The model market
+is built statically from `scripts/plaza/data/models.json` and the per-locale
+model copy. The agent plaza fetches its catalog from
+`https://mcp.uchat.cn/api/agents?lang=<locale>` at runtime, so agent and tool
+changes ship with the Worker without rebuilding this site. Page UI copy lives in
 `scripts/plaza/data/ui/<lang>.json`, and `scripts/plaza/apply-i18n.js` merges UI,
 nav/footer strings and `_seo` into `i18n/<lang>.json`. See
-[docs/plazas.md](docs/plazas.md) for the data layout and extension steps.
+[docs/plazas.md](docs/plazas.md) for the API contract, data layout and extension
+steps.
 
 ## Conventions
 

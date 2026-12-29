@@ -51,6 +51,9 @@
     "hostingNote": {
       "title": "Alojamiento y disponibilidad",
       "body": "El servicio MCP que usa el Agent Plaza funciona en el plan gratuito de Cloudflare Workers. Puede verse afectado por cuotas, límites de velocidad y la disponibilidad de la plataforma; no se garantiza un servicio estable ni ilimitado."
-    }
+    },
+    "loading": "Cargando agentes y herramientas…",
+    "loadError": "No se pudieron cargar los agentes ni las herramientas. Revisa tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar"
   }
 }

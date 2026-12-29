@@ -51,6 +51,9 @@
     "hostingNote": {
       "title": "Hosting und Verfügbarkeit",
       "body": "Der MCP-Dienst hinter dem Agent Plaza läuft im kostenlosen Tarif von Cloudflare Workers. Er kann durch Kontingente, Ratenbegrenzungen und die Verfügbarkeit der Plattform beeinträchtigt werden; stabile oder unbegrenzte Verfügbarkeit ist nicht garantiert."
-    }
+    },
+    "loading": "Agenten und Tools werden geladen…",
+    "loadError": "Agenten und Tools konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "retry": "Erneut versuchen"
   }
 }

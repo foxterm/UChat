@@ -51,6 +51,9 @@
     "hostingNote": {
       "title": "Hébergement et disponibilité",
       "body": "Le service MCP utilisé par l’Agent Plaza fonctionne sur l’offre gratuite de Cloudflare Workers. Il peut être affecté par les quotas, la limitation de débit et la disponibilité de la plateforme ; une disponibilité stable ou illimitée n’est pas garantie."
-    }
+    },
+    "loading": "Chargement des agents et des outils…",
+    "loadError": "Impossible de charger les agents et les outils. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer"
   }
 }
