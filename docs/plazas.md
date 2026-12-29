@@ -1,7 +1,7 @@
 # 模型广场与智能体广场
 
 > 页面：<https://uchat.cn/models>、<https://uchat.cn/agents>。
-> 模型广场由本站静态生成；智能体广场在浏览器端从 `https://mcp.uchat.cn/api/agents` 动态读取目录。
+> 模型广场由本站静态生成；智能体广场在浏览器端从 `https://mcp.foxterm.app/api/agents` 动态读取目录。
 > 预览：![模型广场](model-plaza.png) ![智能体广场](agent-plaza.png)
 
 ## 页面
@@ -18,7 +18,7 @@
 智能体广场不把智能体与工具列表写进构建产物。页面读取 `config/site.json` 中的 `pages.agents.api`，请求：
 
 ```http
-GET https://mcp.uchat.cn/api/agents?lang=<locale>
+GET https://mcp.foxterm.app/api/agents?lang=<locale>
 ```
 
 - `lang` 使用站点的语言代码（`en`、`zh-hans`、`zh-hant`、`ja`、`de`、`ru`、`fr`、`es`、`ko`、`pt-br`），也接受 `zh`、`zh-cn`、`pt` 等别名；未提供时按 `Accept-Language` 匹配，最终回退英文。
@@ -62,6 +62,6 @@ GET https://mcp.uchat.cn/api/agents?lang=<locale>
 
 - `npm run build`
 - `npm run check`
-- `curl 'https://mcp.uchat.cn/api/agents?lang=zh-hans'` 检查 API 返回与 CORS。
+- `curl 'https://mcp.foxterm.app/api/agents?lang=zh-hans'` 检查 API 返回与 CORS。
 - 浏览器验证 `/models` 的静态目录，以及 `/agents` 在多个语言下的显示、搜索、分类筛选、空结果提示和加载失败后的重试。
 - 每个语言页面都应出现站点原有导航、页脚和语言切换器。

@@ -148,7 +148,7 @@
       "sitemap": true,
       "localized": true,
       "nav": "plaza",
-      "api": "https://mcp.uchat.cn/api/agents"
+      "api": "https://mcp.foxterm.app/api/agents"
     }
   },
   "nav": {

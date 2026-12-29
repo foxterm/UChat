@@ -69,7 +69,7 @@ flowchart LR
 shell (head, nav, footer, Tailwind theme) as the landing page. The model market
 is built statically from `scripts/plaza/data/models.json` and the per-locale
 model copy. The agent plaza fetches its catalog from
-`https://mcp.uchat.cn/api/agents?lang=<locale>` at runtime, so agent and tool
+`https://mcp.foxterm.app/api/agents?lang=<locale>` at runtime, so agent and tool
 changes ship with the Worker without rebuilding this site. Page UI copy lives in
 `scripts/plaza/data/ui/<lang>.json`, and `scripts/plaza/apply-i18n.js` merges UI,
 nav/footer strings and `_seo` into `i18n/<lang>.json`. See

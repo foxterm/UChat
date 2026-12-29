@@ -65,7 +65,7 @@ flowchart LR
 
 `/models` 与 `/agents` 是本地化的目录页面，和落地页共用同一套站点外壳（head、导航、页脚、
 Tailwind 主题）。模型广场由 `scripts/plaza/data/models.json` 与各语言模型文案静态构建；
-智能体广场运行时从 `https://mcp.uchat.cn/api/agents?lang=<locale>` 拉取目录，更新智能体
+智能体广场运行时从 `https://mcp.foxterm.app/api/agents?lang=<locale>` 拉取目录，更新智能体
 或工具只需部署 Worker，不必重新构建官网。页面 UI 文案在
 `scripts/plaza/data/ui/<lang>.json`；`scripts/plaza/apply-i18n.js` 会把 UI、导航/页脚文案与
 `_seo` 合并进 `i18n/<lang>.json`。API 约定、数据结构和扩展方式见
