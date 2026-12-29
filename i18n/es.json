@@ -297,6 +297,12 @@
         {
           "q": ["¿Qué idiomas y regiones son compatibles?"],
           "a": ["UChat AI admite 72 idiomas y regiones."]
+        },
+        {
+          "q": ["¿Por qué UChat AI es gratis?"],
+          "a": [
+            "UChat AI se financia con nuestro trabajo de asesoría de ingeniería, no con suscripciones, anuncios ni tus tokens. Ingresamos con asesoría de ingeniería para Apple nativo, así que no hay muro de pago, ni plan Pro, ni recargo por uso. Trae tu propia clave de modelo y usa la app completa."
+          ]
         }
       ]
     },

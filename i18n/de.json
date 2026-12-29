@@ -299,6 +299,12 @@
         {
           "q": ["Welche Sprachen und Regionen werden unterstützt?"],
           "a": ["UChat AI unterstützt 72 Sprachen und Regionen."]
+        },
+        {
+          "q": ["Warum ist UChat AI kostenlos?"],
+          "a": [
+            "UChat AI wird durch unsere Engineering-Beratung finanziert – nicht durch Abos, Werbung oder deine Tokens. Unsere Einnahmen stammen aus nativer Apple-Engineering-Beratung, daher gibt es keine Paywall, keinen Pro-Tarif und keinen Aufschlag auf die Nutzung. Bring deinen eigenen Modellschlüssel mit und nutze die vollständige App."
+          ]
         }
       ]
     },

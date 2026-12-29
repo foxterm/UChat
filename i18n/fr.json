@@ -301,6 +301,12 @@
         {
           "q": ["Quelles langues et régions sont prises en charge ?"],
           "a": ["UChat AI prend en charge 72 langues et régions."]
+        },
+        {
+          "q": ["Pourquoi UChat AI est-il gratuit ?"],
+          "a": [
+            "UChat AI est financé par notre activité de conseil en ingénierie, pas par des abonnements, de la publicité ou vos tokens. Nos revenus viennent du conseil en ingénierie Apple natif, donc pas de paywall, pas d'offre Pro et pas de marge sur l'usage. Apportez votre propre clé de modèle et utilisez l'application complète."
+          ]
         }
       ]
     },

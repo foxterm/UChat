@@ -9,7 +9,7 @@
 > - Tech Stack: 100% native Swift and SwiftUI; no Electron, no web wrapper
 > - Privacy: no account, no analytics or tracking SDKs; App Sandbox on every build; API keys in the Keychain; conversations, attachments and memory stay on-device
 > - Agent runtime: Hermes, a typed capability sandbox with no shell, no process launch and no module loading
-> - Licensing: free; all features unlocked; no subscription or in-app purchases
+> - Licensing: free; all features unlocked; no subscription or in-app purchases; funded by the team's engineering advisory work, not by ads, subscriptions, or user tokens
 > - Website languages: 10 languages served from localized URL paths (e.g. /zh-hans/, /de/, /ja/)
 > - App languages: UChat AI supports 72 languages and regions
 > - Related hubs: blog.foxterm.app (development blog), security.foxterm.app (advisories), advisory.foxterm.app (engineering advisory), github.com/foxterm (open source)
@@ -77,12 +77,14 @@ Agent Plaza: ten upstream agents — DeepWiki, Context7, Microsoft Learn, AWS Kn
 ## Pricing
 
 - **Free:** every feature unlocked, all provider options included, no subscription, no ads, no in-app purchases.
+- **Why free:** Development is funded by the team's engineering advisory work (https://advisory.foxterm.app/), not by subscriptions, ads, or user tokens.
 
 ## Frequently Asked Questions
 
 - **What is UChat AI 2.0?** It is a 100% native AI agent for macOS, iPhone and iPad that connects to your model provider with your own key and works inside a sandbox with real tools, explicit approvals and no shell.
 - **What's new in 2.0?** A rewritten agent runtime with task plans, a live activity panel, three-layer context compaction, tool search, a forced close-out at the 15-step limit, MCP support (every call confirmed; remote execution outside the local workspace sandbox) and a network egress policy with per-session and per-turn approvals.
 - **Does it cost anything?** No. It is free on the App Store with all features unlocked.
+- **Why is UChat AI free?** It is funded by the team's engineering advisory work, not by subscriptions, ads, or user tokens, so there is no paywall, Pro tier, or usage markup.
 - **Can I use it without an API key?** Yes — Ollama runs locally and needs no key. LM Studio, vLLM or a llama.cpp server can be used through an OpenAI-compatible endpoint. The built-in Llama (Local) provider can also run a GGUF file directly on your device.
 - **How do local GGUF models work?** Add Llama (Local) in Settings → Models, choose a `.gguf` file through the system file picker, and grant access once. The embedded llama.cpp runtime runs the model on-device; no model weights are bundled and the file is not uploaded.
 - **Can it read or change my files?** Only in a workspace you grant, with read-only by default and approval gates for writes. There is no shell or arbitrary command execution.
