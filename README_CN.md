@@ -41,34 +41,31 @@ flowchart LR
   out --> edge[腾讯云 EdgeOne]
   geo[edge-functions/geo] --> banner[语言提示条]
   banner --> out
-  plaza[scripts/plaza 智能体数据] --> build
-  worker[MCP Worker /api/models] -.fetch.-> out
+  plaza[scripts/plaza 目录数据] --> build
 ```
 
-| 路径                   | 作用                                                                |
-| ---------------------- | ------------------------------------------------------------------- |
-| `config/site.json`     | baseUrl、语言表、页面/导航/页脚/产品表、SEO 默认 meta               |
-| `templates/index.ejs`  | 落地页正文（首屏、2.0 新特性、特性、工具、供应商、定价、FAQ、下载） |
-| `templates/models.ejs` | 模型供应商目录（`/models`），运行时从 Worker API 拉取               |
-| `templates/agents.ejs` | 智能体与工具目录（`/agents`）                                       |
-| `templates/404.ejs`    | 仅英文的 404（不做语言化，因此不输出 hreflang）                     |
-| `templates/partials/`  | `head`、`nav`、`footer`、`langSwitcher` 四个片段                    |
-| `i18n/<lang>.json`     | 单语言的 `_meta`、`_shared`、`index`、`models`、`agents`、`_seo`    |
-| `scripts/plaza/`       | 智能体目录元数据、各语言目录文案、页面文案合并脚本                  |
-| `scripts/build.js`     | 渲染 → HTML 压缩 → 内联 JS terser → Tailwind → sitemap/robots       |
-| `scripts/check.js`     | 构建后不变量校验，改完文案必须跑                                    |
-| `public/`              | favicon 全套、图片、`style.css`、`script.js`、`llms.txt`            |
-| `edge-functions/geo/`  | 给浏览器返回访客国家，含 CORS 白名单                                |
-| `edgeone.json`         | EdgeOne 构建命令与输出目录，`/zh*` → `/zh-hans                      | zh-hant` 的 301 |
+| 路径                  | 作用                                                          |
+| --------------------- | ------------------------------------------------------------- |
+| `config/site.json`    | baseUrl、语言表、页面/导航/页脚/产品表、SEO 默认 meta         |
+| `templates/index.ejs` | 落地页正文（首屏、2.0 新特性、特性、工具、供应商、定价、FAQ、下载） |
+| `templates/models.ejs` | 模型供应商目录（`/models`）                                   |
+| `templates/agents.ejs` | 智能体与工具目录（`/agents`）                                 |
+| `templates/404.ejs`   | 仅英文的 404（不做语言化，因此不输出 hreflang）               |
+| `templates/partials/` | `head`、`nav`、`footer`、`langSwitcher` 四个片段              |
+| `i18n/<lang>.json`    | 单语言的 `_meta`、`_shared`、`index`、`models`、`agents`、`_seo` |
+| `scripts/plaza/`      | 目录元数据、各语言目录文案、页面文案合并脚本                  |
+| `scripts/build.js`    | 渲染 → HTML 压缩 → 内联 JS terser → Tailwind → sitemap/robots |
+| `scripts/check.js`    | 构建后不变量校验，改完文案必须跑                              |
+| `public/`             | favicon 全套、图片、`style.css`、`script.js`、`llms.txt`      |
+| `edge-functions/geo/` | 给浏览器返回访客国家，含 CORS 白名单                          |
+| `edgeone.json`        | EdgeOne 构建命令与输出目录，`/zh*` → `/zh-hans                | zh-hant` 的 301 |
 
 ## 广场
 
 `/models` 与 `/agents` 是本地化的目录页面，和落地页共用同一套站点外壳（head、导航、页脚、
-Tailwind 主题）。模型广场运行时从 `https://mcp.uchat.cn/api/models?lang=<locale>` 拉取
-供应商目录，更新供应商只需部署 Worker，不必重新构建官网。智能体目录文案在
-`scripts/plaza/data/locales/<lang>.json`，页面 UI 文案在 `scripts/plaza/data/ui/<lang>.json`；
-`scripts/plaza/apply-i18n.js` 会把 UI、导航/页脚文案与 `_seo` 合并进 `i18n/<lang>.json`。
-API 约定、数据结构和扩展方式见 [docs/plazas.md](docs/plazas.md)。
+Tailwind 主题）。目录文案在 `scripts/plaza/data/locales/<lang>.json`，页面 UI 文案在
+`scripts/plaza/data/ui/<lang>.json`；`scripts/plaza/apply-i18n.js` 会把 UI、导航/页脚文案与
+`_seo` 合并进 `i18n/<lang>.json`。数据结构和扩展方式见 [docs/plazas.md](docs/plazas.md)。
 
 ## 约定
 

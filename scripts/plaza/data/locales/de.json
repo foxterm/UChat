@@ -1,4 +1,114 @@
 {
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "Modell-Labs",
+        "description": "Offizielle APIs der führenden Modell-Labs."
+      },
+      "cloud": {
+        "title": "Cloud & Inferenz",
+        "description": "Cloud-Anbieter und gehostete Inferenzplattformen."
+      },
+      "gateway": {
+        "title": "Router & Gateways",
+        "description": "Router und Gateways, die mehrere Modelle bündeln."
+      },
+      "local": {
+        "title": "Lokal & auf dem Gerät",
+        "description": "Modelle, die lokal oder auf dem Gerät laufen."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Offizielle OpenAI-Modelle über Responses und Chat Completions."
+      },
+      "anthropic": {
+        "description": "Anthropic-Claude-Modelle über die native Messages-API."
+      },
+      "google": {
+        "description": "Google-Gemini-Modelle über die Protokolle Gemini und Interactions."
+      },
+      "xai": {
+        "description": "xAI-Grok-Modelle über die Protokolle Responses und Chat."
+      },
+      "meta": {
+        "description": "Meta-Modelle über die Protokolle Responses und Chat."
+      },
+      "mistral": {
+        "description": "Mistral-AI-Modelle über OpenAI-kompatible Chat Completions."
+      },
+      "cohere": {
+        "description": "Cohere-Command-Modelle über das Protokoll Cohere Chat."
+      },
+      "perplexity": {
+        "description": "Perplexity-Modelle mit webbasierten Antworten, OpenAI-kompatibel."
+      },
+      "deepseek": {
+        "description": "DeepSeek-Modelle über OpenAI-kompatible Chat Completions."
+      },
+      "moonshot": {
+        "description": "Moonshot/Kimi-Modelle, OpenAI-kompatibel."
+      },
+      "alibaba": {
+        "description": "Alibaba Cloud Model Studio/Qwen-Modelle im Kompatibilitätsmodus."
+      },
+      "sarvam": {
+        "description": "Sarvam-AI-Modelle für indische Sprachen, OpenAI-kompatibel."
+      },
+      "azure": {
+        "description": "Azure-OpenAI-Bereitstellungen über das Azure-OpenAI-Protokoll und den Ressourcen-Endpunkt.",
+        "endpointNote": "Von der Azure-Ressource festgelegt"
+      },
+      "google.vertex": {
+        "description": "Gemini-Modelle auf Google Vertex AI über das Vertex-Protokoll.",
+        "endpointNote": "Vom Google-Cloud-Projekt festgelegt"
+      },
+      "bedrock": {
+        "description": "Amazon-Bedrock-Modelle über die Protokolle Converse und Mantle.",
+        "endpointNote": "Von der AWS-Region festgelegt"
+      },
+      "groq": {
+        "description": "Groq-Schnellinferenz über OpenAI-kompatible Chat Completions."
+      },
+      "togetherai": {
+        "description": "Gehostete Modelle von Together AI, OpenAI-kompatibel."
+      },
+      "fireworks": {
+        "description": "Fireworks-AI-Inferenz über OpenAI-kompatible Chat Completions."
+      },
+      "cerebras": {
+        "description": "Cerebras-Schnellinferenz, OpenAI-kompatibel."
+      },
+      "deepinfra": {
+        "description": "DeepInfra-Inferenz über OpenAI-kompatible Chat Completions."
+      },
+      "baseten": {
+        "description": "Baseten-Modellbereitstellungen, OpenAI-kompatibel."
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers über OpenAI Responses."
+      },
+      "openrouter": {
+        "description": "OpenRouter bündelt Modelle vieler Anbieter, OpenAI-kompatibel."
+      },
+      "vercel": {
+        "description": "Vercel-v0-Modelle, OpenAI-kompatibel."
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway, OpenAI-kompatibel."
+      },
+      "ollama": {
+        "description": "Lokale Ollama-Runtime mit einem OpenAI-kompatiblen Endpunkt."
+      },
+      "lmstudio": {
+        "description": "Lokales LM Studio mit einem OpenAI-kompatiblen Endpunkt."
+      },
+      "apple": {
+        "description": "Apple Foundation Models auf dem Gerät, kein API-Key nötig.",
+        "endpointNote": "Auf dem Gerät, kein Endpunkt nötig"
+      }
+    }
+  },
   "agents": {
     "agentCategories": {
       "code": {

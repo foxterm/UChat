@@ -1,4 +1,114 @@
 {
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "Labos de modèles",
+        "description": "API officielles des principaux labos de modèles."
+      },
+      "cloud": {
+        "title": "Cloud et inférence",
+        "description": "Fournisseurs cloud et plateformes d'inférence hébergées."
+      },
+      "gateway": {
+        "title": "Routeurs et passerelles",
+        "description": "Routeurs et passerelles qui agrègent plusieurs modèles."
+      },
+      "local": {
+        "title": "Local et sur l'appareil",
+        "description": "Modèles exécutés en local ou sur l'appareil."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Modèles officiels d'OpenAI via les protocoles Responses et Chat Completions."
+      },
+      "anthropic": {
+        "description": "Modèles Claude d'Anthropic via l'API Messages native."
+      },
+      "google": {
+        "description": "Modèles Google Gemini via les protocoles Gemini et Interactions."
+      },
+      "xai": {
+        "description": "Modèles xAI Grok via les protocoles Responses et Chat."
+      },
+      "meta": {
+        "description": "Modèles Meta via les protocoles Responses et Chat."
+      },
+      "mistral": {
+        "description": "Modèles Mistral AI compatibles OpenAI via Chat Completions."
+      },
+      "cohere": {
+        "description": "Modèles Cohere Command via le protocole Cohere Chat."
+      },
+      "perplexity": {
+        "description": "Modèles Perplexity compatibles OpenAI, avec réponses sourcées sur le web."
+      },
+      "deepseek": {
+        "description": "Modèles DeepSeek compatibles OpenAI via Chat Completions."
+      },
+      "moonshot": {
+        "description": "Modèles Moonshot / Kimi, compatibles OpenAI."
+      },
+      "alibaba": {
+        "description": "Modèles Alibaba Cloud Model Studio / Qwen via le mode compatible."
+      },
+      "sarvam": {
+        "description": "Modèles Sarvam AI pour les langues indiennes, compatibles OpenAI."
+      },
+      "azure": {
+        "description": "Déploiements Azure OpenAI via le protocole Azure OpenAI et le point de terminaison de la ressource.",
+        "endpointNote": "Défini par la ressource Azure"
+      },
+      "google.vertex": {
+        "description": "Modèles Gemini sur Google Vertex AI via le protocole Vertex.",
+        "endpointNote": "Défini par le projet Google Cloud"
+      },
+      "bedrock": {
+        "description": "Modèles Amazon Bedrock via les protocoles Converse et Mantle.",
+        "endpointNote": "Défini par la région AWS"
+      },
+      "groq": {
+        "description": "Inférence rapide Groq compatible OpenAI via Chat Completions."
+      },
+      "togetherai": {
+        "description": "Modèles hébergés Together AI, compatibles OpenAI."
+      },
+      "fireworks": {
+        "description": "Inférence Fireworks AI compatible OpenAI via Chat Completions."
+      },
+      "cerebras": {
+        "description": "Inférence rapide Cerebras, compatible OpenAI."
+      },
+      "deepinfra": {
+        "description": "Inférence DeepInfra compatible OpenAI via Chat Completions."
+      },
+      "baseten": {
+        "description": "Déploiements de modèles Baseten, compatibles OpenAI."
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers via le protocole OpenAI Responses."
+      },
+      "openrouter": {
+        "description": "OpenRouter agrège les modèles de nombreux fournisseurs, compatible OpenAI."
+      },
+      "vercel": {
+        "description": "Modèles Vercel v0, compatibles OpenAI."
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway, compatible OpenAI."
+      },
+      "ollama": {
+        "description": "Runtime Ollama local avec un point de terminaison compatible OpenAI."
+      },
+      "lmstudio": {
+        "description": "LM Studio local avec un point de terminaison compatible OpenAI."
+      },
+      "apple": {
+        "description": "Apple Foundation Models sur l'appareil, sans clé API.",
+        "endpointNote": "Sur l'appareil, aucun point de terminaison requis"
+      }
+    }
+  },
   "agents": {
     "agentCategories": {
       "code": {

@@ -1,4 +1,114 @@
 {
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "Laboratorios de modelos",
+        "description": "API oficiales de los principales laboratorios de modelos."
+      },
+      "cloud": {
+        "title": "Nube e inferencia",
+        "description": "Proveedores en la nube y plataformas de inferencia alojada."
+      },
+      "gateway": {
+        "title": "Routers y pasarelas",
+        "description": "Routers y pasarelas que agrupan varios modelos."
+      },
+      "local": {
+        "title": "Local y en el dispositivo",
+        "description": "Modelos que se ejecutan en local o en el dispositivo."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Modelos oficiales de OpenAI con Responses y Chat Completions."
+      },
+      "anthropic": {
+        "description": "Modelos Anthropic Claude con la API Messages nativa."
+      },
+      "google": {
+        "description": "Modelos Google Gemini con los protocolos Gemini e Interactions."
+      },
+      "xai": {
+        "description": "Modelos xAI Grok con los protocolos Responses y Chat."
+      },
+      "meta": {
+        "description": "Modelos de Meta con los protocolos Responses y Chat."
+      },
+      "mistral": {
+        "description": "Modelos Mistral AI con Chat Completions compatible con OpenAI."
+      },
+      "cohere": {
+        "description": "Modelos Cohere Command con el protocolo Cohere Chat."
+      },
+      "perplexity": {
+        "description": "Modelos Perplexity con respuestas basadas en la web, compatibles con OpenAI."
+      },
+      "deepseek": {
+        "description": "Modelos DeepSeek mediante Chat Completions compatible con OpenAI."
+      },
+      "moonshot": {
+        "description": "Modelos Moonshot / Kimi, compatibles con OpenAI."
+      },
+      "alibaba": {
+        "description": "Modelos Alibaba Cloud Model Studio / Qwen en modo compatible."
+      },
+      "sarvam": {
+        "description": "Modelos Sarvam AI para idiomas de la India, compatibles con OpenAI."
+      },
+      "azure": {
+        "description": "Despliegues de Azure OpenAI con el protocolo Azure OpenAI y el endpoint del recurso.",
+        "endpointNote": "Lo define el recurso de Azure"
+      },
+      "google.vertex": {
+        "description": "Modelos Gemini en Google Vertex AI con el protocolo Vertex.",
+        "endpointNote": "Lo define el proyecto de Google Cloud"
+      },
+      "bedrock": {
+        "description": "Modelos Amazon Bedrock con los protocolos Converse y Mantle.",
+        "endpointNote": "Lo define la región de AWS"
+      },
+      "groq": {
+        "description": "Inferencia rápida de Groq con Chat Completions compatible con OpenAI."
+      },
+      "togetherai": {
+        "description": "Modelos alojados de Together AI, compatibles con OpenAI."
+      },
+      "fireworks": {
+        "description": "Inferencia de Fireworks AI con Chat Completions compatible con OpenAI."
+      },
+      "cerebras": {
+        "description": "Inferencia rápida de Cerebras, compatible con OpenAI."
+      },
+      "deepinfra": {
+        "description": "Inferencia de DeepInfra con Chat Completions compatible con OpenAI."
+      },
+      "baseten": {
+        "description": "Despliegues de modelos Baseten, compatibles con OpenAI."
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers con OpenAI Responses."
+      },
+      "openrouter": {
+        "description": "OpenRouter reúne modelos de numerosos proveedores y es compatible con OpenAI."
+      },
+      "vercel": {
+        "description": "Modelos Vercel v0, compatibles con OpenAI."
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway, compatible con OpenAI."
+      },
+      "ollama": {
+        "description": "Runtime local de Ollama con endpoint compatible con OpenAI."
+      },
+      "lmstudio": {
+        "description": "LM Studio local con endpoint compatible con OpenAI."
+      },
+      "apple": {
+        "description": "Apple Foundation Models en el dispositivo, sin clave API.",
+        "endpointNote": "En el dispositivo, sin endpoint"
+      }
+    }
+  },
   "agents": {
     "agentCategories": {
       "code": {

@@ -1,4 +1,114 @@
 {
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "모델 랩",
+        "description": "주요 모델 랩의 공식 API."
+      },
+      "cloud": {
+        "title": "클라우드 및 추론",
+        "description": "클라우드 프로바이더와 호스팅 추론 플랫폼."
+      },
+      "gateway": {
+        "title": "라우터 및 게이트웨이",
+        "description": "여러 모델을 통합하는 라우터와 게이트웨이."
+      },
+      "local": {
+        "title": "로컬 및 온디바이스",
+        "description": "로컬 또는 기기에서 실행되는 모델."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Responses와 Chat Completions 프로토콜을 지원하는 OpenAI 공식 모델."
+      },
+      "anthropic": {
+        "description": "네이티브 Messages API를 사용하는 Anthropic Claude 모델."
+      },
+      "google": {
+        "description": "Gemini와 Interactions 프로토콜을 지원하는 Google Gemini 모델."
+      },
+      "xai": {
+        "description": "Responses와 Chat 프로토콜을 지원하는 xAI Grok 모델."
+      },
+      "meta": {
+        "description": "Responses와 Chat 프로토콜을 지원하는 Meta 모델."
+      },
+      "mistral": {
+        "description": "OpenAI 호환 Chat Completions로 제공되는 Mistral AI 모델."
+      },
+      "cohere": {
+        "description": "Cohere Chat 프로토콜을 사용하는 Cohere Command 모델."
+      },
+      "perplexity": {
+        "description": "웹 정보에 근거한 답변을 제공하는 OpenAI 호환 Perplexity 모델."
+      },
+      "deepseek": {
+        "description": "OpenAI 호환 Chat Completions로 제공되는 DeepSeek 모델."
+      },
+      "moonshot": {
+        "description": "OpenAI 호환 Moonshot / Kimi 모델."
+      },
+      "alibaba": {
+        "description": "호환 모드로 제공되는 Alibaba Cloud Model Studio / Qwen 모델."
+      },
+      "sarvam": {
+        "description": "인도 언어를 위한 OpenAI 호환 Sarvam AI 모델."
+      },
+      "azure": {
+        "description": "Azure OpenAI 프로토콜과 리소스 엔드포인트로 연결하는 Azure OpenAI 배포.",
+        "endpointNote": "Azure 리소스에 따라 결정"
+      },
+      "google.vertex": {
+        "description": "Vertex 프로토콜을 사용하는 Google Vertex AI의 Gemini 모델.",
+        "endpointNote": "Google Cloud 프로젝트에 따라 결정"
+      },
+      "bedrock": {
+        "description": "Converse와 Mantle 프로토콜을 지원하는 Amazon Bedrock 모델.",
+        "endpointNote": "AWS 리전에 따라 결정"
+      },
+      "groq": {
+        "description": "OpenAI 호환 Chat Completions로 제공되는 Groq 고속 추론."
+      },
+      "togetherai": {
+        "description": "OpenAI 호환 Together AI 호스팅 모델."
+      },
+      "fireworks": {
+        "description": "OpenAI 호환 Chat Completions로 제공되는 Fireworks AI 추론."
+      },
+      "cerebras": {
+        "description": "OpenAI 호환 Cerebras 고속 추론."
+      },
+      "deepinfra": {
+        "description": "OpenAI 호환 Chat Completions로 제공되는 DeepInfra 추론."
+      },
+      "baseten": {
+        "description": "OpenAI 호환 Baseten 모델 배포."
+      },
+      "huggingface": {
+        "description": "OpenAI Responses를 사용하는 Hugging Face Inference Providers."
+      },
+      "openrouter": {
+        "description": "여러 프로바이더의 모델을 묶어 제공하는 OpenAI 호환 OpenRouter."
+      },
+      "vercel": {
+        "description": "OpenAI 호환 Vercel v0 모델."
+      },
+      "gateway": {
+        "description": "OpenAI 호환 Vercel AI Gateway."
+      },
+      "ollama": {
+        "description": "OpenAI 호환 엔드포인트를 제공하는 로컬 Ollama 런타임."
+      },
+      "lmstudio": {
+        "description": "OpenAI 호환 엔드포인트를 제공하는 로컬 LM Studio."
+      },
+      "apple": {
+        "description": "기기에서 실행되며 API 키가 필요 없는 Apple Foundation Models.",
+        "endpointNote": "온디바이스, 엔드포인트 불필요"
+      }
+    }
+  },
   "agents": {
     "agentCategories": {
       "code": {

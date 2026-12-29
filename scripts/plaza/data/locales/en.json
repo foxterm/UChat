@@ -1,4 +1,114 @@
 {
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "Model Labs",
+        "description": "Official APIs from leading model labs."
+      },
+      "cloud": {
+        "title": "Cloud & Inference",
+        "description": "Cloud providers and hosted inference platforms."
+      },
+      "gateway": {
+        "title": "Routers & Gateways",
+        "description": "Routers and gateways that aggregate multiple models."
+      },
+      "local": {
+        "title": "Local & On-device",
+        "description": "Models running locally or on-device."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Official OpenAI models over Responses and Chat Completions."
+      },
+      "anthropic": {
+        "description": "Anthropic Claude models over the native Messages API."
+      },
+      "google": {
+        "description": "Google Gemini models over Gemini and Interactions protocols."
+      },
+      "xai": {
+        "description": "xAI Grok models over Responses and Chat protocols."
+      },
+      "meta": {
+        "description": "Meta models over Responses and Chat protocols."
+      },
+      "mistral": {
+        "description": "Mistral AI models over OpenAI-compatible Chat Completions."
+      },
+      "cohere": {
+        "description": "Cohere Command models over the Cohere Chat protocol."
+      },
+      "perplexity": {
+        "description": "Perplexity models with web-grounded answers, OpenAI-compatible."
+      },
+      "deepseek": {
+        "description": "DeepSeek models via OpenAI-compatible Chat Completions."
+      },
+      "moonshot": {
+        "description": "Moonshot / Kimi models, OpenAI-compatible."
+      },
+      "alibaba": {
+        "description": "Alibaba Cloud Model Studio / Qwen models via compatible mode."
+      },
+      "sarvam": {
+        "description": "Sarvam AI models for Indian languages, OpenAI-compatible."
+      },
+      "azure": {
+        "description": "Azure OpenAI deployments via the Azure OpenAI protocol and resource endpoint.",
+        "endpointNote": "Set by the Azure resource"
+      },
+      "google.vertex": {
+        "description": "Gemini models on Google Vertex AI via the Vertex protocol.",
+        "endpointNote": "Set by the Google Cloud project"
+      },
+      "bedrock": {
+        "description": "Amazon Bedrock models over Converse and Mantle protocols.",
+        "endpointNote": "Set by the AWS region"
+      },
+      "groq": {
+        "description": "Groq fast inference over OpenAI-compatible Chat Completions."
+      },
+      "togetherai": {
+        "description": "Together AI hosted models, OpenAI-compatible."
+      },
+      "fireworks": {
+        "description": "Fireworks AI inference over OpenAI-compatible Chat Completions."
+      },
+      "cerebras": {
+        "description": "Cerebras fast inference, OpenAI-compatible."
+      },
+      "deepinfra": {
+        "description": "DeepInfra inference over OpenAI-compatible Chat Completions."
+      },
+      "baseten": {
+        "description": "Baseten model deployments, OpenAI-compatible."
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers over OpenAI Responses."
+      },
+      "openrouter": {
+        "description": "OpenRouter aggregates models from many providers, OpenAI-compatible."
+      },
+      "vercel": {
+        "description": "Vercel v0 models, OpenAI-compatible."
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway, OpenAI-compatible."
+      },
+      "ollama": {
+        "description": "Local Ollama runtime with an OpenAI-compatible endpoint."
+      },
+      "lmstudio": {
+        "description": "Local LM Studio with an OpenAI-compatible endpoint."
+      },
+      "apple": {
+        "description": "Apple Foundation Models on-device, no API key required.",
+        "endpointNote": "On-device, no endpoint needed"
+      }
+    }
+  },
   "agents": {
     "agentCategories": {
       "code": {

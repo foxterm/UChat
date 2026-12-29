@@ -1,4 +1,114 @@
 {
+  "models": {
+    "categories": {
+      "labs": {
+        "title": "Labs de modelos",
+        "description": "APIs oficiais dos principais labs de modelos."
+      },
+      "cloud": {
+        "title": "Nuvem e inferência",
+        "description": "Provedores de nuvem e plataformas de inferência hospedada."
+      },
+      "gateway": {
+        "title": "Roteadores e gateways",
+        "description": "Roteadores e gateways que agregam vários modelos."
+      },
+      "local": {
+        "title": "Local e no dispositivo",
+        "description": "Modelos que rodam localmente ou no dispositivo."
+      }
+    },
+    "providers": {
+      "openai": {
+        "description": "Modelos oficiais da OpenAI via Responses e Chat Completions."
+      },
+      "anthropic": {
+        "description": "Modelos Claude da Anthropic via API Messages nativa."
+      },
+      "google": {
+        "description": "Modelos Google Gemini via protocolos Gemini e Interactions."
+      },
+      "xai": {
+        "description": "Modelos xAI Grok via protocolos Responses e Chat."
+      },
+      "meta": {
+        "description": "Modelos Meta via protocolos Responses e Chat."
+      },
+      "mistral": {
+        "description": "Modelos Mistral AI via Chat Completions compatível com OpenAI."
+      },
+      "cohere": {
+        "description": "Modelos Cohere Command via protocolo Cohere Chat."
+      },
+      "perplexity": {
+        "description": "Modelos Perplexity com respostas baseadas na web, compatíveis com OpenAI."
+      },
+      "deepseek": {
+        "description": "Modelos DeepSeek via Chat Completions compatível com OpenAI."
+      },
+      "moonshot": {
+        "description": "Modelos Moonshot / Kimi, compatíveis com OpenAI."
+      },
+      "alibaba": {
+        "description": "Modelos Alibaba Cloud Model Studio / Qwen via modo compatível."
+      },
+      "sarvam": {
+        "description": "Modelos Sarvam AI para idiomas indianos, compatíveis com OpenAI."
+      },
+      "azure": {
+        "description": "Implantações do Azure OpenAI via protocolo Azure OpenAI e endpoint do recurso.",
+        "endpointNote": "Definido pelo recurso do Azure"
+      },
+      "google.vertex": {
+        "description": "Modelos Gemini no Google Vertex AI via protocolo Vertex.",
+        "endpointNote": "Definido pelo projeto do Google Cloud"
+      },
+      "bedrock": {
+        "description": "Modelos Amazon Bedrock via protocolos Converse e Mantle.",
+        "endpointNote": "Definido pela região da AWS"
+      },
+      "groq": {
+        "description": "Inferência rápida da Groq via Chat Completions compatível com OpenAI."
+      },
+      "togetherai": {
+        "description": "Modelos hospedados do Together AI, compatíveis com OpenAI."
+      },
+      "fireworks": {
+        "description": "Inferência da Fireworks AI via Chat Completions compatível com OpenAI."
+      },
+      "cerebras": {
+        "description": "Inferência rápida da Cerebras, compatível com OpenAI."
+      },
+      "deepinfra": {
+        "description": "Inferência da DeepInfra via Chat Completions compatível com OpenAI."
+      },
+      "baseten": {
+        "description": "Implantações de modelos da Baseten, compatíveis com OpenAI."
+      },
+      "huggingface": {
+        "description": "Hugging Face Inference Providers via OpenAI Responses."
+      },
+      "openrouter": {
+        "description": "OpenRouter agrega modelos de vários provedores, compatível com OpenAI."
+      },
+      "vercel": {
+        "description": "Modelos Vercel v0, compatíveis com OpenAI."
+      },
+      "gateway": {
+        "description": "Vercel AI Gateway, compatível com OpenAI."
+      },
+      "ollama": {
+        "description": "Runtime Ollama local com endpoint compatível com OpenAI."
+      },
+      "lmstudio": {
+        "description": "LM Studio local com endpoint compatível com OpenAI."
+      },
+      "apple": {
+        "description": "Apple Foundation Models no dispositivo, sem chave de API.",
+        "endpointNote": "No dispositivo, sem endpoint necessário"
+      }
+    }
+  },
   "agents": {
     "agentCategories": {
       "code": {

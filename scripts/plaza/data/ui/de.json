@@ -20,10 +20,7 @@
       "noApiKey": "Kein API-Key nötig",
       "protocols": "Protokolle"
     },
-    "empty": "Keine passenden Modell-Provider. Versuche ein anderes Stichwort oder eine andere Kategorie.",
-    "loading": "Modellanbieter werden geladen…",
-    "loadError": "Modellanbieter konnten nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
-    "retry": "Erneut versuchen"
+    "empty": "Keine passenden Modell-Provider. Versuche ein anderes Stichwort oder eine andere Kategorie."
   },
   "agents": {
     "badge": "FÄHIGKEITSKATALOG",

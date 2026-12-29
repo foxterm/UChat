@@ -667,12 +667,7 @@
       "noApiKey": ["No API key required"],
       "protocols": ["Protocols"]
     },
-    "empty": ["No model providers match. Try another keyword or category."],
-    "loading": ["Loading model providers…"],
-    "loadError": [
-      "Couldn’t load model providers. Check your connection and try again."
-    ],
-    "retry": ["Retry"]
+    "empty": ["No model providers match. Try another keyword or category."]
   },
   "agents": {
     "nav": {
