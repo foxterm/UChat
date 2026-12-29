@@ -8,7 +8,8 @@
     "brand": {
       "productsLabel": ["產品"],
       "foxterm": ["FoxTerm"],
-      "uchatAI": ["UChat AI"]
+      "uchatAI": ["UChat AI"],
+      "advisory": ["Advisory"]
     }
   },
   "index": {
@@ -475,6 +476,13 @@
       "note": [
         "當然，還有 28+ 原生供應商、11 項工具能力、100% 沙盒與本機記憶——全部都在 2.0 裡。"
       ]
+    },
+    "advisory": {
+      "title": ["UChat AI 背後的工程能力。", "現在為你所用。"],
+      "body": [
+        "從 App 沙盒架構、裝置端 AI 到 Swift/C++ 效能最佳化，UChat AI 與 FoxTerm 背後的團隊協助你的團隊更有把握地交付原生 Apple 系統。"
+      ],
+      "cta": ["瞭解工程顧問服務"]
     }
   },
   "_seo": {

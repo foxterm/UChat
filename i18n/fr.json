@@ -8,7 +8,8 @@
     "brand": {
       "productsLabel": ["Produits"],
       "foxterm": ["FoxTerm"],
-      "uchatAI": ["UChat AI"]
+      "uchatAI": ["UChat AI"],
+      "advisory": ["Advisory"]
     }
   },
   "index": {
@@ -494,6 +495,13 @@
       "note": [
         "Et bien sûr : 28+ fournisseurs natifs, 11 espaces d'outils, une sandbox à 100 % et une mémoire sur l'appareil — tout cela dans 2.0."
       ]
+    },
+    "advisory": {
+      "title": ["L’ingénierie derrière UChat AI.", "Désormais à vos côtés."],
+      "body": [
+        "De l’architecture App Sandbox à l’IA embarquée et aux performances Swift/C++, l’équipe derrière UChat AI et FoxTerm aide votre équipe à livrer des systèmes Apple natifs en toute confiance."
+      ],
+      "cta": ["Découvrir le conseil"]
     }
   },
   "_seo": {

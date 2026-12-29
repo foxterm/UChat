@@ -8,7 +8,8 @@
     "brand": {
       "productsLabel": ["製品"],
       "foxterm": ["FoxTerm"],
-      "uchatAI": ["UChat AI"]
+      "uchatAI": ["UChat AI"],
+      "advisory": ["Advisory"]
     }
   },
   "index": {
@@ -491,6 +492,13 @@
       "note": [
         "もちろん、28+ のネイティブプロバイダー、11 のツール名前空間、100% サンドボックス、オンデバイスメモリも——すべて 2.0 に。"
       ]
+    },
+    "advisory": {
+      "title": ["UChat AI を支えるエンジニアリング。", "あなたのチームに。"],
+      "body": [
+        "App Sandbox の設計からオンデバイス AI、Swift/C++ のパフォーマンスまで。UChat AI と FoxTerm を手がけるチームが、ネイティブ Apple システムの開発を確実に前進させます。"
+      ],
+      "cta": ["アドバイザリーを見る"]
     }
   },
   "_seo": {

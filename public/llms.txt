@@ -12,7 +12,7 @@
 > - Licensing: free; all features unlocked; no subscription or in-app purchases
 > - Website languages: 10 languages served from localized URL paths (e.g. /zh-hans/, /de/, /ja/)
 > - App languages: UChat AI supports 72 languages and regions
-> - Related hubs: blog.foxterm.app (development blog), security.foxterm.app (advisories), github.com/foxterm (open source)
+> - Related hubs: blog.foxterm.app (development blog), security.foxterm.app (advisories), advisory.foxterm.app (engineering advisory), github.com/foxterm (open source)
 
 ## Product Overview
 
@@ -109,4 +109,5 @@ Agent Plaza: ten upstream agents — DeepWiki, Context7, Microsoft Learn, AWS Kn
 - [FoxTerm](https://foxterm.app/) — the sibling app: a native terminal and server management client for macOS and iOS.
 - [Tech Blog](https://blog.foxterm.app/) — development updates and system administration articles.
 - [Security Portal](https://security.foxterm.app/) — advisory releases and vulnerability disclosures.
+- [Engineering Advisory](https://advisory.foxterm.app/) — architecture, security and native Apple engineering advisory from the team behind FoxTerm and UChat AI.
 - [GitHub](https://github.com/foxterm/) — open-source hub and issue tracking.
