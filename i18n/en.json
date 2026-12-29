@@ -258,6 +258,34 @@
         "button": ["Download Free"]
       }
     },
+    "whyFree": {
+      "badge": ["Why Free"],
+      "title": ["Free by design.", "No catch."],
+      "lede": [
+        "UChat AI is funded by our engineering advisory work — not by subscriptions, ads, or your tokens. Bring your own model key and use the full app."
+      ],
+      "reasons": [
+        {
+          "title": ["Advisory funds development"],
+          "body": [
+            "Our revenue comes from native Apple engineering advisory, not from the app. There is no paywall, no Pro tier, and no usage markup."
+          ]
+        },
+        {
+          "title": ["Your keys. Your tokens."],
+          "body": [
+            "You bring your own model key. We don't proxy requests or take a cut of usage, so there is nothing per-token to bill."
+          ]
+        },
+        {
+          "title": ["No ads. No tracking."],
+          "body": [
+            "No ad SDK, no analytics, no account. Your conversations, files, and memory stay on your device — free does not mean you pay with privacy."
+          ]
+        }
+      ],
+      "cta": ["Explore engineering advisory"]
+    },
     "faq": {
       "badge": ["FAQ"],
       "title": ["Frequently asked questions"],

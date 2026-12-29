@@ -9,7 +9,7 @@
       "productsLabel": ["Produits"],
       "foxterm": ["FoxTerm"],
       "uchatAI": ["UChat AI"],
-      "advisory": ["Advisory"]
+      "advisory": ["Conseil"]
     }
   },
   "index": {
@@ -208,6 +208,34 @@
         ],
         "button": ["Télécharger gratuitement"]
       }
+    },
+    "whyFree": {
+      "badge": ["Pourquoi gratuit"],
+      "title": ["Gratuit par choix.", "Sans contrepartie."],
+      "lede": [
+        "UChat AI est financé par notre activité de conseil en ingénierie, pas par des abonnements, de la publicité ou vos tokens. Apportez votre propre clé de modèle et utilisez l'application complète."
+      ],
+      "reasons": [
+        {
+          "title": ["Le conseil finance le développement"],
+          "body": [
+            "Nos revenus viennent du conseil en ingénierie Apple natif, pas de l'application. Pas de paywall, pas d'offre Pro, pas de marge sur l'usage."
+          ]
+        },
+        {
+          "title": ["Vos clés. Vos tokens."],
+          "body": [
+            "Vous apportez votre propre clé de modèle. Nous ne relayons pas les requêtes et ne prenons aucune commission sur l'usage : rien à facturer au token."
+          ]
+        },
+        {
+          "title": ["Sans publicité. Sans suivi."],
+          "body": [
+            "Pas de SDK publicitaire, pas d'analyse, pas de compte. Vos conversations, fichiers et mémoires restent sur votre appareil : gratuit ne veut pas dire payer de sa vie privée."
+          ]
+        }
+      ],
+      "cta": ["Découvrir le conseil"]
     },
     "faq": {
       "badge": ["FAQ"],

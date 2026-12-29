@@ -9,7 +9,7 @@
       "productsLabel": ["Produtos"],
       "foxterm": ["FoxTerm"],
       "uchatAI": ["UChat AI"],
-      "advisory": ["Advisory"]
+      "advisory": ["Consultoria"]
     }
   },
   "index": {
@@ -207,6 +207,34 @@
         ],
         "button": ["Baixar grátis"]
       }
+    },
+    "whyFree": {
+      "badge": ["Por que é grátis"],
+      "title": ["Grátis por escolha.", "Sem pegadinha."],
+      "lede": [
+        "O UChat AI é financiado pelo nosso trabalho de consultoria de engenharia — não por assinaturas, anúncios ou seus tokens. Traga sua própria chave de modelo e use o app completo."
+      ],
+      "reasons": [
+        {
+          "title": ["A consultoria financia o desenvolvimento"],
+          "body": [
+            "Nossa receita vem da consultoria de engenharia para Apple nativo, não do app. Não há paywall, nem plano Pro, nem acréscimo pelo uso."
+          ]
+        },
+        {
+          "title": ["Suas chaves. Seus tokens."],
+          "body": [
+            "Você traz sua própria chave de modelo. Não fazemos proxy de requisições nem cobramos comissão do uso, então não há nada para cobrar por token."
+          ]
+        },
+        {
+          "title": ["Sem anúncios. Sem rastreamento."],
+          "body": [
+            "Sem SDK de anúncios, sem análise e sem conta. Suas conversas, arquivos e memória ficam no seu dispositivo: grátis não significa pagar com sua privacidade."
+          ]
+        }
+      ],
+      "cta": ["Conhecer a consultoria"]
     },
     "faq": {
       "badge": ["FAQ"],
