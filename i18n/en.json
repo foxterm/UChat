@@ -85,7 +85,8 @@
         ["Local Models"],
         ["100% Sandboxed"],
         ["Images & PDFs"],
-        ["Agent + Workspace"]
+        ["Agent + Workspace"],
+        ["72 Languages & Regions"]
       ],
       "subtitle": [
         "UChat AI 2.0 is a 100% native AI agent for Mac, iPhone and iPad. Bring your own key for 28+ model providers and let it read files, work with Git, browse the web, extract PDFs, see images, transcribe audio and finish long tasks — inside one approval-first sandbox. No shell, no account, no telemetry."
@@ -288,6 +289,10 @@
           "a": [
             "macOS 15 or later, and iOS/iPadOS 18 or later on iPhone and iPad. There is no Windows, Android or Linux desktop build. UChat AI is distributed through the App Store only."
           ]
+        },
+        {
+          "q": ["Which languages and regions are supported?"],
+          "a": ["UChat AI supports 72 languages and regions."]
         }
       ]
     },

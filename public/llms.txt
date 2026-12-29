@@ -10,7 +10,8 @@
 > - Privacy: no account, no analytics or tracking SDKs; App Sandbox on every build; API keys in the Keychain; conversations, attachments and memory stay on-device
 > - Agent runtime: Hermes, a typed capability sandbox with no shell, no process launch and no module loading
 > - Licensing: free for now; all features unlocked; no subscription or in-app purchases
-> - Localization: 10 languages served from localized URL paths (e.g. /zh-hans/, /de/, /ja/)
+> - Website languages: 10 languages served from localized URL paths (e.g. /zh-hans/, /de/, /ja/)
+> - App languages: UChat AI supports 72 languages and regions
 > - Related hubs: blog.foxterm.app (development blog), security.foxterm.app (advisories), github.com/foxterm (open source)
 
 ## Product Overview

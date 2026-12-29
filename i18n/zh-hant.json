@@ -38,7 +38,8 @@
         ["本機模型"],
         ["100% 沙盒"],
         ["影像與 PDF"],
-        ["Agent + 工作區"]
+        ["Agent + 工作區"],
+        ["72 種語言/地區"]
       ],
       "subtitle": [
         "UChat AI 2.0 是一款為 Mac、iPhone 與 iPad 打造的 100% 原生 AI Agent。用你自己的 Key 接上 28+ 模型供應商，讓它在帶審批的沙盒裡讀取檔案、操作 Git、查閱網路、解析 PDF、辨識影像、轉寫音訊，並把長任務一路做完。沒有 Shell、沒有帳號、沒有遙測。"
@@ -229,6 +230,10 @@
           "a": [
             "macOS 15 或以上，iPhone 與 iPad 需 iOS/iPadOS 18 或以上。沒有 Windows、Android 或 Linux 桌面版。UChat AI 只透過 App Store 發行。"
           ]
+        },
+        {
+          "q": ["支援哪些語言/地區？"],
+          "a": ["UChat AI 支援 72 種語言/地區。"]
         }
       ]
     },

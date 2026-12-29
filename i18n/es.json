@@ -38,7 +38,8 @@
         ["Modelos locales"],
         ["100 % sandbox"],
         ["Imágenes y PDF"],
-        ["Agente + espacio de trabajo"]
+        ["Agente + espacio de trabajo"],
+        ["72 idiomas y regiones"]
       ],
       "subtitle": [
         "UChat AI es un agente de IA 100 % nativo para Mac, iPhone y iPad, con adaptadores nativos para 28+ proveedores de modelos. Usa tu propia clave de OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Ollama y más, y deja que trabaje con tus archivos, Git, la web, PDF, imágenes y audio. Sin shell, sin cuenta, sin telemetría."
@@ -237,6 +238,10 @@
           "a": [
             "macOS 15 o posterior, e iOS/iPadOS 18 o posterior en iPhone y iPad. No hay versión de escritorio para Windows, Android o Linux. UChat AI se distribuye solo a través de la App Store."
           ]
+        },
+        {
+          "q": ["¿Qué idiomas y regiones son compatibles?"],
+          "a": ["UChat AI admite 72 idiomas y regiones."]
         }
       ]
     },

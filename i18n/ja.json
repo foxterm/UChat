@@ -41,7 +41,8 @@
         ["ローカルモデル"],
         ["100% サンドボックス"],
         ["画像と PDF"],
-        ["Agent + ワークスペース"]
+        ["Agent + ワークスペース"],
+        ["72 言語・地域"]
       ],
       "subtitle": [
         "UChat AI は Mac、iPhone、iPad 向けの 100% ネイティブな AI Agent です。28+ のモデルプロバイダーをネイティブにアダプトしています。OpenAI、Anthropic、Google、xAI、Meta、Mistral、DeepSeek、Ollama などを自分のキーで接続し、ファイル、Git、Web、PDF、画像、音声を実際に処理させましょう。シェルなし、アカウントなし、テレメトリなし。"
@@ -242,6 +243,10 @@
           "a": [
             "macOS 15 以降、iPhone と iPad では iOS/iPadOS 18 以降です。Windows、Android、Linux デスクトップ版はありません。UChat AI は App Store でのみ配信されています。"
           ]
+        },
+        {
+          "q": ["対応している言語・地域は？"],
+          "a": ["UChat AI は 72 言語・地域に対応しています。"]
         }
       ]
     },

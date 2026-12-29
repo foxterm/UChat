@@ -38,7 +38,8 @@
         ["로컬 모델"],
         ["100% 샌드박스"],
         ["이미지와 PDF"],
-        ["에이전트 + 워크스페이스"]
+        ["에이전트 + 워크스페이스"],
+        ["72개 언어/지역"]
       ],
       "subtitle": [
         "UChat AI는 Mac, iPhone, iPad를 위한 100% 네이티브 AI 에이전트로, 28+ 모델 프로바이더를 네이티브로 어댑트합니다. OpenAI, Anthropic, Google, xAI, Meta, Mistral, DeepSeek, Ollama 등을 자기 키로 연결하고, 파일, Git, 웹, PDF, 이미지, 오디오까지 직접 처리하게 하세요. 셸 없음, 계정 없음, 텔레메트리 없음."
@@ -235,6 +236,10 @@
           "a": [
             "macOS 15 이상, iPhone과 iPad에서는 iOS/iPadOS 18 이상입니다. Windows, Android, Linux 데스크톱 버전은 없습니다. UChat AI는 App Store를 통해서만 배포됩니다."
           ]
+        },
+        {
+          "q": ["어떤 언어/지역을 지원하나요?"],
+          "a": ["UChat AI는 72개 언어/지역을 지원합니다."]
         }
       ]
     },
