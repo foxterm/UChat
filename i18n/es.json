@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "es",
     "label": "Español",
-    "updated": "2026-12-29"
+    "updated": "2026-12-30"
   },
   "_shared": {
     "brand": {
@@ -16,7 +16,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
-        ["Vista previa"],
+        ["Ejemplos"],
         ["Funciones"],
         ["Herramientas"],
         ["Proveedores"],
@@ -53,35 +53,99 @@
       "secondaryCta": ["Ver las novedades de la 2.0"]
     },
     "preview": {
-      "badge": ["Vista previa del producto"],
-      "title": ["Míralo en acción"],
+      "badge": ["Muestras de trabajo"],
+      "title": ["Di lo que necesitas.", "Recibe el trabajo hecho."],
       "lede": [
-        "Las mismas seis pantallas de funciones del App Store, ahora en Mac, iPhone, iPad e iPhone Duo. Cambia de plataforma o de vista para ver cómo planifica, pregunta, aprueba y edita archivos."
+        "Tres tareas de ejemplo: preparación del lanzamiento, revisión de contrato y seguimiento de reunión. Mira cómo primero planifica, pide confirmación antes de cada escritura y devuelve algo que puedes usar de verdad."
       ],
-      "tablist": ["Pantallas de vista previa del producto"],
+      "promptLabel": ["Tú pides"],
+      "deliveryLabel": ["Tú recibes"],
+      "toolsLabel": ["Herramientas"],
+      "note": [
+        "Tareas de ejemplo con fines ilustrativos. Las ejecuciones reales siguen dentro de tu espacio de trabajo y tus límites de aprobación."
+      ],
+      "platformNote": [
+        "Mac, iPhone e iPad comparten el mismo flujo de trabajo."
+      ],
       "items": [
         {
-          "label": ["Agente"]
+          "label": ["Preparación del lanzamiento"],
+          "prompt": [
+            "Antes del lanzamiento de 2.0, limpia los enlaces de documentación obsoletos y las capturas antiguas, y ejecuta la última comprobación de CI. Deja la publicación a mi aprobación."
+          ],
+          "rows": [
+            {
+              "text": ["3 enlaces de documentación actualizados"],
+              "meta": ["Hecho"]
+            },
+            {
+              "text": ["2 capturas antiguas reemplazadas"],
+              "meta": ["Hecho"]
+            },
+            {
+              "text": ["Última comprobación de CI superada"],
+              "meta": ["Hecho"]
+            },
+            {
+              "text": ["La publicación espera tu decisión"],
+              "meta": ["Tú decides"]
+            }
+          ],
+          "note": [
+            "Primero el plan; cada escritura se detiene para aprobación. La publicación sigue en tus manos."
+          ]
         },
         {
-          "label": ["Planes de tareas"]
+          "label": ["Revisión de contrato"],
+          "prompt": [
+            "Encuentra en este contrato de 42 páginas los hitos de pago, la fecha de renovación y las cláusulas de incumplimiento. Cita los números de página y no edites el archivo."
+          ],
+          "rows": [
+            {
+              "text": ["Hitos de pago localizados"],
+              "meta": ["pág. 12 · 18"]
+            },
+            {
+              "text": ["Fecha de renovación extraída"],
+              "meta": ["pág. 27"]
+            },
+            {
+              "text": ["Cláusulas de incumplimiento extraídas"],
+              "meta": ["pág. 31 · 35"]
+            },
+            {
+              "text": ["Original sin cambios"],
+              "meta": ["Solo lectura"]
+            }
+          ],
+          "note": [
+            "El archivo permanece en el dispositivo; cada cita remite a su página original."
+          ]
         },
         {
-          "label": ["Aprobaciones"]
-        },
-        {
-          "label": ["Tu elección"]
-        },
-        {
-          "label": ["Trayectoria"]
-        },
-        {
-          "label": ["Archivos"]
+          "label": ["Seguimiento de reunión"],
+          "prompt": [
+            "Convierte esta grabación de 38 minutos en acciones, agrupadas por responsable y con su marca de tiempo."
+          ],
+          "rows": [
+            {
+              "text": ["Acciones agrupadas por responsable"],
+              "meta": ["5 puntos"]
+            },
+            {
+              "text": ["Cada punto cita la grabación"],
+              "meta": ["Con marca de tiempo"]
+            },
+            {
+              "text": ["La transcripción permanece en el dispositivo"],
+              "meta": ["Local"]
+            }
+          ],
+          "note": [
+            "Primero la transcripción, luego la lista; escribir en el espacio de trabajo aún requiere tu confirmación."
+          ]
         }
-      ],
-      "platformsLabel": ["Plataformas"],
-      "inner": ["Interior"],
-      "outer": ["Exterior"]
+      ]
     },
     "trust": {
       "items": [

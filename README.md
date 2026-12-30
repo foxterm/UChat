@@ -50,7 +50,7 @@ flowchart LR
 | Path                   | Purpose                                                                                        |
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
 | `config/site.json`     | baseUrl, languages, page/nav/footer/product tables, SEO meta defaults                          |
-| `templates/index.ejs`  | the landing page (hero, 2.0 release notes, features, tools, providers, pricing, FAQ, download) |
+| `templates/index.ejs`  | the landing page (hero, work samples, 2.0 release notes, features, tools, providers, pricing, FAQ, download) |
 | `templates/models.ejs` | the model provider directory (`/models`)                                                       |
 | `templates/agents.ejs` | the agent & tool directory (`/agents`), fetched from the Worker API at runtime                 |
 | `templates/404.ejs`    | English-only 404 (not localized, so no hreflang alternates)                                    |

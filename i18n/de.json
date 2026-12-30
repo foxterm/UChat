@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "de",
     "label": "Deutsch",
-    "updated": "2026-12-29"
+    "updated": "2026-12-30"
   },
   "_shared": {
     "brand": {
@@ -16,7 +16,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
-        ["Vorschau"],
+        ["Beispiele"],
         ["Funktionen"],
         ["Tools"],
         ["Anbieter"],
@@ -53,35 +53,97 @@
       "secondaryCta": ["Neu in 2.0 ansehen"]
     },
     "preview": {
-      "badge": ["Produktvorschau"],
-      "title": ["In Aktion sehen"],
+      "badge": ["Arbeitsbeispiele"],
+      "title": ["Sag, was du brauchst.", "Bekomme die Arbeit zurück."],
       "lede": [
-        "Dieselben sechs Ansichten aus dem App Store — jetzt auf Mac, iPhone, iPad und iPhone Duo. Wechseln Sie Plattform oder Ansicht und sehen Sie, wie sie plant, fragt, genehmigt und Dateien bearbeitet."
+        "Drei Beispielaufgaben: Release-Vorbereitung, Dokumentenprüfung und Meeting-Nachbereitung. Sieh, wie die App zuerst plant, vor jedem Schreibvorgang fragt und dann etwas liefert, das du wirklich nutzen kannst."
       ],
-      "tablist": ["Produktvorschau-Bildschirme"],
+      "promptLabel": ["Du fragst"],
+      "deliveryLabel": ["Du bekommst"],
+      "toolsLabel": ["Tools"],
+      "note": [
+        "Beispielaufgaben zur Veranschaulichung. Echte Läufe bleiben innerhalb deines Arbeitsbereichs und deiner Genehmigungsgrenzen."
+      ],
+      "platformNote": ["Mac, iPhone und iPad nutzen denselben Workflow."],
       "items": [
         {
-          "label": ["Agent"]
+          "label": ["Release-Vorbereitung"],
+          "prompt": [
+            "Bereinige vor dem 2.0-Release veraltete Doku-Links und alte Screenshots und führe den letzten CI-Check aus. Das Veröffentlichen überlasse ich deiner Freigabe."
+          ],
+          "rows": [
+            {
+              "text": ["3 veraltete Doku-Links aktualisiert"],
+              "meta": ["Erledigt"]
+            },
+            {
+              "text": ["2 alte Screenshots ersetzt"],
+              "meta": ["Erledigt"]
+            },
+            {
+              "text": ["Letzter CI-Check bestanden"],
+              "meta": ["Erledigt"]
+            },
+            {
+              "text": ["Veröffentlichung wartet auf dich"],
+              "meta": ["Deine Entscheidung"]
+            }
+          ],
+          "note": [
+            "Erst planen; jeder Schreibvorgang wartet auf Freigabe. Das Veröffentlichen bleibt bei dir."
+          ]
         },
         {
-          "label": ["Aufgabenplan"]
+          "label": ["Dokumentenprüfung"],
+          "prompt": [
+            "Finde in diesem 42-seitigen Vertrag die Zahlungsmeilensteine, das Verlängerungsdatum und die Vertragsverletzungsklauseln. Nenne die Seitenzahlen und ändere die Datei nicht."
+          ],
+          "rows": [
+            {
+              "text": ["Zahlungsmeilensteine gefunden"],
+              "meta": ["S. 12 · 18"]
+            },
+            {
+              "text": ["Verlängerungsdatum extrahiert"],
+              "meta": ["S. 27"]
+            },
+            {
+              "text": ["Vertragsverletzungsklauseln extrahiert"],
+              "meta": ["S. 31 · 35"]
+            },
+            {
+              "text": ["Original unverändert"],
+              "meta": ["Nur Lesen"]
+            }
+          ],
+          "note": [
+            "Die Datei bleibt auf dem Gerät; jedes Zitat führt zurück zur Quellseite."
+          ]
         },
         {
-          "label": ["Freigaben"]
-        },
-        {
-          "label": ["Deine Wahl"]
-        },
-        {
-          "label": ["Verlauf"]
-        },
-        {
-          "label": ["Dateien"]
+          "label": ["Meeting-Nachbereitung"],
+          "prompt": [
+            "Mach aus dieser 38-minütigen Aufnahme Action Items, gruppiert nach Verantwortlichen und jeweils mit Zeitstempel."
+          ],
+          "rows": [
+            {
+              "text": ["Action Items nach Verantwortlichen gruppiert"],
+              "meta": ["5 Punkte"]
+            },
+            {
+              "text": ["Jeder Punkt mit Aufnahmezeitstempel"],
+              "meta": ["Nachvollziehbar"]
+            },
+            {
+              "text": ["Transkription bleibt auf dem Gerät"],
+              "meta": ["Lokal"]
+            }
+          ],
+          "note": [
+            "Erst transkribieren, dann strukturieren; das Schreiben in den Arbeitsbereich braucht weiterhin deine Bestätigung."
+          ]
         }
-      ],
-      "platformsLabel": ["Plattformen"],
-      "inner": ["Innen"],
-      "outer": ["Außen"]
+      ]
     },
     "trust": {
       "items": [

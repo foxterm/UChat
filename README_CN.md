@@ -48,7 +48,7 @@ flowchart LR
 | 路径                   | 作用                                                                |
 | ---------------------- | ------------------------------------------------------------------- |
 | `config/site.json`     | baseUrl、语言表、页面/导航/页脚/产品表、SEO 默认 meta               |
-| `templates/index.ejs`  | 落地页正文（首屏、2.0 新特性、特性、工具、供应商、定价、FAQ、下载） |
+| `templates/index.ejs`  | 落地页正文（首屏、工作样本、2.0 新特性、特性、工具、供应商、定价、FAQ、下载） |
 | `templates/models.ejs` | 模型供应商目录（`/models`）                                         |
 | `templates/agents.ejs` | 智能体与工具目录（`/agents`），运行时从 Worker API 拉取             |
 | `templates/404.ejs`    | 仅英文的 404（不做语言化，因此不输出 hreflang）                     |

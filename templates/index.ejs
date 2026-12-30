@@ -477,64 +477,43 @@
         class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10 scroll-mt-20"
       >
         <%
-          const previewFeatures = [
-            "01-hero-dark",
-            "02-tasks",
-            "03-approval",
-            "04-choice",
-            "05-trajectory",
-            "06-files",
-          ];
-          const previewPlatforms = [
-            { key: "mac", dir: "mac", width: 2880, height: 1800, alt: "Mac" },
-            { key: "iphone", dir: "iphone", width: 1206, height: 2622, alt: "iPhone" },
-            { key: "ipad", dir: "ipad", width: 2064, height: 2752, alt: "iPad" },
+          const workSamples = [
             {
-              key: "duo-inner",
-              dir: "iphone-duo-inner",
-              width: 2007,
-              height: 2853,
-              alt: "iPhone Duo (" + t["preview.inner.0"] + ")",
+              icon: '<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
+              iconClass: "border-sky-500/25 bg-sky-500/10 text-sky-300",
+              glowClass: "bg-sky-500/10",
+              dotClass: "bg-sky-400",
+              rows: 4,
+              waitRow: 3,
+              tools: [
+                "read_file",
+                "grep",
+                "edit_file",
+                "git_status",
+                "git_commit",
+              ],
             },
             {
-              key: "duo-outer",
-              dir: "iphone-duo-outer",
-              width: 1398,
-              height: 2034,
-              alt: "iPhone Duo (" + t["preview.outer.0"] + ")",
+              icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/>',
+              iconClass:
+                "border-violet-500/25 bg-violet-500/10 text-violet-300",
+              glowClass: "bg-violet-500/10",
+              dotClass: "bg-violet-400",
+              rows: 4,
+              waitRow: -1,
+              tools: ["read_document", "read_file"],
+            },
+            {
+              icon: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>',
+              iconClass:
+                "border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
+              glowClass: "bg-emerald-500/10",
+              dotClass: "bg-emerald-400",
+              rows: 3,
+              waitRow: -1,
+              tools: ["transcribe_audio", "update_tasks", "write_file"],
             },
           ];
-          const previewDefault = { platform: "mac", feature: 4 };
-          const defaultPlatform =
-            previewPlatforms.find(function (p) {
-              return p.key === previewDefault.platform;
-            }) || previewPlatforms[0];
-          const defaultFeature =
-            previewFeatures[previewDefault.feature] || previewFeatures[0];
-          const previewData = {};
-          for (const p of previewPlatforms) {
-            previewData[p.key] = previewFeatures.map(function (f) {
-              return {
-                src: "/assets/screenshots/" + p.dir + "/" + f + "-960.webp",
-                srcset:
-                  "/assets/screenshots/" +
-                  p.dir +
-                  "/" +
-                  f +
-                  "-480.webp 480w, /assets/screenshots/" +
-                  p.dir +
-                  "/" +
-                  f +
-                  "-960.webp 960w",
-                width: p.width,
-                height: p.height,
-                sizes:
-                  p.key === "mac"
-                    ? "(min-width: 1024px) 900px, 90vw"
-                    : "(min-width: 1024px) 560px, 90vw",
-              };
-            });
-          }
         %>
         <div class="text-center mb-8 sm:mb-10">
           <div
@@ -543,7 +522,8 @@
             <%= t["preview.badge.0"] %>
           </div>
           <h2 class="text-2xl sm:text-4xl font-bold mb-4">
-            <%= t["preview.title.0"] %>
+            <span class="block"><%= t["preview.title.0"] %></span>
+            <span class="ai-gradient-text block"><%= t["preview.title.1"] %></span>
           </h2>
           <p
             class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto leading-relaxed"
@@ -553,78 +533,151 @@
         </div>
 
         <div
-          class="flex flex-wrap justify-center gap-2 mb-3"
-          role="group"
-          aria-label="<%= t['preview.platformsLabel.0'] %>"
+          class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5"
         >
-          <% for (const p of previewPlatforms) { %>
-          <button
-            type="button"
-            data-preview-platform="<%= p.key %>"
-            data-alt="<%= p.alt %>"
-            aria-pressed="<%= p.key === previewDefault.platform ? 'true' : 'false' %>"
-            aria-controls="preview-panel"
-            class="preview-platform inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-800/80 bg-zinc-900/40 text-xs font-medium text-zinc-400 hover:border-sky-500/40 hover:text-zinc-200 transition-all duration-200"
+          <% for (let i = 0; i < workSamples.length; i++) {
+            const sample = workSamples[i];
+          %>
+          <article
+            class="group relative flex flex-col overflow-hidden rounded-3xl border border-zinc-800/80 bg-zinc-900/40 backdrop-blur-xl transition-colors duration-300 hover:border-sky-500/40"
           >
-            <span><%= p.alt %></span>
-          </button>
-          <% } %>
-        </div>
+            <div class="relative flex-1 p-5 sm:p-6">
+              <div
+                class="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl <%= sample.glowClass %>"
+                aria-hidden="true"
+              ></div>
 
-        <div
-          class="flex flex-wrap justify-center gap-2 mb-8 sm:mb-10"
-          role="tablist"
-          aria-label="<%= t['preview.tablist.0'] %>"
-        >
-          <% for (let i = 0; i < 6; i++) { %>
-          <button
-            type="button"
-            role="tab"
-            id="preview-tab-<%= i %>"
-            aria-controls="preview-panel"
-            aria-selected="<%= i === previewDefault.feature ? 'true' : 'false' %>"
-            tabindex="<%= i === previewDefault.feature ? '0' : '-1' %>"
-            data-preview-tab="<%= i %>"
-            class="preview-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-zinc-800/80 bg-zinc-900/40 text-xs font-medium text-zinc-400 hover:border-sky-500/40 hover:text-zinc-200 transition-all duration-200"
-          >
-            <span class="font-mono text-[10px] text-sky-400/80" aria-hidden="true"
-              >0<%= i + 1 %></span
-            >
-            <span class="preview-tab-label"
-              ><%= t["preview.items." + i + ".label.0"] %></span
-            >
-          </button>
-          <% } %>
-        </div>
+              <div class="relative flex items-center gap-3 mb-5">
+                <span
+                  class="flex h-10 w-10 flex-none items-center justify-center rounded-2xl border <%= sample.iconClass %>"
+                >
+                  <svg
+                    class="h-5 w-5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <%- sample.icon %>
+                  </svg>
+                </span>
+                <div class="min-w-0">
+                  <div
+                    class="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500"
+                  >
+                    0<%= i + 1 %>
+                  </div>
+                  <h3 class="truncate text-sm font-bold text-white">
+                    <%= t["preview.items." + i + ".label.0"] %>
+                  </h3>
+                </div>
+              </div>
 
-        <div class="flex justify-center">
-          <div
-            id="preview-panel"
-            role="tabpanel"
-            aria-labelledby="preview-tab-<%= previewDefault.feature %>"
-            data-platform="<%= previewDefault.platform %>"
-            class="preview-stage relative w-full rounded-[26px] border border-white/10 bg-zinc-950 overflow-hidden shadow-2xl shadow-black/50"
-          >
+              <div class="relative mb-5">
+                <div
+                  class="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-zinc-500"
+                >
+                  <span
+                    class="h-1.5 w-1.5 rounded-full <%= sample.dotClass %>"
+                  ></span>
+                  <%= t["preview.promptLabel.0"] %>
+                </div>
+                <p class="text-xs sm:text-[13px] leading-relaxed text-zinc-300">
+                  <%= t["preview.items." + i + ".prompt.0"] %>
+                </p>
+              </div>
+
+              <div
+                class="relative rounded-2xl border border-white/10 bg-zinc-950/70 p-4"
+              >
+                <div class="mb-3 flex items-center gap-2">
+                  <span
+                    class="font-mono text-[10px] uppercase tracking-widest text-zinc-500"
+                    ><%= t["preview.deliveryLabel.0"] %></span
+                  >
+                  <span class="h-px flex-1 bg-zinc-800"></span>
+                </div>
+                <ul class="space-y-3">
+                  <% for (let r = 0; r < sample.rows; r++) {
+                    const wait = r === sample.waitRow;
+                  %>
+                  <li class="flex items-start gap-2.5">
+                    <span
+                      class="mt-0.5 flex h-4 w-4 flex-none items-center justify-center rounded-full border <%= wait ? 'border-amber-400/40 text-amber-300' : 'border-emerald-400/30 text-emerald-300' %>"
+                    >
+                      <svg
+                        class="h-2.5 w-2.5"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <% if (wait) { %>
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                        <% } else { %>
+                        <path d="M5 12l4 4L19 6" />
+                        <% } %>
+                      </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <span
+                        class="block break-words text-[11px] sm:text-xs leading-relaxed <%= wait ? 'text-amber-100' : 'text-zinc-200' %>"
+                      >
+                        <%= t["preview.items." + i + ".rows." + r + ".text.0"] %>
+                      </span>
+                      <span
+                        class="mt-0.5 block break-words font-mono text-[9px] sm:text-[10px] leading-relaxed <%= wait ? 'text-amber-300/80' : 'text-zinc-500' %>"
+                      >
+                        <%= t["preview.items." + i + ".rows." + r + ".meta.0"] %>
+                      </span>
+                    </div>
+                  </li>
+                  <% } %>
+                </ul>
+              </div>
+
+              <p
+                class="relative mt-4 text-[11px] leading-relaxed text-zinc-500"
+              >
+                <%= t["preview.items." + i + ".note.0"] %>
+              </p>
+            </div>
+
             <div
-              class="absolute -inset-8 bg-sky-500/10 blur-3xl rounded-full pointer-events-none"
-              aria-hidden="true"
-            ></div>
-            <img
-              id="preview-image"
-              src="/assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp"
-              srcset="/assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-480.webp 480w, /assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp 960w"
-              sizes="<%= defaultPlatform.key === 'mac' ? '(min-width: 1024px) 900px, 90vw' : '(min-width: 1024px) 560px, 90vw' %>"
-              width="<%= defaultPlatform.width %>"
-              height="<%= defaultPlatform.height %>"
-              alt="<%= t['preview.items.' + previewDefault.feature + '.label.0'] %> — UChat AI 2.0 · <%= defaultPlatform.alt %>"
-              class="relative z-10 block w-full h-auto transition-opacity duration-200"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+              class="flex flex-wrap items-center gap-1.5 border-t border-zinc-800/70 bg-zinc-950/40 px-5 py-4"
+            >
+              <span
+                class="mr-1 font-mono text-[9px] uppercase tracking-widest text-zinc-600"
+                ><%= t["preview.toolsLabel.0"] %></span
+              >
+              <% for (const tool of sample.tools) { %>
+              <span
+                class="rounded-md border border-zinc-800 bg-zinc-900/70 px-1.5 py-1 font-mono text-[9px] text-zinc-400"
+                ><%= tool %></span
+              >
+              <% } %>
+            </div>
+          </article>
+          <% } %>
         </div>
 
-        <script type="application/json" id="preview-data"><%- JSON.stringify(previewData) %></script>
+        <p
+          class="mt-6 text-center text-[11px] sm:text-xs leading-relaxed text-zinc-500"
+        >
+          <%= t["preview.note.0"] %>
+          <span class="mt-1 block text-zinc-400 sm:mt-0 sm:inline"
+            ><%= t["preview.platformNote.0"] %></span
+          >
+        </p>
       </section>
 
       <!-- What's New in 2.0 -->
