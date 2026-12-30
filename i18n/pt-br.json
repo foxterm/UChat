@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "pt-br",
     "label": "Português (Brasil)",
-    "updated": "2026-12-30"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -16,7 +16,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
-        ["Exemplos"],
+        ["Prévia"],
         ["Recursos"],
         ["Ferramentas"],
         ["Provedores"],
@@ -56,97 +56,35 @@
       "secondaryCta": ["Ver as novidades da versão 2.0"]
     },
     "preview": {
-      "badge": ["Amostras de trabalho"],
-      "title": ["Diga o que precisa.", "Receba o trabalho pronto."],
+      "badge": ["Prévia do produto"],
+      "title": ["O controle fica com você."],
       "lede": [
-        "Três tarefas de exemplo: preparo de lançamento, revisão de contrato e acompanhamento de reunião. Veja como ele planeja primeiro, pede confirmação antes de cada escrita e devolve algo que você pode usar de verdade."
+        "Plano de tarefas, aprovações, escolhas, histórico e edições de arquivos — seis visões acompanham uma execução completa do agente. Troque de plataforma ou de visão para explorar cada etapa."
       ],
-      "promptLabel": ["Você pede"],
-      "deliveryLabel": ["Você recebe"],
-      "toolsLabel": ["Ferramentas"],
-      "note": [
-        "Tarefas de exemplo para ilustração. Execuções reais ficam dentro do seu workspace e dos seus limites de aprovação."
-      ],
-      "platformNote": ["Mac, iPhone e iPad usam o mesmo fluxo de trabalho."],
+      "tablist": ["Telas de prévia do produto"],
       "items": [
         {
-          "label": ["Preparo do lançamento"],
-          "prompt": [
-            "Antes do lançamento do 2.0, limpe os links antigos da documentação e as capturas antigas, depois rode a checagem final de CI. Deixe a publicação aguardando minha aprovação."
-          ],
-          "rows": [
-            {
-              "text": ["3 links antigos de documentação atualizados"],
-              "meta": ["Feito"]
-            },
-            {
-              "text": ["2 capturas antigas substituídas"],
-              "meta": ["Feito"]
-            },
-            {
-              "text": ["Checagem final de CI aprovada"],
-              "meta": ["Feito"]
-            },
-            {
-              "text": ["Publicação aguarda você"],
-              "meta": ["Sua decisão"]
-            }
-          ],
-          "note": [
-            "Primeiro o plano; cada escrita pausa para aprovação. A publicação continua com você."
-          ]
+          "label": ["Agente"]
         },
         {
-          "label": ["Revisão de contrato"],
-          "prompt": [
-            "Encontre neste contrato de 42 páginas os marcos de pagamento, a data de renovação e as cláusulas de descumprimento. Cite os números das páginas e não edite o arquivo."
-          ],
-          "rows": [
-            {
-              "text": ["Marcos de pagamento localizados"],
-              "meta": ["p. 12 · 18"]
-            },
-            {
-              "text": ["Data de renovação extraída"],
-              "meta": ["p. 27"]
-            },
-            {
-              "text": ["Cláusulas de descumprimento extraídas"],
-              "meta": ["p. 31 · 35"]
-            },
-            {
-              "text": ["Original intacto"],
-              "meta": ["Somente leitura"]
-            }
-          ],
-          "note": [
-            "O arquivo fica no dispositivo; cada citação aponta para a página de origem."
-          ]
+          "label": ["Planos de tarefas"]
         },
         {
-          "label": ["Acompanhamento de reunião"],
-          "prompt": [
-            "Transforme esta gravação de 38 minutos em itens de ação, agrupados por responsável e cada um com um horário."
-          ],
-          "rows": [
-            {
-              "text": ["Itens de ação agrupados por responsável"],
-              "meta": ["5 itens"]
-            },
-            {
-              "text": ["Cada item cita a gravação"],
-              "meta": ["Com horário"]
-            },
-            {
-              "text": ["Transcrição processada no dispositivo"],
-              "meta": ["Local"]
-            }
-          ],
-          "note": [
-            "Primeiro a transcrição, depois a lista; escrever no workspace ainda exige sua confirmação."
-          ]
+          "label": ["Aprovações"]
+        },
+        {
+          "label": ["Sua escolha"]
+        },
+        {
+          "label": ["Trajetória"]
+        },
+        {
+          "label": ["Arquivos"]
         }
-      ]
+      ],
+      "platformsLabel": ["Plataformas"],
+      "inner": ["Interno"],
+      "outer": ["Externo"]
     },
     "trust": {
       "items": [

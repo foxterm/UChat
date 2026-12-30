@@ -49,7 +49,7 @@
   "_meta": {
     "lang": "en",
     "label": "English",
-    "updated": "2026-12-30"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -63,7 +63,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
-        ["Examples"],
+        ["Preview"],
         ["Features"],
         ["Tools"],
         ["Providers"],
@@ -100,97 +100,35 @@
       "secondaryCta": ["See what's new in 2.0"]
     },
     "preview": {
-      "badge": ["Work samples"],
-      "title": ["Say what you need.", "Get the work back."],
+      "badge": ["Product preview"],
+      "title": ["You stay in control."],
       "lede": [
-        "Three sample tasks: release prep, document review and meeting follow-up. See how it plans first, asks before every write, then hands back something you can actually use."
+        "Task plans, approvals, choices, trajectory and file edits — six views follow one complete agent run. Switch platform or view to explore each step."
       ],
-      "promptLabel": ["You ask"],
-      "deliveryLabel": ["You get"],
-      "toolsLabel": ["Tools"],
-      "note": [
-        "Sample tasks for illustration. Real runs stay inside your workspace and approval boundaries."
-      ],
-      "platformNote": ["Mac, iPhone and iPad share the same workflow."],
+      "tablist": ["Product preview screens"],
       "items": [
         {
-          "label": ["Release prep"],
-          "prompt": [
-            "Before the 2.0 release, clean up stale doc links and old screenshots, then run the final CI check. Leave publishing for my approval."
-          ],
-          "rows": [
-            {
-              "text": ["3 stale doc links updated"],
-              "meta": ["Done"]
-            },
-            {
-              "text": ["2 old screenshots replaced"],
-              "meta": ["Done"]
-            },
-            {
-              "text": ["Final CI check passed"],
-              "meta": ["Done"]
-            },
-            {
-              "text": ["Publishing waits for you"],
-              "meta": ["Your call"]
-            }
-          ],
-          "note": [
-            "Plans first; each write pauses for approval. Publishing stays yours."
-          ]
+          "label": ["Agent"]
         },
         {
-          "label": ["Document review"],
-          "prompt": [
-            "Find the payment milestones, renewal date and breach clauses in this 42-page contract. Cite the page numbers and don't edit the file."
-          ],
-          "rows": [
-            {
-              "text": ["Payment milestones located"],
-              "meta": ["p. 12 · 18"]
-            },
-            {
-              "text": ["Renewal date pulled"],
-              "meta": ["p. 27"]
-            },
-            {
-              "text": ["Breach clauses extracted"],
-              "meta": ["p. 31 · 35"]
-            },
-            {
-              "text": ["Original left untouched"],
-              "meta": ["Read-only"]
-            }
-          ],
-          "note": [
-            "The file stays on-device; every quote points back to its source page."
-          ]
+          "label": ["Task plans"]
         },
         {
-          "label": ["Meeting follow-up"],
-          "prompt": [
-            "Turn this 38-minute recording into action items, grouped by owner, each with a timestamp."
-          ],
-          "rows": [
-            {
-              "text": ["Action items grouped by owner"],
-              "meta": ["5 items"]
-            },
-            {
-              "text": ["Every item cites the recording"],
-              "meta": ["Timestamped"]
-            },
-            {
-              "text": ["Audio transcription stays on-device"],
-              "meta": ["Local"]
-            }
-          ],
-          "note": [
-            "Transcribe first, then structure the list; writing into the workspace still needs your confirmation."
-          ]
+          "label": ["Approvals"]
+        },
+        {
+          "label": ["Your choice"]
+        },
+        {
+          "label": ["Trajectory"]
+        },
+        {
+          "label": ["Files"]
         }
-      ]
+      ],
+      "platformsLabel": ["Platforms"],
+      "inner": ["Inner"],
+      "outer": ["Outer"]
     },
     "trust": {
       "items": [

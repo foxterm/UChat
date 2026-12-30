@@ -289,6 +289,122 @@
   init();
 })();
 
+/* ===== 产品预览：平台 + 功能页签切换 ===== */
+(function () {
+  var dataEl = document.getElementById("preview-data");
+  var image = document.getElementById("preview-image");
+  var stage = document.getElementById("preview-panel");
+  var featureTabs = Array.prototype.slice.call(
+    document.querySelectorAll("[data-preview-tab]"),
+  );
+  var platformButtons = Array.prototype.slice.call(
+    document.querySelectorAll("[data-preview-platform]"),
+  );
+  if (!dataEl || !image || !featureTabs.length || !platformButtons.length)
+    return;
+
+  var data = {};
+  try {
+    data = JSON.parse(dataEl.textContent || "{}");
+  } catch (error) {
+    return;
+  }
+  // 初始状态读取模板里已标记的选中项（默认 Mac + 轨迹），避免与静态 HTML 不一致
+  var initialPlatform = stage ? stage.getAttribute("data-platform") : "";
+  var initialTab = featureTabs.filter(function (tab) {
+    return tab.getAttribute("aria-selected") === "true";
+  })[0];
+  var state = {
+    platform: initialPlatform || "mac",
+    feature: initialTab
+      ? Number(initialTab.getAttribute("data-preview-tab")) || 0
+      : 4,
+  };
+
+  function platformButton() {
+    return platformButtons.filter(function (button) {
+      return button.getAttribute("data-preview-platform") === state.platform;
+    })[0];
+  }
+
+  function show() {
+    var set = data[state.platform];
+    var item = set && set[state.feature];
+    if (!item) return;
+    var selectedTab = featureTabs[state.feature];
+    var label = selectedTab.querySelector(".preview-tab-label");
+    var featureText = label ? label.textContent.trim() : "";
+    var activeButton = platformButton();
+    var platformText = activeButton
+      ? activeButton.getAttribute("data-alt") || ""
+      : "";
+    image.alt = (
+      featureText +
+      " — UChat AI 2.0" +
+      (platformText ? " · " + platformText : "")
+    ).trim();
+    image.style.opacity = "0";
+    image.onload = function () {
+      image.style.opacity = "1";
+    };
+    image.setAttribute("sizes", item.sizes);
+    image.setAttribute("srcset", item.srcset);
+    image.setAttribute("src", item.src);
+    image.setAttribute("width", String(item.width));
+    image.setAttribute("height", String(item.height));
+    if (image.complete) image.style.opacity = "1";
+    if (stage) {
+      stage.setAttribute("data-platform", state.platform);
+      stage.setAttribute("aria-labelledby", selectedTab.id);
+    }
+    featureTabs.forEach(function (tab, index) {
+      var active = index === state.feature;
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.setAttribute("tabindex", active ? "0" : "-1");
+    });
+    platformButtons.forEach(function (button) {
+      button.setAttribute(
+        "aria-pressed",
+        button.getAttribute("data-preview-platform") === state.platform
+          ? "true"
+          : "false",
+      );
+    });
+  }
+
+  platformButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      state.platform = button.getAttribute("data-preview-platform");
+      show();
+    });
+  });
+
+  featureTabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () {
+      state.feature = index;
+      show();
+    });
+    tab.addEventListener("keydown", function (event) {
+      var next = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        next = (index + 1) % featureTabs.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        next = (index - 1 + featureTabs.length) % featureTabs.length;
+      } else if (event.key === "Home") {
+        next = 0;
+      } else if (event.key === "End") {
+        next = featureTabs.length - 1;
+      }
+      if (next !== null) {
+        event.preventDefault();
+        state.feature = next;
+        show();
+        featureTabs[next].focus();
+      }
+    });
+  });
+})();
+
 /* ===== Engineering Advisory card: pointer-tracked spotlight ===== */
 (function () {
   var cards = document.querySelectorAll("[data-advisory-card]");

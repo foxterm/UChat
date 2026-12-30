@@ -280,6 +280,46 @@ input[type="submit"] {
     margin-left: auto;
   }
 }
+/* 产品预览：平台/页签选中态、焦点与舞台宽度 */
+.preview-tab[aria-selected="true"],
+.preview-platform[aria-pressed="true"] {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 165, 233, 0.12);
+  color: #fff;
+  box-shadow: 0 0 22px -8px rgba(56, 189, 248, 0.55);
+}
+.preview-tab:focus-visible,
+.preview-platform:focus-visible {
+  outline: 2px solid rgba(56, 189, 248, 0.7);
+  outline-offset: 2px;
+}
+.preview-stage {
+  width: 100%;
+  max-width: 460px;
+  transition: max-width 0.25s ease;
+}
+.preview-stage[data-platform="mac"] {
+  max-width: 900px;
+}
+.preview-stage[data-platform="iphone"] {
+  max-width: 460px;
+}
+.preview-stage[data-platform="ipad"] {
+  max-width: 560px;
+}
+.preview-stage[data-platform="duo-inner"] {
+  max-width: 520px;
+}
+.preview-stage[data-platform="duo-outer"] {
+  max-width: 500px;
+}
+@media (max-width: 640px) {
+  .preview-stage,
+  .preview-stage[data-platform] {
+    max-width: 100%;
+  }
+}
+
 /* ============================================================
    Engineering Advisory promo
    ============================================================ */

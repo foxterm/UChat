@@ -2,7 +2,7 @@
   "_meta": {
     "lang": "fr",
     "label": "Français",
-    "updated": "2026-12-30"
+    "updated": "2026-12-29"
   },
   "_shared": {
     "brand": {
@@ -16,7 +16,7 @@
     "nav": {
       "logo": ["UChat AI"],
       "links": [
-        ["Exemples"],
+        ["Aperçu"],
         ["Fonctionnalités"],
         ["Outils"],
         ["Fournisseurs"],
@@ -53,99 +53,35 @@
       "secondaryCta": ["Voir les nouveautés de la version 2.0"]
     },
     "preview": {
-      "badge": ["Exemples de travail"],
-      "title": ["Dites ce qu'il faut.", "Récupérez le travail fait."],
+      "badge": ["Aperçu du produit"],
+      "title": ["Vous gardez le contrôle."],
       "lede": [
-        "Trois exemples de tâches : préparation de version, relecture de contrat et suivi de réunion. Voyez comment il planifie d'abord, demande avant chaque écriture, puis rend un résultat directement exploitable."
+        "Plan de tâches, validations, choix, historique et modifications de fichiers — six vues suivent une exécution complète de l'agent. Changez de plateforme ou de vue pour explorer chaque étape."
       ],
-      "promptLabel": ["Vous demandez"],
-      "deliveryLabel": ["Vous recevez"],
-      "toolsLabel": ["Outils"],
-      "note": [
-        "Exemples de tâches à titre d'illustration. Les exécutions réelles restent dans votre espace de travail et vos limites d'approbation."
-      ],
-      "platformNote": [
-        "Mac, iPhone et iPad partagent le même flux de travail."
-      ],
+      "tablist": ["Écrans d'aperçu du produit"],
       "items": [
         {
-          "label": ["Préparation de version"],
-          "prompt": [
-            "Avant la version 2.0, nettoie les liens obsolètes de la doc et les anciennes captures, puis lance la dernière vérification CI. Laisse la publication dans l'attente de ma validation."
-          ],
-          "rows": [
-            {
-              "text": ["3 liens de doc obsolètes mis à jour"],
-              "meta": ["Terminé"]
-            },
-            {
-              "text": ["2 anciennes captures remplacées"],
-              "meta": ["Terminé"]
-            },
-            {
-              "text": ["Dernière vérification CI réussie"],
-              "meta": ["Terminé"]
-            },
-            {
-              "text": ["Publication en attente de vous"],
-              "meta": ["À vous de décider"]
-            }
-          ],
-          "note": [
-            "Plan d'abord ; chaque écriture attend une validation. La publication reste entre vos mains."
-          ]
+          "label": ["Agent"]
         },
         {
-          "label": ["Relecture de contrat"],
-          "prompt": [
-            "Dans ce contrat de 42 pages, trouve les étapes de paiement, la date de renouvellement et les clauses de manquement. Cite les numéros de page et ne modifie pas le fichier."
-          ],
-          "rows": [
-            {
-              "text": ["Étapes de paiement repérées"],
-              "meta": ["p. 12 · 18"]
-            },
-            {
-              "text": ["Date de renouvellement extraite"],
-              "meta": ["p. 27"]
-            },
-            {
-              "text": ["Clauses de manquement extraites"],
-              "meta": ["p. 31 · 35"]
-            },
-            {
-              "text": ["Fichier d'origine intact"],
-              "meta": ["Lecture seule"]
-            }
-          ],
-          "note": [
-            "Le fichier reste sur l'appareil ; chaque citation renvoie à sa page source."
-          ]
+          "label": ["Plans de tâches"]
         },
         {
-          "label": ["Suivi de réunion"],
-          "prompt": [
-            "Transforme cet enregistrement de 38 minutes en points d'action, regroupés par responsable et chacun avec un horodatage."
-          ],
-          "rows": [
-            {
-              "text": ["Points d'action regroupés par responsable"],
-              "meta": ["5 points"]
-            },
-            {
-              "text": ["Chaque point renvoie à l'audio"],
-              "meta": ["Horodaté"]
-            },
-            {
-              "text": ["Transcription traitée sur l'appareil"],
-              "meta": ["Local"]
-            }
-          ],
-          "note": [
-            "Transcription d'abord, structuration ensuite ; l'écriture dans l'espace de travail demande encore votre confirmation."
-          ]
+          "label": ["Approbations"]
+        },
+        {
+          "label": ["Votre choix"]
+        },
+        {
+          "label": ["Trajectoire"]
+        },
+        {
+          "label": ["Fichiers"]
         }
-      ]
+      ],
+      "platformsLabel": ["Plateformes"],
+      "inner": ["Intérieur"],
+      "outer": ["Extérieur"]
     },
     "trust": {
       "items": [
