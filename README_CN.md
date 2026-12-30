@@ -28,6 +28,22 @@ npm run serve     # 本地预览 out/，默认 http://localhost:8080
 `npm run build` 会用 `input.css` 编译 Tailwind v4（扫描 `templates/**/*.ejs` 收集用到的类名），
 并把 `public/` 素材复制进 `out/`。
 
+## 预览图片
+
+首页「产品预览」使用 App Store 上架图。英文图在 `public/assets/screenshots/<平台>/`，
+简体中文图在 `public/assets/screenshots/zh/<平台>/`。`templates/index.ejs` 按页面语言选择：
+`zh-hans` / `zh-hant` 使用 `/assets/screenshots/zh/`，其他语言使用
+`/assets/screenshots/`；`scripts/build.js` 生成的 JSON-LD `screenshot` 列表也遵循同一规则。
+当前两个中文语言共用简体中文一套图。
+
+用 Pillow 从 App Store 母版重新生成 480/960 WebP：
+
+```bash
+python3 scripts/build-preview-assets.py \
+  --en /path/to/UChat/appstore/screenshots \
+  --zh /path/to/UChat/appstore/screenshots-zh
+```
+
 ## 目录结构
 
 ```mermaid
@@ -56,6 +72,7 @@ flowchart LR
 | `i18n/<lang>.json`     | 单语言的 `_meta`、`_shared`、`index`、`models`、`agents`、`_seo`    |
 | `scripts/plaza/`       | 模型目录元数据、各语言模型文案、页面文案合并脚本                    |
 | `scripts/build.js`     | 渲染 → HTML 压缩 → 内联 JS terser → Tailwind → sitemap/robots       |
+| `scripts/build-preview-assets.py` | 从 App Store 上架图生成首页产品预览 WebP                  |
 | `scripts/seo.js`       | SEO 辅助：社交图绝对化、JSON-LD `@graph`、按页计算 sitemap lastmod   |
 | `scripts/check.js`     | 构建后不变量校验，改完文案必须跑                                    |
 | `public/`              | favicon 全套、图片、`style.css`、`script.js`、`llms.txt`            |

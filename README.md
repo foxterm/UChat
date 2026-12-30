@@ -30,6 +30,24 @@ npm run serve     # preview out/ at http://localhost:8080
 `npm run build` also compiles Tailwind v4 from `input.css` (it scans
 `templates/**/*.ejs` for used classes) and copies `public/` into `out/`.
 
+## Preview images
+
+The landing page's Product preview section uses the App Store posters. The
+English set lives in `public/assets/screenshots/<platform>/`; the Simplified
+Chinese set lives in `public/assets/screenshots/zh/<platform>/`.
+`templates/index.ejs` selects `/assets/screenshots/zh/` for Chinese pages
+(`zh-hans`, `zh-hant`) and `/assets/screenshots/` for every other language.
+`scripts/build.js` localizes the JSON-LD `screenshot` list the same way. Both
+Chinese locales currently share the Simplified Chinese set.
+
+Regenerate the 480/960 WebP files from the App Store masters (requires Pillow):
+
+```bash
+python3 scripts/build-preview-assets.py \
+  --en /path/to/UChat/appstore/screenshots \
+  --zh /path/to/UChat/appstore/screenshots-zh
+```
+
 ## Layout
 
 ```mermaid
@@ -58,6 +76,7 @@ flowchart LR
 | `i18n/<lang>.json`     | `_meta`, `_shared`, `index`, `models`, `agents`, `_seo` for one language                       |
 | `scripts/plaza/`       | model catalog metadata, per-locale model copy, page UI merge tooling                           |
 | `scripts/build.js`     | render → minify HTML → terser inline JS → Tailwind → sitemap/robots                            |
+| `scripts/build-preview-assets.py` | regenerate landing-page preview WebP assets from the App Store posters            |
 | `scripts/seo.js`       | SEO helpers: absolute social-image URLs, JSON-LD `@graph`, per-page sitemap `lastmod`          |
 | `scripts/check.js`     | post-build invariants; run it after every content change                                       |
 | `public/`              | favicon set, images, `style.css`, `script.js`, `llms.txt`                                      |

@@ -504,6 +504,11 @@
               alt: "iPhone Duo (" + t["preview.outer.0"] + ")",
             },
           ];
+          // Chinese pages use the Simplified Chinese App Store captures; all
+          // other languages use the English captures.
+          const previewBase = String(lang.code || "").startsWith("zh")
+            ? "/assets/screenshots/zh/"
+            : "/assets/screenshots/";
           const previewDefault = { platform: "mac", feature: 4 };
           const defaultPlatform =
             previewPlatforms.find(function (p) {
@@ -515,13 +520,14 @@
           for (const p of previewPlatforms) {
             previewData[p.key] = previewFeatures.map(function (f) {
               return {
-                src: "/assets/screenshots/" + p.dir + "/" + f + "-960.webp",
+                src: previewBase + p.dir + "/" + f + "-960.webp",
                 srcset:
-                  "/assets/screenshots/" +
+                  previewBase +
                   p.dir +
                   "/" +
                   f +
-                  "-480.webp 480w, /assets/screenshots/" +
+                  "-480.webp 480w, " +
+                  previewBase +
                   p.dir +
                   "/" +
                   f +
@@ -611,8 +617,8 @@
             ></div>
             <img
               id="preview-image"
-              src="/assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp"
-              srcset="/assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-480.webp 480w, /assets/screenshots/<%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp 960w"
+              src="<%= previewBase %><%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp"
+              srcset="<%= previewBase %><%= defaultPlatform.dir %>/<%= defaultFeature %>-480.webp 480w, <%= previewBase %><%= defaultPlatform.dir %>/<%= defaultFeature %>-960.webp 960w"
               sizes="<%= defaultPlatform.key === 'mac' ? '(min-width: 1024px) 900px, 90vw' : '(min-width: 1024px) 560px, 90vw' %>"
               width="<%= defaultPlatform.width %>"
               height="<%= defaultPlatform.height %>"

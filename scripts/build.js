@@ -100,9 +100,20 @@ function urlPath(langDir, pageRel) {
   return p || "/";
 }
 
+function metaForLang(langCode) {
+  if (!String(langCode).startsWith("zh")) return CFG.meta;
+  return {
+    ...CFG.meta,
+    appScreenshots: (CFG.meta.appScreenshots || []).map((shot) =>
+      shot.replace("/assets/screenshots/", "/assets/screenshots/zh/"),
+    ),
+  };
+}
+
 // 渲染 语言×页面 → 返回 HTML 字符串
 function renderPage(langCode, pageName) {
   const lang = CFG.langs[langCode];
+  const meta = metaForLang(langCode);
   const cfg = CFG.pages[pageName];
   const pack = packs[langCode];
   const enPack = packs[CFG.site.defaultLang];
@@ -137,7 +148,7 @@ function renderPage(langCode, pageName) {
     lang,
     t,
     site: CFG.site,
-    meta: CFG.meta,
+    meta,
     organization: CFG.organization,
     languages: LANGS.map(([, l]) => l.htmlLang),
     canonicalUrl,
@@ -182,7 +193,7 @@ function renderPage(langCode, pageName) {
     canonicalUrl,
     pageName,
     seo,
-    meta: CFG.meta,
+    meta,
     navCfg,
     footerLinks,
     productLinks,
