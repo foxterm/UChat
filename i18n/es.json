@@ -265,6 +265,12 @@
           ]
         },
         {
+          "q": ["¿Qué tamaño de modelo GGUF pueden ejecutar mi Mac, iPhone o iPad?"],
+          "a": [
+            "Depende de la memoria del dispositivo y de la ventana de contexto que elijas. El archivo del modelo, su caché KV y las reservas de Metal y del sistema deben caber a la vez, así que un contexto más largo deja menos espacio para los pesos. Como referencia aproximada con 4K–8K de contexto: un Mac de 8 GB ejecuta unos 3 GB de GGUF, 16 GB unos 10 GB, 24 GB unos 15 GB, 32 GB unos 21 GB, 48 GB unos 32 GB, 64 GB unos 44 GB, 96 GB unos 68 GB, 128 GB unos 90 GB y 192 GB unos 135 GB. iPhone e iPad necesitan más margen para el sistema: unos 2 GB con 6 GB, 3 GB con 8 GB, 6 GB con 12 GB y 8 GB con 16 GB. La ventana de contexto suele fijarse en 4K, 8K, 16K, 32K, 64K, 128K, 256K, 512K o 1M tokens, y cada escalón consume más caché KV, así que bájala si un modelo está cerca del límite. Son estimaciones, no límites estrictos: un modelo demasiado grande puede cargar lento, fallar al cargar o ser cerrado por el sistema. La cuantización también importa: un build Q4 mide aproximadamente la mitad que uno Q8 del mismo modelo."
+          ]
+        },
+        {
           "q": ["¿El agente puede leer o cambiar mis archivos?"],
           "a": [
             "Solo dentro del espacio de trabajo que concedas. Añade carpetas con el selector del sistema; solo lectura es el valor por defecto. Las escrituras pasan por controles de permiso y confirmaciones, se rechazan escapes por enlaces simbólicos o rutas padre, y los chats privados reciben un espacio de trabajo vacío aislado. No hay shell ni ejecución de comandos arbitrarios."
