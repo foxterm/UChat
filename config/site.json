@@ -6,7 +6,11 @@
     "brand": "UChat AI",
     "lastmod": "auto",
     "staticRoot": "public",
-    "copyFiles": ["favicon.ico", "llms.txt"],
+    "copyFiles": [
+      "favicon.ico",
+      "llms.txt",
+      "eb06668f88f4a52451a8076a0b0b1110.txt"
+    ],
     "copyDirs": ["assets"],
     "outputDir": "out",
     "tailwind": {
